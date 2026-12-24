@@ -11,11 +11,11 @@ class VendorManagementScreen extends StatelessWidget {
   const VendorManagementScreen({super.key});
 
   (String, Color) _kyc(KycStatus s) => switch (s) {
-        KycStatus.approved => ('Approved', AppColors.darkGreen),
-        KycStatus.pending => ('Pending', AppColors.amber),
-        KycStatus.moreInfo => ('More Info', AppColors.amber),
-        KycStatus.rejected => ('Rejected', AppColors.mutedRed),
-      };
+    KycStatus.approved => ('Approved', AppColors.darkGreen),
+    KycStatus.pending => ('Pending', AppColors.amber),
+    KycStatus.moreInfo => ('More Info', AppColors.amber),
+    KycStatus.rejected => ('Rejected', AppColors.mutedRed),
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -36,12 +36,16 @@ class VendorManagementScreen extends StatelessWidget {
             for (final v in MockData.vendors)
               ListTile(
                 leading: const CircleAvatar(
-                    backgroundColor: AppColors.beige,
-                    child: Icon(Icons.storefront, color: AppColors.burgundy)),
-                title: Text(v.businessName,
-                    style: const TextStyle(fontWeight: FontWeight.w600)),
+                  backgroundColor: AppColors.beige,
+                  child: Icon(Icons.storefront, color: AppColors.burgundy),
+                ),
+                title: Text(
+                  v.businessName,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
                 subtitle: Text(
-                    '${v.id} · ${v.type.name} · ${v.city} · ${v.plan} plan'),
+                  '${v.id} · ${v.type.name} · ${v.city} · ${v.plan} plan',
+                ),
                 trailing: StatusPill(_kyc(v.kyc).$1, _kyc(v.kyc).$2),
               ),
           ],

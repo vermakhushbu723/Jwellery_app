@@ -38,32 +38,38 @@ class ReportsScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SectionHeader('Available Reports'),
-            LayoutBuilder(builder: (context, c) {
-              final cols = c.maxWidth >= 700 ? 2 : 1;
-              return GridView.count(
-                crossAxisCount: cols,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                mainAxisSpacing: 12,
-                crossAxisSpacing: 12,
-                childAspectRatio: 5,
-                children: [
-                  for (final r in _reports)
-                    ListTile(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        side: const BorderSide(color: AppColors.line),
-                      ),
-                      leading: Icon(r.$2, color: AppColors.burgundy),
-                      title: Text(r.$1,
+            LayoutBuilder(
+              builder: (context, c) {
+                final cols = c.maxWidth >= 700 ? 2 : 1;
+                return GridView.count(
+                  crossAxisCount: cols,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  mainAxisSpacing: 12,
+                  crossAxisSpacing: 12,
+                  childAspectRatio: 5,
+                  children: [
+                    for (final r in _reports)
+                      ListTile(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          side: const BorderSide(color: AppColors.line),
+                        ),
+                        leading: Icon(r.$2, color: AppColors.burgundy),
+                        title: Text(
+                          r.$1,
                           style: const TextStyle(
-                              fontWeight: FontWeight.w600, fontSize: 14)),
-                      trailing: const Icon(Icons.download_rounded, size: 18),
-                      onTap: () {},
-                    ),
-                ],
-              );
-            }),
+                            fontWeight: FontWeight.w600,
+                            fontSize: 14,
+                          ),
+                        ),
+                        trailing: const Icon(Icons.download_rounded, size: 18),
+                        onTap: () {},
+                      ),
+                  ],
+                );
+              },
+            ),
           ],
         ),
       ),

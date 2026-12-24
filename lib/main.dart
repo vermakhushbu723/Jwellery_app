@@ -15,10 +15,15 @@ void main() {
 final _router = GoRouter(
   initialLocation: '/',
   routes: [
-    GoRoute(
-      path: '/',
-      builder: (context, state) => const CompanyProfileScreen(),
-    ),
+    // Public website — one page per navbar menu.
+    for (final p in SitePage.values)
+      GoRoute(
+        path: p.path,
+        pageBuilder: (context, state) => NoTransitionPage(
+          key: state.pageKey,
+          child: CompanyProfileScreen(page: p),
+        ),
+      ),
     // Owner-only admin area — not linked from the public site.
     GoRoute(
       path: '/admin',

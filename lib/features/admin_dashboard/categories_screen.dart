@@ -44,11 +44,15 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     if (result == null) return;
     await _store.upsert(result);
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(existing == null
-          ? '"${result.name}" added'
-          : '"${result.name}" updated'),
-    ));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          existing == null
+              ? '"${result.name}" added'
+              : '"${result.name}" updated',
+        ),
+      ),
+    );
   }
 
   Future<void> _delete(BusinessCategory c) async {
@@ -56,15 +60,19 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
       context: context,
       builder: (_) => AlertDialog(
         title: const Text('Delete category?'),
-        content: Text('"${c.name}" and its ${c.subcategories.length} '
-            'subcategories will be removed.'),
+        content: Text(
+          '"${c.name}" and its ${c.subcategories.length} '
+          'subcategories will be removed.',
+        ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel')),
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
           ElevatedButton(
-            style:
-                ElevatedButton.styleFrom(backgroundColor: AppColors.mutedRed),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.mutedRed,
+            ),
             onPressed: () => Navigator.pop(context, true),
             child: const Text('Delete'),
           ),
@@ -75,11 +83,15 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     final index = _store.items.indexWhere((e) => e.id == c.id);
     await _store.remove(c.id);
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text('"${c.name}" deleted'),
-      action: SnackBarAction(
-          label: 'UNDO', onPressed: () => _store.restore(c, index)),
-    ));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('"${c.name}" deleted'),
+        action: SnackBarAction(
+          label: 'UNDO',
+          onPressed: () => _store.restore(c, index),
+        ),
+      ),
+    );
   }
 
   Future<void> _reset() async {
@@ -88,14 +100,17 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
       builder: (_) => AlertDialog(
         title: const Text('Reset to default categories?'),
         content: const Text(
-            'All your custom changes will be replaced by the default list.'),
+          'All your custom changes will be replaced by the default list.',
+        ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel')),
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
           ElevatedButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: const Text('Reset')),
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Reset'),
+          ),
         ],
       ),
     );
@@ -129,30 +144,32 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
               if (list.isEmpty)
                 _empty()
               else
-                LayoutBuilder(builder: (context, c) {
-                  final cols = c.maxWidth >= 1100
-                      ? 3
-                      : c.maxWidth >= 700
-                          ? 2
-                          : 1;
-                  final w = (c.maxWidth - (cols - 1) * 16) / cols;
-                  return Wrap(
-                    spacing: 16,
-                    runSpacing: 16,
-                    children: [
-                      for (final cat in list)
-                        SizedBox(
-                          width: w,
-                          child: _CategoryCard(
-                            cat: cat,
-                            onEdit: () => _openEditor(cat),
-                            onDelete: () => _delete(cat),
-                            onToggle: () => _store.toggleActive(cat.id),
+                LayoutBuilder(
+                  builder: (context, c) {
+                    final cols = c.maxWidth >= 1100
+                        ? 3
+                        : c.maxWidth >= 700
+                        ? 2
+                        : 1;
+                    final w = (c.maxWidth - (cols - 1) * 16) / cols;
+                    return Wrap(
+                      spacing: 16,
+                      runSpacing: 16,
+                      children: [
+                        for (final cat in list)
+                          SizedBox(
+                            width: w,
+                            child: _CategoryCard(
+                              cat: cat,
+                              onEdit: () => _openEditor(cat),
+                              onDelete: () => _delete(cat),
+                              onToggle: () => _store.toggleActive(cat.id),
+                            ),
                           ),
-                        ),
-                    ],
-                  );
-                }),
+                      ],
+                    );
+                  },
+                ),
             ],
           ),
         );
@@ -176,21 +193,27 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                 color: AppColors.burgundy.withValues(alpha: 0.10),
                 borderRadius: BorderRadius.circular(14),
               ),
-              child: const Icon(Icons.account_tree_rounded,
-                  color: AppColors.burgundy, size: 26),
+              child: const Icon(
+                Icons.account_tree_rounded,
+                color: AppColors.burgundy,
+                size: 26,
+              ),
             ),
             const SizedBox(width: 16),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Business Categories',
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleLarge
-                        ?.copyWith(fontSize: 24)),
+                Text(
+                  'Business Categories',
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleLarge?.copyWith(fontSize: 24),
+                ),
                 const SizedBox(height: 4),
-                const Text('Add, edit or remove any business vertical.',
-                    style: TextStyle(color: AppColors.inkSoft)),
+                const Text(
+                  'Add, edit or remove any business vertical.',
+                  style: TextStyle(color: AppColors.inkSoft),
+                ),
               ],
             ),
           ],
@@ -218,42 +241,48 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
   Widget _stats(int total, int active, int inactive, int subs) {
     final items = [
       StatCard(
-          label: 'Total Categories',
-          value: '$total',
-          icon: Icons.category_rounded,
-          accent: AppColors.burgundy),
+        label: 'Total Categories',
+        value: '$total',
+        icon: Icons.category_rounded,
+        accent: AppColors.burgundy,
+      ),
       StatCard(
-          label: 'Active',
-          value: '$active',
-          icon: Icons.check_circle_rounded,
-          accent: AppColors.darkGreen),
+        label: 'Active',
+        value: '$active',
+        icon: Icons.check_circle_rounded,
+        accent: AppColors.darkGreen,
+      ),
       StatCard(
-          label: 'Inactive',
-          value: '$inactive',
-          icon: Icons.pause_circle_rounded,
-          accent: AppColors.amber),
+        label: 'Inactive',
+        value: '$inactive',
+        icon: Icons.pause_circle_rounded,
+        accent: AppColors.amber,
+      ),
       StatCard(
-          label: 'Subcategories',
-          value: '$subs',
-          icon: Icons.account_tree_rounded,
-          accent: AppColors.gold),
+        label: 'Subcategories',
+        value: '$subs',
+        icon: Icons.account_tree_rounded,
+        accent: AppColors.gold,
+      ),
     ];
-    return LayoutBuilder(builder: (context, c) {
-      final cols = c.maxWidth >= 1000
-          ? 4
-          : c.maxWidth >= 640
-              ? 2
-              : 1;
-      return GridView.count(
-        crossAxisCount: cols,
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        mainAxisSpacing: 16,
-        crossAxisSpacing: 16,
-        childAspectRatio: 1.7,
-        children: items,
-      );
-    });
+    return LayoutBuilder(
+      builder: (context, c) {
+        final cols = c.maxWidth >= 1000
+            ? 4
+            : c.maxWidth >= 640
+            ? 2
+            : 1;
+        return GridView.count(
+          crossAxisCount: cols,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: 16,
+          crossAxisSpacing: 16,
+          childAspectRatio: 1.7,
+          children: items,
+        );
+      },
+    );
   }
 
   Widget _toolbar() {
@@ -290,24 +319,29 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
   }
 
   Widget _empty() => Panel(
-        child: Center(
-          child: Column(
-            children: [
-              const Icon(Icons.search_off_rounded,
-                  size: 40, color: AppColors.inkSoft),
-              const SizedBox(height: 8),
-              const Text('No categories found',
-                  style: TextStyle(color: AppColors.inkSoft)),
-              const SizedBox(height: 12),
-              ElevatedButton.icon(
-                onPressed: () => _openEditor(),
-                icon: const Icon(Icons.add, size: 18),
-                label: const Text('Add Category'),
-              ),
-            ],
+    child: Center(
+      child: Column(
+        children: [
+          const Icon(
+            Icons.search_off_rounded,
+            size: 40,
+            color: AppColors.inkSoft,
           ),
-        ),
-      );
+          const SizedBox(height: 8),
+          const Text(
+            'No categories found',
+            style: TextStyle(color: AppColors.inkSoft),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton.icon(
+            onPressed: () => _openEditor(),
+            icon: const Icon(Icons.add, size: 18),
+            label: const Text('Add Category'),
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 class _CategoryCard extends StatelessWidget {
@@ -341,14 +375,22 @@ class _CategoryCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(cat.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                              fontWeight: FontWeight.w700, fontSize: 15)),
-                      Text(cat.group,
-                          style: const TextStyle(
-                              fontSize: 12, color: AppColors.inkSoft)),
+                      Text(
+                        cat.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 15,
+                        ),
+                      ),
+                      Text(
+                        cat.group,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: AppColors.inkSoft,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -357,10 +399,12 @@ class _CategoryCard extends StatelessWidget {
             ),
             if (cat.description.isNotEmpty) ...[
               const SizedBox(height: 10),
-              Text(cat.description,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 13, color: AppColors.ink)),
+              Text(
+                cat.description,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontSize: 13, color: AppColors.ink),
+              ),
             ],
             const SizedBox(height: 10),
             Wrap(
@@ -370,15 +414,19 @@ class _CategoryCard extends StatelessWidget {
                 for (final s in cat.subcategories.take(6))
                   StatusPill(s, cat.color),
                 if (cat.subcategories.length > 6)
-                  StatusPill('+${cat.subcategories.length - 6}',
-                      AppColors.inkSoft),
+                  StatusPill(
+                    '+${cat.subcategories.length - 6}',
+                    AppColors.inkSoft,
+                  ),
               ],
             ),
             const Divider(height: 24),
             Row(
               children: [
-                StatusPill(cat.active ? 'Active' : 'Inactive',
-                    cat.active ? AppColors.darkGreen : AppColors.amber),
+                StatusPill(
+                  cat.active ? 'Active' : 'Inactive',
+                  cat.active ? AppColors.darkGreen : AppColors.amber,
+                ),
                 const Spacer(),
                 IconButton(
                   tooltip: 'Edit',
@@ -388,8 +436,11 @@ class _CategoryCard extends StatelessWidget {
                 IconButton(
                   tooltip: 'Delete',
                   onPressed: onDelete,
-                  icon: const Icon(Icons.delete_outline_rounded,
-                      size: 20, color: AppColors.mutedRed),
+                  icon: const Icon(
+                    Icons.delete_outline_rounded,
+                    size: 20,
+                    color: AppColors.mutedRed,
+                  ),
                 ),
               ],
             ),
@@ -443,7 +494,8 @@ class _CategoryEditorState extends State<_CategoryEditor> {
   void _submit() {
     if (!_form.currentState!.validate()) return;
     if (_sub.text.trim().isNotEmpty) _addSub();
-    final base = widget.existing ??
+    final base =
+        widget.existing ??
         BusinessCategory(id: CategoryStore.instance.newId(), name: '');
     Navigator.pop(
       context,
@@ -477,14 +529,17 @@ class _CategoryEditorState extends State<_CategoryEditor> {
                 TextFormField(
                   controller: _name,
                   autofocus: true,
-                  decoration:
-                      const InputDecoration(labelText: 'Category name *'),
+                  decoration: const InputDecoration(
+                    labelText: 'Category name *',
+                  ),
                   validator: (v) {
                     final t = v?.trim() ?? '';
                     if (t.isEmpty) return 'Name is required';
-                    final dup = CategoryStore.instance.items.any((c) =>
-                        c.id != widget.existing?.id &&
-                        c.name.toLowerCase() == t.toLowerCase());
+                    final dup = CategoryStore.instance.items.any(
+                      (c) =>
+                          c.id != widget.existing?.id &&
+                          c.name.toLowerCase() == t.toLowerCase(),
+                    );
                     return dup ? 'A category with this name exists' : null;
                   },
                 ),
@@ -507,8 +562,10 @@ class _CategoryEditorState extends State<_CategoryEditor> {
                   onChanged: (v) => setState(() => _group = v ?? _group),
                 ),
                 const SizedBox(height: 16),
-                const Text('Icon',
-                    style: TextStyle(fontWeight: FontWeight.w600)),
+                const Text(
+                  'Icon',
+                  style: TextStyle(fontWeight: FontWeight.w600),
+                ),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 6,
@@ -526,23 +583,26 @@ class _CategoryEditorState extends State<_CategoryEditor> {
                                 ? color.withValues(alpha: 0.15)
                                 : null,
                             border: Border.all(
-                                color: _iconKey == e.key
-                                    ? color
-                                    : AppColors.line),
+                              color: _iconKey == e.key ? color : AppColors.line,
+                            ),
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          child: Icon(e.value,
-                              size: 20,
-                              color: _iconKey == e.key
-                                  ? color
-                                  : AppColors.inkSoft),
+                          child: Icon(
+                            e.value,
+                            size: 20,
+                            color: _iconKey == e.key
+                                ? color
+                                : AppColors.inkSoft,
+                          ),
                         ),
                       ),
                   ],
                 ),
                 const SizedBox(height: 16),
-                const Text('Colour',
-                    style: TextStyle(fontWeight: FontWeight.w600)),
+                const Text(
+                  'Colour',
+                  style: TextStyle(fontWeight: FontWeight.w600),
+                ),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
@@ -556,16 +616,21 @@ class _CategoryEditorState extends State<_CategoryEditor> {
                           radius: 15,
                           backgroundColor: Color(c),
                           child: _color == c
-                              ? const Icon(Icons.check,
-                                  size: 16, color: Colors.white)
+                              ? const Icon(
+                                  Icons.check,
+                                  size: 16,
+                                  color: Colors.white,
+                                )
                               : null,
                         ),
                       ),
                   ],
                 ),
                 const SizedBox(height: 16),
-                const Text('Subcategories',
-                    style: TextStyle(fontWeight: FontWeight.w600)),
+                const Text(
+                  'Subcategories',
+                  style: TextStyle(fontWeight: FontWeight.w600),
+                ),
                 const SizedBox(height: 8),
                 Row(
                   children: [
@@ -612,8 +677,9 @@ class _CategoryEditorState extends State<_CategoryEditor> {
       ),
       actions: [
         TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel')),
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Cancel'),
+        ),
         ElevatedButton(
           onPressed: _submit,
           child: Text(widget.existing == null ? 'Add' : 'Save'),

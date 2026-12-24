@@ -24,14 +24,30 @@ class BarcodeScreen extends StatelessWidget {
       body: const DemoList(
         title: 'Recently Printed Labels',
         rows: [
-          DemoRow('BNG-22K-001', 'Antique Gold Bangles · 8 labels',
-              'Printed', icon: Icons.qr_code_2_rounded),
-          DemoRow('RNG-22K-014', 'Diamond-cut Gold Ring · 15 labels',
-              'Printed', icon: Icons.qr_code_2_rounded),
-          DemoRow('CHN-22K-009', 'Rope Gold Chain 20" · 3 labels',
-              'Printed', icon: Icons.qr_code_2_rounded),
-          DemoRow('NCK-22K-003', 'Bridal Gold Necklace Set · 2 labels',
-              'Queued', icon: Icons.schedule_rounded),
+          DemoRow(
+            'BNG-22K-001',
+            'Antique Gold Bangles · 8 labels',
+            'Printed',
+            icon: Icons.qr_code_2_rounded,
+          ),
+          DemoRow(
+            'RNG-22K-014',
+            'Diamond-cut Gold Ring · 15 labels',
+            'Printed',
+            icon: Icons.qr_code_2_rounded,
+          ),
+          DemoRow(
+            'CHN-22K-009',
+            'Rope Gold Chain 20" · 3 labels',
+            'Printed',
+            icon: Icons.qr_code_2_rounded,
+          ),
+          DemoRow(
+            'NCK-22K-003',
+            'Bridal Gold Necklace Set · 2 labels',
+            'Queued',
+            icon: Icons.schedule_rounded,
+          ),
         ],
       ),
     );

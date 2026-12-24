@@ -38,7 +38,8 @@ class _WebsiteBuilderScreenState extends State<WebsiteBuilderScreen> {
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                  colors: [AppColors.burgundy, AppColors.burgundyLight]),
+                colors: [AppColors.burgundy, AppColors.burgundyLight],
+              ),
               borderRadius: BorderRadius.circular(16),
             ),
             child: Row(
@@ -47,21 +48,31 @@ class _WebsiteBuilderScreenState extends State<WebsiteBuilderScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Your Website',
-                          style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 18,
-                              fontWeight: FontWeight.w700)),
+                      const Text(
+                        'Your Website',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                       const SizedBox(height: 6),
                       Row(
                         children: [
-                          const Icon(Icons.lock,
-                              size: 13, color: Colors.white70),
+                          const Icon(
+                            Icons.lock,
+                            size: 13,
+                            color: Colors.white70,
+                          ),
                           const SizedBox(width: 6),
                           Flexible(
-                            child: Text(d.demoDomain,
-                                style: const TextStyle(
-                                    color: Colors.white70, fontSize: 13)),
+                            child: Text(
+                              d.demoDomain,
+                              style: const TextStyle(
+                                color: Colors.white70,
+                                fontSize: 13,
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -69,11 +80,15 @@ class _WebsiteBuilderScreenState extends State<WebsiteBuilderScreen> {
                   ),
                 ),
                 ElevatedButton.icon(
-                  onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-                      builder: (_) => const PublishedSiteScreen())),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const PublishedSiteScreen(),
+                    ),
+                  ),
                   style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.gold,
-                      foregroundColor: AppColors.burgundyDark),
+                    backgroundColor: AppColors.gold,
+                    foregroundColor: AppColors.burgundyDark,
+                  ),
                   icon: const Icon(Icons.open_in_new_rounded, size: 18),
                   label: const Text('Visit Live Site'),
                 ),
@@ -88,9 +103,13 @@ class _WebsiteBuilderScreenState extends State<WebsiteBuilderScreen> {
               _refresh();
             }),
             const SizedBox(height: 14),
-            const Text('Accent colour',
-                style: TextStyle(
-                    fontWeight: FontWeight.w600, color: AppColors.inkSoft)),
+            const Text(
+              'Accent colour',
+              style: TextStyle(
+                fontWeight: FontWeight.w600,
+                color: AppColors.inkSoft,
+              ),
+            ),
             const SizedBox(height: 10),
             Row(
               children: [
@@ -108,8 +127,7 @@ class _WebsiteBuilderScreenState extends State<WebsiteBuilderScreen> {
                         color: c,
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color:
-                              d.accent == c ? AppColors.ink : AppColors.line,
+                          color: d.accent == c ? AppColors.ink : AppColors.line,
                           width: d.accent == c ? 2.4 : 1,
                         ),
                       ),
@@ -147,10 +165,15 @@ class _WebsiteBuilderScreenState extends State<WebsiteBuilderScreen> {
           ]),
 
           _Group('Featured Products', [
-            for (final f in d.featured) _ProductEditor(item: f, onChanged: _refresh, onRemove: () {
-              d.removeFeatured(f);
-              setState(() {});
-            }),
+            for (final f in d.featured)
+              _ProductEditor(
+                item: f,
+                onChanged: _refresh,
+                onRemove: () {
+                  d.removeFeatured(f);
+                  setState(() {});
+                },
+              ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: () => setState(() => d.addFeatured()),
@@ -211,7 +234,8 @@ class _WebsiteBuilderScreenState extends State<WebsiteBuilderScreen> {
               ElevatedButton.icon(
                 onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
-                      content: Text('Website published to demo domain.')),
+                    content: Text('Website published to demo domain.'),
+                  ),
                 ),
                 icon: const Icon(Icons.publish_rounded, size: 18),
                 label: const Text('Publish Website'),
@@ -229,13 +253,19 @@ class _WebsiteBuilderScreenState extends State<WebsiteBuilderScreen> {
     );
   }
 
-  Widget _field(String label, String value, ValueChanged<String> onChanged,
-      {int lines = 1}) {
+  Widget _field(
+    String label,
+    String value,
+    ValueChanged<String> onChanged, {
+    int lines = 1,
+  }) {
     return TextFormField(
       initialValue: value,
       maxLines: lines,
       decoration: InputDecoration(
-          labelText: label, alignLabelWithHint: lines > 1),
+        labelText: label,
+        alignLabelWithHint: lines > 1,
+      ),
       onChanged: onChanged,
     );
   }
@@ -254,10 +284,7 @@ class _Group extends StatelessWidget {
       child: Panel(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SectionHeader(title),
-            ...children,
-          ],
+          children: [SectionHeader(title), ...children],
         ),
       ),
     );
@@ -269,8 +296,11 @@ class _ProductEditor extends StatelessWidget {
   final FeaturedItem item;
   final VoidCallback onChanged;
   final VoidCallback onRemove;
-  const _ProductEditor(
-      {required this.item, required this.onChanged, required this.onRemove});
+  const _ProductEditor({
+    required this.item,
+    required this.onChanged,
+    required this.onRemove,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -290,7 +320,9 @@ class _ProductEditor extends StatelessWidget {
                 child: TextFormField(
                   initialValue: item.name,
                   decoration: const InputDecoration(
-                      labelText: 'Product name', isDense: true),
+                    labelText: 'Product name',
+                    isDense: true,
+                  ),
                   onChanged: (v) {
                     item.name = v;
                     onChanged();
@@ -299,7 +331,10 @@ class _ProductEditor extends StatelessWidget {
               ),
               IconButton(
                 onPressed: onRemove,
-                icon: const Icon(Icons.delete_outline, color: AppColors.mutedRed),
+                icon: const Icon(
+                  Icons.delete_outline,
+                  color: AppColors.mutedRed,
+                ),
               ),
             ],
           ),
@@ -310,7 +345,9 @@ class _ProductEditor extends StatelessWidget {
                 child: TextFormField(
                   initialValue: item.detail,
                   decoration: const InputDecoration(
-                      labelText: 'Detail (metal/weight)', isDense: true),
+                    labelText: 'Detail (metal/weight)',
+                    isDense: true,
+                  ),
                   onChanged: (v) {
                     item.detail = v;
                     onChanged();
@@ -322,8 +359,10 @@ class _ProductEditor extends StatelessWidget {
                 width: 130,
                 child: TextFormField(
                   initialValue: item.price,
-                  decoration:
-                      const InputDecoration(labelText: 'Price', isDense: true),
+                  decoration: const InputDecoration(
+                    labelText: 'Price',
+                    isDense: true,
+                  ),
                   onChanged: (v) {
                     item.price = v;
                     onChanged();

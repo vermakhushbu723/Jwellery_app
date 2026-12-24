@@ -12,13 +12,13 @@ class ChequesScreen extends StatelessWidget {
   const ChequesScreen({super.key});
 
   (String, Color) _status(ChequeStatus s) => switch (s) {
-        ChequeStatus.cleared => ('Cleared', AppColors.darkGreen),
-        ChequeStatus.bounced => ('Bounced', AppColors.mutedRed),
-        ChequeStatus.received => ('Received', AppColors.amber),
-        ChequeStatus.deposited => ('Deposited', AppColors.burgundy),
-        ChequeStatus.cancelled => ('Cancelled', AppColors.inkSoft),
-        ChequeStatus.pending => ('Pending', AppColors.amber),
-      };
+    ChequeStatus.cleared => ('Cleared', AppColors.darkGreen),
+    ChequeStatus.bounced => ('Bounced', AppColors.mutedRed),
+    ChequeStatus.received => ('Received', AppColors.amber),
+    ChequeStatus.deposited => ('Deposited', AppColors.burgundy),
+    ChequeStatus.cancelled => ('Cancelled', AppColors.inkSoft),
+    ChequeStatus.pending => ('Pending', AppColors.amber),
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -41,17 +41,22 @@ class ChequesScreen extends StatelessWidget {
             for (final c in MockData.cheques)
               ListTile(
                 leading: const CircleAvatar(
-                    backgroundColor: AppColors.beige,
-                    child: Icon(Icons.receipt_long, color: AppColors.burgundy)),
-                title: Text('#${c.number} · ${c.bank}',
-                    style: const TextStyle(fontWeight: FontWeight.w600)),
+                  backgroundColor: AppColors.beige,
+                  child: Icon(Icons.receipt_long, color: AppColors.burgundy),
+                ),
+                title: Text(
+                  '#${c.number} · ${c.bank}',
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
                 subtitle: Text('${c.customer} · ${Fmt.date(c.date)}'),
                 trailing: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text(Fmt.money(c.amount),
-                        style: const TextStyle(fontWeight: FontWeight.w700)),
+                    Text(
+                      Fmt.money(c.amount),
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
                     StatusPill(_status(c.status).$1, _status(c.status).$2),
                   ],
                 ),

@@ -61,14 +61,17 @@ class FeaturePage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title,
-                        style: Theme.of(context)
-                            .textTheme
-                            .titleLarge
-                            ?.copyWith(fontSize: 24)),
+                    Text(
+                      title,
+                      style: Theme.of(
+                        context,
+                      ).textTheme.titleLarge?.copyWith(fontSize: 24),
+                    ),
                     const SizedBox(height: 4),
-                    Text(subtitle,
-                        style: const TextStyle(color: AppColors.inkSoft)),
+                    Text(
+                      subtitle,
+                      style: const TextStyle(color: AppColors.inkSoft),
+                    ),
                   ],
                 ),
               ),
@@ -84,49 +87,51 @@ class FeaturePage extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           if (stats.isNotEmpty) ...[
-            LayoutBuilder(builder: (context, c) {
-              final cols = c.maxWidth >= 1000
-                  ? 4
-                  : c.maxWidth >= 640
-                      ? 2
-                      : 1;
-              return GridView.count(
-                crossAxisCount: cols,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                mainAxisSpacing: 16,
-                crossAxisSpacing: 16,
-                childAspectRatio: 1.7,
-                children: stats,
-              );
-            }),
+            LayoutBuilder(
+              builder: (context, c) {
+                final cols = c.maxWidth >= 1000
+                    ? 4
+                    : c.maxWidth >= 640
+                    ? 2
+                    : 1;
+                return GridView.count(
+                  crossAxisCount: cols,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  mainAxisSpacing: 16,
+                  crossAxisSpacing: 16,
+                  childAspectRatio: 1.7,
+                  children: stats,
+                );
+              },
+            ),
             const SizedBox(height: 24),
           ],
           if (capabilities.isNotEmpty) ...[
             const SectionHeader('Module Capabilities'),
-            LayoutBuilder(builder: (context, c) {
-              final cols = c.maxWidth >= 1000
-                  ? 3
-                  : c.maxWidth >= 640
-                      ? 2
-                      : 1;
-              return GridView.count(
-                crossAxisCount: cols,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                mainAxisSpacing: 14,
-                crossAxisSpacing: 14,
-                childAspectRatio: 3.4,
-                children: [
-                  for (final cap in capabilities) _CapCard(text: cap, accent: accent),
-                ],
-              );
-            }),
+            LayoutBuilder(
+              builder: (context, c) {
+                final cols = c.maxWidth >= 1000
+                    ? 3
+                    : c.maxWidth >= 640
+                    ? 2
+                    : 1;
+                return GridView.count(
+                  crossAxisCount: cols,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  mainAxisSpacing: 14,
+                  crossAxisSpacing: 14,
+                  childAspectRatio: 3.4,
+                  children: [
+                    for (final cap in capabilities)
+                      _CapCard(text: cap, accent: accent),
+                  ],
+                );
+              },
+            ),
           ],
-          if (body != null) ...[
-            const SizedBox(height: 24),
-            body!,
-          ],
+          if (body != null) ...[const SizedBox(height: 24), body!],
         ],
       ),
     );
@@ -140,8 +145,13 @@ class DemoRow {
   final String subtitle;
   final String trailing;
   final Color? trailingColor;
-  const DemoRow(this.title, this.subtitle, this.trailing,
-      {this.icon = Icons.circle, this.trailingColor});
+  const DemoRow(
+    this.title,
+    this.subtitle,
+    this.trailing, {
+    this.icon = Icons.circle,
+    this.trailingColor,
+  });
 }
 
 /// A titled panel listing demo rows — a quick way to give any module page
@@ -150,11 +160,12 @@ class DemoList extends StatelessWidget {
   final String title;
   final List<DemoRow> rows;
   final Color accent;
-  const DemoList(
-      {super.key,
-      required this.title,
-      required this.rows,
-      this.accent = AppColors.burgundy});
+  const DemoList({
+    super.key,
+    required this.title,
+    required this.rows,
+    this.accent = AppColors.burgundy,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -178,8 +189,10 @@ class DemoList extends StatelessWidget {
                 backgroundColor: accent.withValues(alpha: 0.12),
                 child: Icon(r.icon, color: accent, size: 20),
               ),
-              title: Text(r.title,
-                  style: const TextStyle(fontWeight: FontWeight.w600)),
+              title: Text(
+                r.title,
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
               subtitle: r.subtitle.isEmpty ? null : Text(r.subtitle),
               trailing: r.trailing.isEmpty
                   ? null
@@ -211,8 +224,10 @@ class _CapCard extends StatelessWidget {
           Icon(Icons.check_circle_rounded, size: 18, color: accent),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(text,
-                style: const TextStyle(fontSize: 13, color: AppColors.ink)),
+            child: Text(
+              text,
+              style: const TextStyle(fontSize: 13, color: AppColors.ink),
+            ),
           ),
         ],
       ),

@@ -129,10 +129,14 @@ class _BrowserBar extends StatelessWidget {
                   const Icon(Icons.lock, size: 13, color: Colors.white70),
                   const SizedBox(width: 8),
                   Flexible(
-                    child: Text(domain,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                            color: Colors.white, fontSize: 12.5)),
+                    child: Text(
+                      domain,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 12.5,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -149,8 +153,9 @@ class _BrowserBar extends StatelessWidget {
   }
 
   Widget _dot(Color c) => Container(
-      width: 12,
-      height: 12,
-      margin: const EdgeInsets.only(right: 7),
-      decoration: BoxDecoration(color: c, shape: BoxShape.circle));
+    width: 12,
+    height: 12,
+    margin: const EdgeInsets.only(right: 7),
+    decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+  );
 }

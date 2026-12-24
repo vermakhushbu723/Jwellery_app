@@ -4,8 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jewel_platform/main.dart';
 
 void main() {
-  testWidgets('App boots on the public company profile',
-      (WidgetTester tester) async {
+  testWidgets('App boots on the public company profile', (
+    WidgetTester tester,
+  ) async {
     tester.view.physicalSize = const Size(1400, 1200);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);

@@ -22,14 +22,30 @@ class ServiceCatalogueScreen extends StatelessWidget {
       body: const DemoList(
         title: 'Service Orders',
         rows: [
-          DemoRow('Domain + Hosting Combo', 'Shree Gold Palace · ₹4,999/yr',
-              'Provisioned', icon: Icons.dns_rounded),
-          DemoRow('Website Builder Pro', 'Meena Jewellers · ₹2,499/yr',
-              'Active', icon: Icons.language_rounded),
-          DemoRow('Business Email (5)', 'Kalyan Silver House · ₹1,499/yr',
-              'Provisioning', icon: Icons.email_rounded),
-          DemoRow('SSL Certificate', 'Anmol Designs · ₹899/yr',
-              'Renew soon', icon: Icons.lock_rounded),
+          DemoRow(
+            'Domain + Hosting Combo',
+            'Shree Gold Palace · ₹4,999/yr',
+            'Provisioned',
+            icon: Icons.dns_rounded,
+          ),
+          DemoRow(
+            'Website Builder Pro',
+            'Meena Jewellers · ₹2,499/yr',
+            'Active',
+            icon: Icons.language_rounded,
+          ),
+          DemoRow(
+            'Business Email (5)',
+            'Kalyan Silver House · ₹1,499/yr',
+            'Provisioning',
+            icon: Icons.email_rounded,
+          ),
+          DemoRow(
+            'SSL Certificate',
+            'Anmol Designs · ₹899/yr',
+            'Renew soon',
+            icon: Icons.lock_rounded,
+          ),
         ],
       ),
     );

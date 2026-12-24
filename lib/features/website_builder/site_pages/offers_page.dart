@@ -19,39 +19,52 @@ class SiteOffersPage extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 50, horizontal: 24),
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-                colors: [AppColors.darkGreen, Color(0xFF34524A)]),
+              colors: [AppColors.darkGreen, Color(0xFF34524A)],
+            ),
             borderRadius: BorderRadius.circular(20),
           ),
           child: Column(
             children: [
-              Text('LIMITED PERIOD OFFER',
-                  style: TextStyle(
-                      color: data.accent,
-                      letterSpacing: 3,
-                      fontWeight: FontWeight.w700)),
+              Text(
+                'LIMITED PERIOD OFFER',
+                style: TextStyle(
+                  color: data.accent,
+                  letterSpacing: 3,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
               const SizedBox(height: 12),
-              Text(data.offerTitle,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 28,
-                      fontWeight: FontWeight.w800,
-                      fontFamily: 'serif')),
+              Text(
+                data.offerTitle,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 28,
+                  fontWeight: FontWeight.w800,
+                  fontFamily: 'serif',
+                ),
+              ),
               const SizedBox(height: 10),
-              Text(data.offerSub,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: Colors.white70)),
+              Text(
+                data.offerSub,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.white70),
+              ),
               const SizedBox(height: 22),
               ElevatedButton(
                 onPressed: () {},
                 style: ElevatedButton.styleFrom(
                   backgroundColor: data.accent,
                   foregroundColor: AppColors.burgundyDark,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 28,
+                    vertical: 16,
+                  ),
                 ),
-                child: const Text('Claim Offer',
-                    style: TextStyle(fontWeight: FontWeight.w700)),
+                child: const Text(
+                  'Claim Offer',
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
               ),
             ],
           ),
@@ -80,21 +93,31 @@ class SiteOffersPage extends StatelessWidget {
                     children: [
                       Row(
                         children: List.generate(
-                            5,
-                            (_) => Icon(Icons.star_rounded,
-                                color: data.accent, size: 18)),
+                          5,
+                          (_) => Icon(
+                            Icons.star_rounded,
+                            color: data.accent,
+                            size: 18,
+                          ),
+                        ),
                       ),
                       const SizedBox(height: 12),
-                      Text('“${t.text}”',
-                          style: const TextStyle(
-                              height: 1.5,
-                              color: AppColors.ink,
-                              fontSize: 14)),
+                      Text(
+                        '“${t.text}”',
+                        style: const TextStyle(
+                          height: 1.5,
+                          color: AppColors.ink,
+                          fontSize: 14,
+                        ),
+                      ),
                       const SizedBox(height: 12),
-                      Text('— ${t.name}',
-                          style: const TextStyle(
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.burgundy)),
+                      Text(
+                        '— ${t.name}',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.burgundy,
+                        ),
+                      ),
                     ],
                   ),
                 ),

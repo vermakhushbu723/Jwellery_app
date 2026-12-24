@@ -38,40 +38,38 @@ class BusinessCategory {
     int? colorValue,
     bool? active,
     List<String>? subcategories,
-  }) =>
-      BusinessCategory(
-        id: id,
-        name: name ?? this.name,
-        description: description ?? this.description,
-        group: group ?? this.group,
-        iconKey: iconKey ?? this.iconKey,
-        colorValue: colorValue ?? this.colorValue,
-        active: active ?? this.active,
-        subcategories: subcategories ?? this.subcategories,
-      );
+  }) => BusinessCategory(
+    id: id,
+    name: name ?? this.name,
+    description: description ?? this.description,
+    group: group ?? this.group,
+    iconKey: iconKey ?? this.iconKey,
+    colorValue: colorValue ?? this.colorValue,
+    active: active ?? this.active,
+    subcategories: subcategories ?? this.subcategories,
+  );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'description': description,
-        'group': group,
-        'iconKey': iconKey,
-        'colorValue': colorValue,
-        'active': active,
-        'subcategories': subcategories,
-      };
+    'id': id,
+    'name': name,
+    'description': description,
+    'group': group,
+    'iconKey': iconKey,
+    'colorValue': colorValue,
+    'active': active,
+    'subcategories': subcategories,
+  };
 
   factory BusinessCategory.fromJson(Map<String, dynamic> j) => BusinessCategory(
-        id: j['id'] as String,
-        name: j['name'] as String? ?? '',
-        description: j['description'] as String? ?? '',
-        group: j['group'] as String? ?? 'Other',
-        iconKey: j['iconKey'] as String? ?? 'category',
-        colorValue: j['colorValue'] as int? ?? 0xFF6A1B2A,
-        active: j['active'] as bool? ?? true,
-        subcategories:
-            (j['subcategories'] as List?)?.cast<String>() ?? const [],
-      );
+    id: j['id'] as String,
+    name: j['name'] as String? ?? '',
+    description: j['description'] as String? ?? '',
+    group: j['group'] as String? ?? 'Other',
+    iconKey: j['iconKey'] as String? ?? 'category',
+    colorValue: j['colorValue'] as int? ?? 0xFF6A1B2A,
+    active: j['active'] as bool? ?? true,
+    subcategories: (j['subcategories'] as List?)?.cast<String>() ?? const [],
+  );
 }
 
 /// Icons the admin can pick from. Kept as const references so Flutter's
@@ -171,7 +169,9 @@ class CategoryStore extends ChangeNotifier {
   Future<void> _save() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(
-        _prefsKey, jsonEncode(_items.map((e) => e.toJson()).toList()));
+      _prefsKey,
+      jsonEncode(_items.map((e) => e.toJson()).toList()),
+    );
   }
 
   String newId() => 'cat_${DateTime.now().microsecondsSinceEpoch}';

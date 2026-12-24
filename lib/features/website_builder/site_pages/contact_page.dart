@@ -15,22 +15,24 @@ class SiteContactPage extends StatelessWidget {
       eyebrow: 'Get in touch',
       title: 'Visit or Enquire',
       accent: data.accent,
-      child: LayoutBuilder(builder: (context, c) {
-        final wide = c.maxWidth >= 720;
-        final info = _Info(data: data);
-        final form = _Form(accent: data.accent);
-        if (!wide) {
-          return Column(children: [info, const SizedBox(height: 24), form]);
-        }
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(child: info),
-            const SizedBox(width: 40),
-            Expanded(child: form),
-          ],
-        );
-      }),
+      child: LayoutBuilder(
+        builder: (context, c) {
+          final wide = c.maxWidth >= 720;
+          final info = _Info(data: data);
+          final form = _Form(accent: data.accent);
+          if (!wide) {
+            return Column(children: [info, const SizedBox(height: 24), form]);
+          }
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: info),
+              const SizedBox(width: 40),
+              Expanded(child: form),
+            ],
+          );
+        },
+      ),
     );
   }
 }
@@ -42,16 +44,16 @@ class _Info extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget row(IconData i, String t) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(i, color: data.accent, size: 20),
-              const SizedBox(width: 12),
-              Expanded(child: Text(t, style: const TextStyle(height: 1.5))),
-            ],
-          ),
-        );
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(i, color: data.accent, size: 20),
+          const SizedBox(width: 12),
+          Expanded(child: Text(t, style: const TextStyle(height: 1.5))),
+        ],
+      ),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -72,8 +74,10 @@ class _Info extends StatelessWidget {
               children: [
                 Icon(Icons.map_rounded, color: AppColors.burgundy, size: 34),
                 SizedBox(height: 6),
-                Text('Google Maps location',
-                    style: TextStyle(color: AppColors.inkSoft)),
+                Text(
+                  'Google Maps location',
+                  style: TextStyle(color: AppColors.inkSoft),
+                ),
               ],
             ),
           ),
@@ -101,12 +105,15 @@ class _Form extends StatelessWidget {
           const TextField(decoration: InputDecoration(labelText: 'Your name')),
           const SizedBox(height: 14),
           const TextField(
-              decoration: InputDecoration(labelText: 'Mobile number')),
+            decoration: InputDecoration(labelText: 'Mobile number'),
+          ),
           const SizedBox(height: 14),
           const TextField(
             maxLines: 3,
             decoration: InputDecoration(
-                labelText: 'Your enquiry', alignLabelWithHint: true),
+              labelText: 'Your enquiry',
+              alignLabelWithHint: true,
+            ),
           ),
           const SizedBox(height: 16),
           SizedBox(
@@ -116,9 +123,10 @@ class _Form extends StatelessWidget {
                 const SnackBar(content: Text('Enquiry sent (demo)')),
               ),
               style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.burgundy,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 16)),
+                backgroundColor: AppColors.burgundy,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 16),
+              ),
               icon: const Icon(Icons.send_rounded, size: 18),
               label: const Text('Send Enquiry'),
             ),

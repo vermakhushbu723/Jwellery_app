@@ -13,8 +13,7 @@ class KycReviewScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final pending = MockData.vendors
-        .where((v) =>
-            v.kyc == KycStatus.pending || v.kyc == KycStatus.moreInfo)
+        .where((v) => v.kyc == KycStatus.pending || v.kyc == KycStatus.moreInfo)
         .toList();
     return FeaturePage(
       title: 'KYC Review',
@@ -39,11 +38,16 @@ class KycReviewScreen extends StatelessWidget {
             for (final v in pending)
               ListTile(
                 leading: const CircleAvatar(
-                    backgroundColor: AppColors.beige,
-                    child: Icon(Icons.description_outlined,
-                        color: AppColors.burgundy)),
-                title: Text(v.businessName,
-                    style: const TextStyle(fontWeight: FontWeight.w600)),
+                  backgroundColor: AppColors.beige,
+                  child: Icon(
+                    Icons.description_outlined,
+                    color: AppColors.burgundy,
+                  ),
+                ),
+                title: Text(
+                  v.businessName,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
                 subtitle: Text('${v.id} · ${v.ownerName} · ${v.city}'),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -51,7 +55,8 @@ class KycReviewScreen extends StatelessWidget {
                     TextButton(onPressed: () {}, child: const Text('Reject')),
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.darkGreen),
+                        backgroundColor: AppColors.darkGreen,
+                      ),
                       onPressed: () {},
                       child: const Text('Approve'),
                     ),

@@ -33,10 +33,14 @@ class AuditLogsScreen extends StatelessWidget {
           children: [
             for (final l in _logs)
               ListTile(
-                leading: const Icon(Icons.verified_user_outlined,
-                    color: AppColors.burgundy),
-                title: Text(l.$1,
-                    style: const TextStyle(fontWeight: FontWeight.w600)),
+                leading: const Icon(
+                  Icons.verified_user_outlined,
+                  color: AppColors.burgundy,
+                ),
+                title: Text(
+                  l.$1,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
                 subtitle: Text(l.$2),
               ),
           ],

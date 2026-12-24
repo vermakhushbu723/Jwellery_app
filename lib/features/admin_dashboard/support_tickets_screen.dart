@@ -10,7 +10,12 @@ class SupportTicketsScreen extends StatelessWidget {
 
   static const _tickets = [
     ('TKT-201', 'Invoice print alignment issue', 'Open', AppColors.amber),
-    ('TKT-202', 'Unable to add staff account', 'In Progress', AppColors.burgundy),
+    (
+      'TKT-202',
+      'Unable to add staff account',
+      'In Progress',
+      AppColors.burgundy,
+    ),
     ('TKT-203', 'Domain renewal query', 'Resolved', AppColors.darkGreen),
   ];
 
@@ -31,10 +36,14 @@ class SupportTicketsScreen extends StatelessWidget {
           children: [
             for (final t in _tickets)
               ListTile(
-                leading: const Icon(Icons.confirmation_number_rounded,
-                    color: AppColors.burgundy),
-                title: Text(t.$2,
-                    style: const TextStyle(fontWeight: FontWeight.w600)),
+                leading: const Icon(
+                  Icons.confirmation_number_rounded,
+                  color: AppColors.burgundy,
+                ),
+                title: Text(
+                  t.$2,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
                 subtitle: Text(t.$1),
                 trailing: StatusPill(t.$3, t.$4),
               ),

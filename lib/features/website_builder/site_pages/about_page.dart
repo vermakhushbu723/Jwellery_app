@@ -20,10 +20,15 @@ class SiteAboutPage extends StatelessWidget {
         children: [
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 760),
-            child: Text(data.aboutText,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                    fontSize: 15, height: 1.7, color: AppColors.ink)),
+            child: Text(
+              data.aboutText,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 15,
+                height: 1.7,
+                color: AppColors.ink,
+              ),
+            ),
           ),
           const SizedBox(height: 34),
           Wrap(
@@ -34,14 +39,19 @@ class SiteAboutPage extends StatelessWidget {
               for (final s in data.stats)
                 Column(
                   children: [
-                    Text(s.value,
-                        style: TextStyle(
-                            fontSize: 34,
-                            fontWeight: FontWeight.w800,
-                            color: data.accent)),
+                    Text(
+                      s.value,
+                      style: TextStyle(
+                        fontSize: 34,
+                        fontWeight: FontWeight.w800,
+                        color: data.accent,
+                      ),
+                    ),
                     const SizedBox(height: 4),
-                    Text(s.label,
-                        style: const TextStyle(color: AppColors.inkSoft)),
+                    Text(
+                      s.label,
+                      style: const TextStyle(color: AppColors.inkSoft),
+                    ),
                   ],
                 ),
             ],

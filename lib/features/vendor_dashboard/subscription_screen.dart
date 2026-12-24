@@ -25,20 +25,23 @@ class SubscriptionScreen extends StatelessWidget {
       accent: AppColors.gold,
       stats: const [
         StatCard(
-            label: 'Current Plan',
-            value: 'Annual',
-            icon: Icons.verified_rounded,
-            accent: AppColors.darkGreen,
-            sub: 'Renews 14 May 2027'),
+          label: 'Current Plan',
+          value: 'Annual',
+          icon: Icons.verified_rounded,
+          accent: AppColors.darkGreen,
+          sub: 'Renews 14 May 2027',
+        ),
         StatCard(
-            label: 'Staff Seats',
-            value: '5 / 10',
-            icon: Icons.people_rounded),
+          label: 'Staff Seats',
+          value: '5 / 10',
+          icon: Icons.people_rounded,
+        ),
         StatCard(
-            label: 'Storage Used',
-            value: '2.1 / 20 GB',
-            icon: Icons.cloud_rounded,
-            accent: AppColors.burgundy),
+          label: 'Storage Used',
+          value: '2.1 / 20 GB',
+          icon: Icons.cloud_rounded,
+          accent: AppColors.burgundy,
+        ),
       ],
       capabilities: const [
         'Online payment, confirmation, invoice/receipt, transaction history',
@@ -54,21 +57,30 @@ class SubscriptionScreen extends StatelessWidget {
             for (final p in _plans)
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.workspace_premium_rounded,
-                    color: AppColors.gold),
-                title: Text(p.$1,
-                    style: const TextStyle(fontWeight: FontWeight.w600)),
+                leading: const Icon(
+                  Icons.workspace_premium_rounded,
+                  color: AppColors.gold,
+                ),
+                title: Text(
+                  p.$1,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
                 subtitle: Text(p.$2),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(p.$3,
-                        style: const TextStyle(
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.burgundy)),
+                    Text(
+                      p.$3,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.burgundy,
+                      ),
+                    ),
                     const SizedBox(width: 12),
                     OutlinedButton(
-                        onPressed: () {}, child: const Text('Choose')),
+                      onPressed: () {},
+                      child: const Text('Choose'),
+                    ),
                   ],
                 ),
               ),

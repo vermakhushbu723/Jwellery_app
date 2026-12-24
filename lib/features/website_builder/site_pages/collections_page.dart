@@ -37,14 +37,21 @@ class SiteCollectionsPage extends StatelessWidget {
                     child: Icon(c.icon, color: data.accent, size: 30),
                   ),
                   const SizedBox(height: 16),
-                  Text(c.name,
-                      style: const TextStyle(
-                          fontSize: 18, fontWeight: FontWeight.w700)),
+                  Text(
+                    c.name,
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                   const SizedBox(height: 6),
-                  const Text('View designs →',
-                      style: TextStyle(
-                          color: AppColors.burgundy,
-                          fontWeight: FontWeight.w600)),
+                  const Text(
+                    'View designs →',
+                    style: TextStyle(
+                      color: AppColors.burgundy,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ],
               ),
             ),

@@ -68,23 +68,33 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                           color: AppColors.burgundy,
                           borderRadius: BorderRadius.circular(14),
                         ),
-                        child: const Icon(Icons.admin_panel_settings_rounded,
-                            color: AppColors.gold, size: 30),
+                        child: const Icon(
+                          Icons.admin_panel_settings_rounded,
+                          color: AppColors.gold,
+                          size: 30,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 16),
                     const Center(
-                      child: Text('Admin Console',
-                          style: TextStyle(
-                              color: AppColors.burgundy,
-                              fontSize: 22,
-                              fontWeight: FontWeight.w800)),
+                      child: Text(
+                        'Admin Console',
+                        style: TextStyle(
+                          color: AppColors.burgundy,
+                          fontSize: 22,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
                     ),
                     const SizedBox(height: 4),
                     const Center(
-                      child: Text('Owner access only — please sign in',
-                          style: TextStyle(
-                              color: AppColors.inkSoft, fontSize: 13)),
+                      child: Text(
+                        'Owner access only — please sign in',
+                        style: TextStyle(
+                          color: AppColors.inkSoft,
+                          fontSize: 13,
+                        ),
+                      ),
                     ),
                     const SizedBox(height: 24),
                     TextFormField(
@@ -107,11 +117,12 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                         prefixIcon: const Icon(Icons.lock_outline_rounded),
                         border: const OutlineInputBorder(),
                         suffixIcon: IconButton(
-                          icon: Icon(_obscure
-                              ? Icons.visibility_off_rounded
-                              : Icons.visibility_rounded),
-                          onPressed: () =>
-                              setState(() => _obscure = !_obscure),
+                          icon: Icon(
+                            _obscure
+                                ? Icons.visibility_off_rounded
+                                : Icons.visibility_rounded,
+                          ),
+                          onPressed: () => setState(() => _obscure = !_obscure),
                         ),
                       ),
                       validator: (v) =>
@@ -119,9 +130,13 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                     ),
                     if (_error != null) ...[
                       const SizedBox(height: 12),
-                      Text(_error!,
-                          style: const TextStyle(
-                              color: AppColors.mutedRed, fontSize: 13)),
+                      Text(
+                        _error!,
+                        style: const TextStyle(
+                          color: AppColors.mutedRed,
+                          fontSize: 13,
+                        ),
+                      ),
                     ],
                     const SizedBox(height: 22),
                     FilledButton(
@@ -130,9 +145,13 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                         padding: const EdgeInsets.symmetric(vertical: 15),
                       ),
                       onPressed: _login,
-                      child: const Text('Sign in',
-                          style: TextStyle(
-                              fontSize: 15, fontWeight: FontWeight.w700)),
+                      child: const Text(
+                        'Sign in',
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     ),
                     const SizedBox(height: 16),
                     Container(
@@ -143,8 +162,10 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                       ),
                       child: const Text(
                         'Demo login — username: admin  •  password: admin123',
-                        style:
-                            TextStyle(color: AppColors.inkSoft, fontSize: 12),
+                        style: TextStyle(
+                          color: AppColors.inkSoft,
+                          fontSize: 12,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 10),

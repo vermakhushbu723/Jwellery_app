@@ -26,19 +26,22 @@ class RevenueReportsScreen extends StatelessWidget {
       accent: AppColors.darkGreen,
       stats: const [
         StatCard(
-            label: 'Total Revenue (MTD)',
-            value: '₹7.56 L',
-            icon: Icons.account_balance_wallet_rounded,
-            accent: AppColors.darkGreen),
+          label: 'Total Revenue (MTD)',
+          value: '₹7.56 L',
+          icon: Icons.account_balance_wallet_rounded,
+          accent: AppColors.darkGreen,
+        ),
         StatCard(
-            label: 'Active Subscriptions',
-            value: '312',
-            icon: Icons.verified_rounded),
+          label: 'Active Subscriptions',
+          value: '312',
+          icon: Icons.verified_rounded,
+        ),
         StatCard(
-            label: 'Expiring Soon',
-            value: '27',
-            icon: Icons.timelapse_rounded,
-            accent: AppColors.amber),
+          label: 'Expiring Soon',
+          value: '27',
+          icon: Icons.timelapse_rounded,
+          accent: AppColors.amber,
+        ),
       ],
       body: Panel(
         child: Column(
@@ -49,8 +52,10 @@ class RevenueReportsScreen extends StatelessWidget {
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading: Icon(r.$2, color: AppColors.burgundy),
-                title: Text(r.$1,
-                    style: const TextStyle(fontWeight: FontWeight.w600)),
+                title: Text(
+                  r.$1,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
                 trailing: const Icon(Icons.download_rounded, size: 18),
                 onTap: () {},
               ),

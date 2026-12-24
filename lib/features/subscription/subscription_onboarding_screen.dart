@@ -86,8 +86,11 @@ class _SubscriptionOnboardingScreenState
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        icon: const Icon(Icons.verified_rounded,
-            color: AppColors.darkGreen, size: 40),
+        icon: const Icon(
+          Icons.verified_rounded,
+          color: AppColors.darkGreen,
+          size: 40,
+        ),
         title: const Text('Subscription activated'),
         content: Text(
           'Your "${plan.name}" plan (${plan.price}${plan.period}) is now active. '
@@ -100,7 +103,8 @@ class _SubscriptionOnboardingScreenState
               Navigator.of(ctx).pop();
               Navigator.of(context).pushReplacement(
                 MaterialPageRoute(
-                    builder: (_) => const AppShell(area: AppArea.vendor)),
+                  builder: (_) => const AppShell(area: AppArea.vendor),
+                ),
               );
             },
             child: const Text('Enter Vendor Workspace'),
@@ -116,8 +120,8 @@ class _SubscriptionOnboardingScreenState
     final cols = w >= 1000
         ? 3
         : w >= 680
-            ? 2
-            : 1;
+        ? 2
+        : 1;
 
     return Scaffold(
       backgroundColor: AppColors.ivory,
@@ -139,9 +143,10 @@ class _SubscriptionOnboardingScreenState
                   'Become a Vendor',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                      color: AppColors.burgundy,
-                      fontSize: 28,
-                      fontWeight: FontWeight.w800),
+                    color: AppColors.burgundy,
+                    fontSize: 28,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
                 const SizedBox(height: 6),
                 const Text(
@@ -185,16 +190,19 @@ class _SubscriptionOnboardingScreenState
                         'Subscribe to ${kOnboardingPlans[_selected].name} '
                         '${kOnboardingPlans[_selected].price}',
                         style: const TextStyle(
-                            fontSize: 15, fontWeight: FontWeight.w700),
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ),
                 ),
                 const SizedBox(height: 10),
                 const Center(
-                  child: Text('Secure payment • Cancel anytime',
-                      style:
-                          TextStyle(color: AppColors.inkSoft, fontSize: 12)),
+                  child: Text(
+                    'Secure payment • Cancel anytime',
+                    style: TextStyle(color: AppColors.inkSoft, fontSize: 12),
+                  ),
                 ),
                 const SizedBox(height: 20),
               ],
@@ -210,8 +218,11 @@ class _PlanCard extends StatelessWidget {
   final SubPlan plan;
   final bool selected;
   final VoidCallback onTap;
-  const _PlanCard(
-      {required this.plan, required this.selected, required this.onTap});
+  const _PlanCard({
+    required this.plan,
+    required this.selected,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -236,27 +247,35 @@ class _PlanCard extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: Text(plan.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                            color: AppColors.ink,
-                            fontSize: 18,
-                            fontWeight: FontWeight.w800)),
+                    child: Text(
+                      plan.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: AppColors.ink,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
                   ),
                   if (plan.popular)
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 3),
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.gold,
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: const Text('POPULAR',
-                          style: TextStyle(
-                              color: AppColors.burgundyDark,
-                              fontSize: 10,
-                              fontWeight: FontWeight.w800)),
+                      child: const Text(
+                        'POPULAR',
+                        style: TextStyle(
+                          color: AppColors.burgundyDark,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
                     ),
                 ],
               ),
@@ -265,62 +284,92 @@ class _PlanCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.baseline,
                 textBaseline: TextBaseline.alphabetic,
                 children: [
-                  Text(plan.price,
-                      style: const TextStyle(
-                          color: AppColors.burgundy,
-                          fontSize: 26,
-                          fontWeight: FontWeight.w800)),
-                  Text(plan.period,
-                      style: const TextStyle(
-                          color: AppColors.inkSoft, fontSize: 13)),
+                  Text(
+                    plan.price,
+                    style: const TextStyle(
+                      color: AppColors.burgundy,
+                      fontSize: 26,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  Text(
+                    plan.period,
+                    style: const TextStyle(
+                      color: AppColors.inkSoft,
+                      fontSize: 13,
+                    ),
+                  ),
                 ],
               ),
               const SizedBox(height: 6),
-              Text(plan.tagline,
-                  style: const TextStyle(
-                      color: AppColors.inkSoft, fontSize: 12, height: 1.4)),
+              Text(
+                plan.tagline,
+                style: const TextStyle(
+                  color: AppColors.inkSoft,
+                  fontSize: 12,
+                  height: 1.4,
+                ),
+              ),
               const Divider(height: 22, color: AppColors.line),
-              ...plan.features.map((f) => Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Icon(Icons.check_circle_rounded,
-                            color: AppColors.darkGreen, size: 17),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(f,
-                              style: const TextStyle(
-                                  color: AppColors.ink,
-                                  fontSize: 12.5,
-                                  height: 1.35)),
+              ...plan.features.map(
+                (f) => Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(
+                        Icons.check_circle_rounded,
+                        color: AppColors.darkGreen,
+                        size: 17,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          f,
+                          style: const TextStyle(
+                            color: AppColors.ink,
+                            fontSize: 12.5,
+                            height: 1.35,
+                          ),
                         ),
-                      ],
-                    ),
-                  )),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
               const SizedBox(height: 4),
               if (selected)
                 const Row(
                   children: [
-                    Icon(Icons.radio_button_checked,
-                        color: AppColors.burgundy, size: 18),
+                    Icon(
+                      Icons.radio_button_checked,
+                      color: AppColors.burgundy,
+                      size: 18,
+                    ),
                     SizedBox(width: 6),
-                    Text('Selected',
-                        style: TextStyle(
-                            color: AppColors.burgundy,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 13)),
+                    Text(
+                      'Selected',
+                      style: TextStyle(
+                        color: AppColors.burgundy,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 13,
+                      ),
+                    ),
                   ],
                 )
               else
                 const Row(
                   children: [
-                    Icon(Icons.radio_button_unchecked,
-                        color: AppColors.inkSoft, size: 18),
+                    Icon(
+                      Icons.radio_button_unchecked,
+                      color: AppColors.inkSoft,
+                      size: 18,
+                    ),
                     SizedBox(width: 6),
-                    Text('Select plan',
-                        style:
-                            TextStyle(color: AppColors.inkSoft, fontSize: 13)),
+                    Text(
+                      'Select plan',
+                      style: TextStyle(color: AppColors.inkSoft, fontSize: 13),
+                    ),
                   ],
                 ),
             ],

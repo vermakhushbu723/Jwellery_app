@@ -64,8 +64,11 @@ enum AppArea { vendor, admin }
 const List<NavGroup> kVendorGroups = [
   NavGroup('Overview', [
     NavEntry('Dashboard', Icons.dashboard_rounded, VendorDashboardScreen()),
-    NavEntry('Notifications', Icons.notifications_rounded,
-        NotificationsScreen()),
+    NavEntry(
+      'Notifications',
+      Icons.notifications_rounded,
+      NotificationsScreen(),
+    ),
   ]),
   NavGroup('Sales & Billing', [
     NavEntry('Billing / POS', Icons.receipt_long_rounded, BillingScreen()),
@@ -93,11 +96,17 @@ const List<NavGroup> kVendorGroups = [
     NavEntry('Domain & Hosting', Icons.dns_rounded, DomainHostingScreen()),
   ]),
   NavGroup('Account', [
-    NavEntry('Subscription', Icons.card_membership_rounded,
-        SubscriptionScreen()),
+    NavEntry(
+      'Subscription',
+      Icons.card_membership_rounded,
+      SubscriptionScreen(),
+    ),
     NavEntry('Staff & Roles', Icons.badge_rounded, StaffRolesScreen()),
-    NavEntry('Business Profile & KYC', Icons.verified_user_rounded,
-        BusinessProfileScreen()),
+    NavEntry(
+      'Business Profile & KYC',
+      Icons.verified_user_rounded,
+      BusinessProfileScreen(),
+    ),
     NavEntry('Settings', Icons.settings_rounded, SettingsScreen()),
   ]),
 ];
@@ -109,34 +118,57 @@ const List<NavGroup> kAdminGroups = [
     NavEntry('Orders & GMV', Icons.insights_rounded, PlatformOrdersScreen()),
   ]),
   NavGroup('Vendors', [
-    NavEntry('Vendor Management', Icons.store_mall_directory_rounded,
-        VendorManagementScreen()),
+    NavEntry(
+      'Vendor Management',
+      Icons.store_mall_directory_rounded,
+      VendorManagementScreen(),
+    ),
     NavEntry('KYC Review', Icons.fact_check_rounded, KycReviewScreen()),
-    NavEntry('Business Categories', Icons.account_tree_rounded,
-        CategoriesScreen()),
+    NavEntry(
+      'Business Categories',
+      Icons.account_tree_rounded,
+      CategoriesScreen(),
+    ),
   ]),
   NavGroup('Monetisation', [
     NavEntry('Subscription Plans', Icons.sell_rounded, PlansScreen()),
-    NavEntry('Commission & Settlements', Icons.percent_rounded,
-        CommissionScreen()),
-    NavEntry('Revenue Reports', Icons.query_stats_rounded,
-        RevenueReportsScreen()),
+    NavEntry(
+      'Commission & Settlements',
+      Icons.percent_rounded,
+      CommissionScreen(),
+    ),
+    NavEntry(
+      'Revenue Reports',
+      Icons.query_stats_rounded,
+      RevenueReportsScreen(),
+    ),
   ]),
   NavGroup('Services', [
-    NavEntry('Advertising Management', Icons.campaign_rounded,
-        AdManagementScreen()),
-    NavEntry('Service Catalogue', Icons.inventory_rounded,
-        ServiceCatalogueScreen()),
+    NavEntry(
+      'Advertising Management',
+      Icons.campaign_rounded,
+      AdManagementScreen(),
+    ),
+    NavEntry(
+      'Service Catalogue',
+      Icons.inventory_rounded,
+      ServiceCatalogueScreen(),
+    ),
   ]),
   NavGroup('Platform', [
-    NavEntry('Roles & Permissions', Icons.admin_panel_settings_rounded,
-        RolesPermissionsScreen()),
-    NavEntry('Support Tickets', Icons.support_agent_rounded,
-        SupportTicketsScreen()),
+    NavEntry(
+      'Roles & Permissions',
+      Icons.admin_panel_settings_rounded,
+      RolesPermissionsScreen(),
+    ),
+    NavEntry(
+      'Support Tickets',
+      Icons.support_agent_rounded,
+      SupportTicketsScreen(),
+    ),
     NavEntry('Announcements', Icons.campaign_outlined, AnnouncementsScreen()),
     NavEntry('Audit Logs', Icons.history_rounded, AuditLogsScreen()),
-    NavEntry('Platform Settings', Icons.tune_rounded,
-        PlatformSettingsScreen()),
+    NavEntry('Platform Settings', Icons.tune_rounded, PlatformSettingsScreen()),
   ]),
 ];
 
@@ -189,9 +221,9 @@ class _AppShellState extends State<AppShell> {
   NavEntry get _current => _groups[_group].entries[_entry];
 
   void _select(int g, int e) => setState(() {
-        _group = g;
-        _entry = e;
-      });
+    _group = g;
+    _entry = e;
+  });
 
   void _logout() {
     Navigator.of(context).popUntil((r) => r.isFirst);
@@ -239,7 +271,8 @@ class _AppShellState extends State<AppShell> {
     // ---- Mobile / app-style layout ----
     // Which bottom-nav item (if any) matches the current page; else "More".
     int selectedBottom = _shortcuts.indexWhere(
-        (s) => s.group == _group && s.entry == _entry);
+      (s) => s.group == _group && s.entry == _entry,
+    );
     if (selectedBottom < 0) selectedBottom = _shortcuts.length; // the More tab
 
     return Scaffold(
@@ -247,8 +280,10 @@ class _AppShellState extends State<AppShell> {
       backgroundColor: AppColors.ivory,
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        title: Text(_current.label,
-            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18)),
+        title: Text(
+          _current.label,
+          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
+        ),
         backgroundColor: AppColors.burgundy,
         foregroundColor: Colors.white,
         actions: [
@@ -261,7 +296,11 @@ class _AppShellState extends State<AppShell> {
             child: CircleAvatar(
               radius: 15,
               backgroundColor: AppColors.goldSoft,
-              child: Icon(Icons.person, color: AppColors.burgundyDark, size: 18),
+              child: Icon(
+                Icons.person,
+                color: AppColors.burgundyDark,
+                size: 18,
+              ),
             ),
           ),
         ],
@@ -299,7 +338,9 @@ class _AppShellState extends State<AppShell> {
           for (final s in _shortcuts)
             NavigationDestination(icon: Icon(s.icon), label: s.label),
           const NavigationDestination(
-              icon: Icon(Icons.menu_rounded), label: 'More'),
+            icon: Icon(Icons.menu_rounded),
+            label: 'More',
+          ),
         ],
       ),
     );
@@ -339,17 +380,22 @@ class _SidebarContent extends StatelessWidget {
                     color: AppColors.gold,
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: const Icon(Icons.diamond_rounded,
-                      color: AppColors.burgundyDark, size: 20),
+                  child: const Icon(
+                    Icons.diamond_rounded,
+                    color: AppColors.burgundyDark,
+                    size: 20,
+                  ),
                 ),
                 const SizedBox(width: 12),
                 const Expanded(
-                  child: Text('Jewel Platform',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 16,
-                      )),
+                  child: Text(
+                    'Jewel Platform',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 16,
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -428,11 +474,14 @@ class _SidebarContent extends StatelessWidget {
                 const CircleAvatar(
                   backgroundColor: AppColors.goldSoft,
                   radius: 16,
-                  child: Text('RS',
-                      style: TextStyle(
-                          color: AppColors.burgundyDark,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 12)),
+                  child: Text(
+                    'RS',
+                    style: TextStyle(
+                      color: AppColors.burgundyDark,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 12,
+                    ),
+                  ),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -440,27 +489,35 @@ class _SidebarContent extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                          area == AppArea.vendor
-                              ? 'Rakesh Soni'
-                              : 'Platform Admin',
-                          style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600)),
+                        area == AppArea.vendor
+                            ? 'Rakesh Soni'
+                            : 'Platform Admin',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                       Text(
-                          area == AppArea.vendor
-                              ? 'Shree Gold Palace'
-                              : 'Super Admin',
-                          style: const TextStyle(
-                              color: Colors.white70, fontSize: 11)),
+                        area == AppArea.vendor
+                            ? 'Shree Gold Palace'
+                            : 'Super Admin',
+                        style: const TextStyle(
+                          color: Colors.white70,
+                          fontSize: 11,
+                        ),
+                      ),
                     ],
                   ),
                 ),
                 IconButton(
                   tooltip: 'Switch role / Log out',
                   onPressed: onLogout,
-                  icon: const Icon(Icons.logout_rounded,
-                      color: Colors.white70, size: 20),
+                  icon: const Icon(
+                    Icons.logout_rounded,
+                    color: Colors.white70,
+                    size: 20,
+                  ),
                 ),
               ],
             ),
@@ -475,8 +532,11 @@ class _NavItem extends StatelessWidget {
   final NavEntry entry;
   final bool selected;
   final VoidCallback onTap;
-  const _NavItem(
-      {required this.entry, required this.selected, required this.onTap});
+  const _NavItem({
+    required this.entry,
+    required this.selected,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -494,17 +554,18 @@ class _NavItem extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
             child: Row(
               children: [
-                Icon(entry.icon,
-                    size: 19,
-                    color: selected ? AppColors.gold : Colors.white70),
+                Icon(
+                  entry.icon,
+                  size: 19,
+                  color: selected ? AppColors.gold : Colors.white70,
+                ),
                 const SizedBox(width: 13),
                 Expanded(
                   child: Text(
                     entry.label,
                     style: TextStyle(
                       color: selected ? Colors.white : Colors.white70,
-                      fontWeight:
-                          selected ? FontWeight.w600 : FontWeight.w500,
+                      fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
                       fontSize: 13.5,
                     ),
                   ),
@@ -514,7 +575,9 @@ class _NavItem extends StatelessWidget {
                     width: 6,
                     height: 6,
                     decoration: const BoxDecoration(
-                        color: AppColors.gold, shape: BoxShape.circle),
+                      color: AppColors.gold,
+                      shape: BoxShape.circle,
+                    ),
                   ),
               ],
             ),
@@ -540,11 +603,12 @@ class _TopBar extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Text(title,
-              style: Theme.of(context)
-                  .textTheme
-                  .titleLarge
-                  ?.copyWith(fontSize: 22)),
+          Text(
+            title,
+            style: Theme.of(
+              context,
+            ).textTheme.titleLarge?.copyWith(fontSize: 22),
+          ),
           const Spacer(),
           SizedBox(
             width: 280,
@@ -555,7 +619,8 @@ class _TopBar extends StatelessWidget {
                 isDense: true,
                 contentPadding: const EdgeInsets.symmetric(vertical: 10),
                 border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12)),
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
             ),
           ),

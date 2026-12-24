@@ -10,13 +10,15 @@ import 'package:jewel_platform/features/website_builder/published_site_screen.da
 /// Workspace-focused tests pump the shell directly with a fixed area.
 Future<void> _enterVendor(WidgetTester tester) async {
   await tester.pumpWidget(
-      const MaterialApp(home: AppShell(area: AppArea.vendor)));
+    const MaterialApp(home: AppShell(area: AppArea.vendor)),
+  );
   await tester.pumpAndSettle();
 }
 
 Future<void> _enterAdmin(WidgetTester tester) async {
   await tester.pumpWidget(
-      const MaterialApp(home: AppShell(area: AppArea.admin)));
+    const MaterialApp(home: AppShell(area: AppArea.admin)),
+  );
   await tester.pumpAndSettle();
 }
 
@@ -40,8 +42,9 @@ void main() {
   });
 
   // ---- Subscription gate: vendor must subscribe before access ----
-  testWidgets('Become a Vendor -> subscription -> vendor workspace',
-      (tester) async {
+  testWidgets('Become a Vendor -> subscription -> vendor workspace', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1400, 1200);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
@@ -82,8 +85,9 @@ void main() {
   });
 
   // ---- Admin login gate (/admin) ----
-  testWidgets('Admin login rejects wrong password, accepts demo creds',
-      (tester) async {
+  testWidgets('Admin login rejects wrong password, accepts demo creds', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1200, 1000);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
@@ -95,8 +99,9 @@ void main() {
         GoRoute(path: '/', builder: (c, s) => const Scaffold()),
         GoRoute(path: '/admin', builder: (c, s) => const AdminLoginScreen()),
         GoRoute(
-            path: '/admin/console',
-            builder: (c, s) => const AppShell(area: AppArea.admin)),
+          path: '/admin/console',
+          builder: (c, s) => const AppShell(area: AppArea.admin),
+        ),
       ],
     );
     await tester.pumpWidget(MaterialApp.router(routerConfig: router));
@@ -106,14 +111,18 @@ void main() {
 
     // Wrong password -> error, stays on login.
     await tester.enterText(
-        find.widgetWithText(TextFormField, 'Password'), 'wrong');
+      find.widgetWithText(TextFormField, 'Password'),
+      'wrong',
+    );
     await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Invalid admin'), findsOneWidget);
 
     // Correct demo password -> admin console opens.
     await tester.enterText(
-        find.widgetWithText(TextFormField, 'Password'), 'admin123');
+      find.widgetWithText(TextFormField, 'Password'),
+      'admin123',
+    );
     await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
     await tester.pumpAndSettle();
     expect(find.text('Vendor Management'), findsWidgets);

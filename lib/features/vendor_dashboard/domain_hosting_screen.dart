@@ -24,14 +24,30 @@ class DomainHostingScreen extends StatelessWidget {
       body: const DemoList(
         title: 'Your Services',
         rows: [
-          DemoRow('shreegoldpalace.in', 'Domain · renews 12 Jun 2027',
-              'Active', icon: Icons.language_rounded),
-          DemoRow('Business Hosting (10 GB)', 'Hosting · renews 12 Jun 2027',
-              'Active', icon: Icons.dns_rounded),
-          DemoRow('SSL Certificate', 'Security · auto-renew',
-              'Active', icon: Icons.lock_rounded),
-          DemoRow('Business Email (5 users)', 'Email · renews 01 Jan 2027',
-              'Renew soon', icon: Icons.email_rounded),
+          DemoRow(
+            'shreegoldpalace.in',
+            'Domain · renews 12 Jun 2027',
+            'Active',
+            icon: Icons.language_rounded,
+          ),
+          DemoRow(
+            'Business Hosting (10 GB)',
+            'Hosting · renews 12 Jun 2027',
+            'Active',
+            icon: Icons.dns_rounded,
+          ),
+          DemoRow(
+            'SSL Certificate',
+            'Security · auto-renew',
+            'Active',
+            icon: Icons.lock_rounded,
+          ),
+          DemoRow(
+            'Business Email (5 users)',
+            'Email · renews 01 Jan 2027',
+            'Renew soon',
+            icon: Icons.email_rounded,
+          ),
         ],
       ),
     );

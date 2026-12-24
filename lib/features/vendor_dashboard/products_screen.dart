@@ -35,9 +35,7 @@ class ProductsScreen extends StatelessWidget {
             DemoRow(
               p.name,
               '${p.sku} · ${p.category} · ${p.metal} · Net ${Fmt.gm(p.netWeight)}',
-              p.status == StockStatus.outOfStock
-                  ? 'Out of stock'
-                  : 'Active',
+              p.status == StockStatus.outOfStock ? 'Out of stock' : 'Active',
               icon: Icons.diamond_outlined,
               trailingColor: p.status == StockStatus.outOfStock
                   ? AppColors.mutedRed

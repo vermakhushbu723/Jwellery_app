@@ -9,14 +9,14 @@ enum SitePage { home, collections, featured, about, gallery, offers, contact }
 
 extension SitePageX on SitePage {
   String get label => switch (this) {
-        SitePage.home => 'Home',
-        SitePage.collections => 'Collections',
-        SitePage.featured => 'Featured',
-        SitePage.about => 'About',
-        SitePage.gallery => 'Gallery',
-        SitePage.offers => 'Offers',
-        SitePage.contact => 'Contact',
-      };
+    SitePage.home => 'Home',
+    SitePage.collections => 'Collections',
+    SitePage.featured => 'Featured',
+    SitePage.about => 'About',
+    SitePage.gallery => 'Gallery',
+    SitePage.offers => 'Offers',
+    SitePage.contact => 'Contact',
+  };
 }
 
 /// Top offer strip.
@@ -30,10 +30,15 @@ class SiteAnnouncementBar extends StatelessWidget {
       width: double.infinity,
       color: AppColors.burgundyDark,
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-      child: Text(data.announcement,
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-              color: Colors.white, fontSize: 12.5, letterSpacing: 0.3)),
+      child: Text(
+        data.announcement,
+        textAlign: TextAlign.center,
+        style: const TextStyle(
+          color: Colors.white,
+          fontSize: 12.5,
+          letterSpacing: 0.3,
+        ),
+      ),
     );
   }
 }
@@ -64,12 +69,15 @@ class SiteNavBar extends StatelessWidget {
               children: [
                 Icon(Icons.diamond_rounded, color: data.accent, size: 26),
                 const SizedBox(width: 10),
-                Text(data.businessName,
-                    style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.burgundy,
-                        fontFamily: 'serif')),
+                Text(
+                  data.businessName,
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.burgundy,
+                    fontFamily: 'serif',
+                  ),
+                ),
               ],
             ),
           ),
@@ -96,8 +104,9 @@ class SiteNavBar extends StatelessWidget {
             ElevatedButton.icon(
               onPressed: () => onNavigate(SitePage.contact),
               style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.burgundy,
-                  foregroundColor: Colors.white),
+                backgroundColor: AppColors.burgundy,
+                foregroundColor: Colors.white,
+              ),
               icon: const Icon(Icons.chat, size: 16),
               label: const Text('Enquire'),
             ),
@@ -123,11 +132,12 @@ class _NavLink extends StatelessWidget {
   final bool active;
   final Color accent;
   final VoidCallback onTap;
-  const _NavLink(
-      {required this.label,
-      required this.active,
-      required this.accent,
-      required this.onTap});
+  const _NavLink({
+    required this.label,
+    required this.active,
+    required this.accent,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -136,14 +146,18 @@ class _NavLink extends StatelessWidget {
       child: TextButton(
         onPressed: onTap,
         style: TextButton.styleFrom(
-            foregroundColor: active ? AppColors.burgundy : AppColors.ink),
+          foregroundColor: active ? AppColors.burgundy : AppColors.ink,
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(label,
-                style: TextStyle(
-                    fontWeight: active ? FontWeight.w800 : FontWeight.w600,
-                    fontSize: 14)),
+            Text(
+              label,
+              style: TextStyle(
+                fontWeight: active ? FontWeight.w800 : FontWeight.w600,
+                fontSize: 14,
+              ),
+            ),
             const SizedBox(height: 3),
             Container(
               height: 2,
@@ -181,20 +195,26 @@ class SiteSection extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 54, horizontal: 24),
       child: Column(
         children: [
-          Text(eyebrow.toUpperCase(),
-              style: TextStyle(
-                  color: accent,
-                  letterSpacing: 3,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 12)),
+          Text(
+            eyebrow.toUpperCase(),
+            style: TextStyle(
+              color: accent,
+              letterSpacing: 3,
+              fontWeight: FontWeight.w700,
+              fontSize: 12,
+            ),
+          ),
           const SizedBox(height: 8),
-          Text(title,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                  fontSize: 30,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.ink,
-                  fontFamily: 'serif')),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontSize: 30,
+              fontWeight: FontWeight.w800,
+              color: AppColors.ink,
+              fontFamily: 'serif',
+            ),
+          ),
           const SizedBox(height: 30),
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 1100),
@@ -229,29 +249,47 @@ class SiteFooter extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(children: [
-                      Icon(Icons.diamond_rounded, color: data.accent, size: 24),
-                      const SizedBox(width: 8),
-                      Flexible(
-                        child: Text(data.businessName,
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.diamond_rounded,
+                          color: data.accent,
+                          size: 24,
+                        ),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(
+                            data.businessName,
                             style: const TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w800,
-                                fontSize: 18)),
-                      ),
-                    ]),
+                              color: Colors.white,
+                              fontWeight: FontWeight.w800,
+                              fontSize: 18,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                     const SizedBox(height: 12),
                     const Text(
-                        'Timeless handcrafted jewellery with certified purity and transparent pricing.',
-                        style: TextStyle(color: Colors.white70, height: 1.6)),
+                      'Timeless handcrafted jewellery with certified purity and transparent pricing.',
+                      style: TextStyle(color: Colors.white70, height: 1.6),
+                    ),
                   ],
                 ),
               ),
               _col('Shop', const ['Gold', 'Diamond', 'Silver', 'Bridal']),
-              _col('Company',
-                  const ['About Us', 'Contact', 'Offers', 'Store Locator']),
-              _col('Policies',
-                  const ['Buy-back', 'Hallmarking', 'Privacy', 'Terms']),
+              _col('Company', const [
+                'About Us',
+                'Contact',
+                'Offers',
+                'Store Locator',
+              ]),
+              _col('Policies', const [
+                'Buy-back',
+                'Hallmarking',
+                'Privacy',
+                'Terms',
+              ]),
             ],
           ),
           const SizedBox(height: 26),
@@ -263,46 +301,60 @@ class SiteFooter extends StatelessWidget {
             spacing: 16,
             runSpacing: 10,
             children: [
-              Text('© 2026 ${data.businessName}. All rights reserved.',
-                  style:
-                      const TextStyle(color: Colors.white54, fontSize: 12.5)),
+              Text(
+                '© 2026 ${data.businessName}. All rights reserved.',
+                style: const TextStyle(color: Colors.white54, fontSize: 12.5),
+              ),
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: const [
                   Icon(Icons.facebook, color: Colors.white70, size: 20),
                   SizedBox(width: 14),
-                  Icon(Icons.camera_alt_rounded,
-                      color: Colors.white70, size: 20),
+                  Icon(
+                    Icons.camera_alt_rounded,
+                    color: Colors.white70,
+                    size: 20,
+                  ),
                   SizedBox(width: 14),
-                  Icon(Icons.play_circle_fill_rounded,
-                      color: Colors.white70, size: 20),
+                  Icon(
+                    Icons.play_circle_fill_rounded,
+                    color: Colors.white70,
+                    size: 20,
+                  ),
                 ],
               ),
             ],
           ),
           const SizedBox(height: 8),
-          const Text('Built with Jewel Platform Website Builder',
-              style: TextStyle(color: Colors.white38, fontSize: 11.5)),
+          const Text(
+            'Built with Jewel Platform Website Builder',
+            style: TextStyle(color: Colors.white38, fontSize: 11.5),
+          ),
         ],
       ),
     );
   }
 
   Widget _col(String title, List<String> items) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title,
-              style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 14)),
-          const SizedBox(height: 12),
-          for (final i in items)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Text(i,
-                  style: const TextStyle(color: Colors.white70, fontSize: 13)),
-            ),
-        ],
-      );
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        title,
+        style: const TextStyle(
+          color: Colors.white,
+          fontWeight: FontWeight.w700,
+          fontSize: 14,
+        ),
+      ),
+      const SizedBox(height: 12),
+      for (final i in items)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Text(
+            i,
+            style: const TextStyle(color: Colors.white70, fontSize: 13),
+          ),
+        ),
+    ],
+  );
 }

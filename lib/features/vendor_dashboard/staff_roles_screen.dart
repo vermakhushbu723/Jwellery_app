@@ -36,10 +36,13 @@ class StaffRolesScreen extends StatelessWidget {
             for (final s in _staff)
               ListTile(
                 leading: CircleAvatar(
-                    backgroundColor: s.$3.withValues(alpha: 0.15),
-                    child: Icon(Icons.person, color: s.$3)),
-                title: Text(s.$1,
-                    style: const TextStyle(fontWeight: FontWeight.w600)),
+                  backgroundColor: s.$3.withValues(alpha: 0.15),
+                  child: Icon(Icons.person, color: s.$3),
+                ),
+                title: Text(
+                  s.$1,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
                 subtitle: Text(s.$2),
                 trailing: const Icon(Icons.chevron_right),
               ),

@@ -34,8 +34,11 @@ class SiteGalleryPage extends StatelessWidget {
                 ),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(Icons.image_rounded,
-                  color: data.accent.withValues(alpha: 0.5), size: 34),
+              child: Icon(
+                Icons.image_rounded,
+                color: data.accent.withValues(alpha: 0.5),
+                size: 34,
+              ),
             ),
         ],
       ),

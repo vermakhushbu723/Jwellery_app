@@ -8,11 +8,12 @@ class FeaturedItem {
   String detail;
   String price;
   IconData icon;
-  FeaturedItem(
-      {required this.name,
-      required this.detail,
-      required this.price,
-      this.icon = Icons.diamond_outlined});
+  FeaturedItem({
+    required this.name,
+    required this.detail,
+    required this.price,
+    this.icon = Icons.diamond_outlined,
+  });
 }
 
 /// One collection / category card.
@@ -105,8 +106,9 @@ class SiteData extends ChangeNotifier {
   void touch() => notifyListeners();
 
   void addFeatured() {
-    featured.add(FeaturedItem(
-        name: 'New Product', detail: 'Gold 22K', price: '₹0'));
+    featured.add(
+      FeaturedItem(name: 'New Product', detail: 'Gold 22K', price: '₹0'),
+    );
     notifyListeners();
   }
 
@@ -127,64 +129,74 @@ class SiteData extends ChangeNotifier {
 
   /// Demo seed content.
   factory SiteData.demo() => SiteData(
-        businessName: 'Shree Gold Palace',
-        accent: AppColors.gold,
-        announcement:
-            '✦  Festive Offer — Zero making charges on gold coins  ·  Free insured shipping  ✦',
-        heroEyebrow: 'TIMELESS ELEGANCE',
-        heroHeading: 'Handcrafted Jewellery for Every Celebration',
-        heroSub:
-            'Discover our exquisite collection of gold, diamond and silver jewellery — certified purity, transparent pricing and designs that last for generations.',
-        heroCta: 'Explore Collection',
-        collections: [
-          CollectionItem('Gold', Icons.workspace_premium_rounded),
-          CollectionItem('Diamond', Icons.diamond_rounded),
-          CollectionItem('Silver', Icons.brightness_7_rounded),
-          CollectionItem('Bridal', Icons.favorite_rounded),
-        ],
-        featured: [
-          FeaturedItem(
-              name: 'Antique Bridal Necklace',
-              detail: 'Gold 22K · 44 g',
-              price: '₹4,26,800'),
-          FeaturedItem(
-              name: 'Diamond Solitaire Ring',
-              detail: '18K · VVS1',
-              price: '₹89,500'),
-          FeaturedItem(
-              name: 'Rope Gold Chain 20"',
-              detail: 'Gold 22K · 18 g',
-              price: '₹1,74,600'),
-          FeaturedItem(
-              name: 'Jadau Kundan Earrings',
-              detail: 'Gold 22K',
-              price: '₹1,12,000'),
-        ],
-        aboutTitle: 'Crafting Trust Since 1978',
-        aboutText:
-            'For over four decades, our family has crafted jewellery that blends traditional artistry with modern design. Every piece is BIS hallmarked, transparently priced by weight and purity, and backed by lifetime buy-back and exchange.',
-        stats: [
-          StatItem('45+', 'Years of Trust'),
-          StatItem('50K+', 'Happy Customers'),
-          StatItem('100%', 'BIS Hallmarked'),
-          StatItem('25+', 'Master Artisans'),
-        ],
-        offerTitle: 'Flat 50% off on Making Charges',
-        offerSub: 'On all gold jewellery above 10g. Offer ends this month.',
-        galleryCount: 8,
-        testimonials: [
-          Testimonial('Sunita A.',
-              'Beautiful bridal set and honest pricing. Highly recommend!'),
-          Testimonial('Deepak M.',
-              'Transparent weight and purity. Smooth buying experience.'),
-          Testimonial('Fatima S.',
-              'Loved the collection and the lifetime exchange policy.'),
-        ],
-        address: 'Johari Bazaar, Jaipur, Rajasthan 302003',
-        phone: '+91 141 000 0000  ·  +91 98290 00000',
-        whatsapp: '+91 98290 00000',
-        hours: 'Mon–Sat: 10:30 AM – 8:00 PM  ·  Sun: Closed',
-      );
+    businessName: 'Shree Gold Palace',
+    accent: AppColors.gold,
+    announcement:
+        '✦  Festive Offer — Zero making charges on gold coins  ·  Free insured shipping  ✦',
+    heroEyebrow: 'TIMELESS ELEGANCE',
+    heroHeading: 'Handcrafted Jewellery for Every Celebration',
+    heroSub:
+        'Discover our exquisite collection of gold, diamond and silver jewellery — certified purity, transparent pricing and designs that last for generations.',
+    heroCta: 'Explore Collection',
+    collections: [
+      CollectionItem('Gold', Icons.workspace_premium_rounded),
+      CollectionItem('Diamond', Icons.diamond_rounded),
+      CollectionItem('Silver', Icons.brightness_7_rounded),
+      CollectionItem('Bridal', Icons.favorite_rounded),
+    ],
+    featured: [
+      FeaturedItem(
+        name: 'Antique Bridal Necklace',
+        detail: 'Gold 22K · 44 g',
+        price: '₹4,26,800',
+      ),
+      FeaturedItem(
+        name: 'Diamond Solitaire Ring',
+        detail: '18K · VVS1',
+        price: '₹89,500',
+      ),
+      FeaturedItem(
+        name: 'Rope Gold Chain 20"',
+        detail: 'Gold 22K · 18 g',
+        price: '₹1,74,600',
+      ),
+      FeaturedItem(
+        name: 'Jadau Kundan Earrings',
+        detail: 'Gold 22K',
+        price: '₹1,12,000',
+      ),
+    ],
+    aboutTitle: 'Crafting Trust Since 1978',
+    aboutText:
+        'For over four decades, our family has crafted jewellery that blends traditional artistry with modern design. Every piece is BIS hallmarked, transparently priced by weight and purity, and backed by lifetime buy-back and exchange.',
+    stats: [
+      StatItem('45+', 'Years of Trust'),
+      StatItem('50K+', 'Happy Customers'),
+      StatItem('100%', 'BIS Hallmarked'),
+      StatItem('25+', 'Master Artisans'),
+    ],
+    offerTitle: 'Flat 50% off on Making Charges',
+    offerSub: 'On all gold jewellery above 10g. Offer ends this month.',
+    galleryCount: 8,
+    testimonials: [
+      Testimonial(
+        'Sunita A.',
+        'Beautiful bridal set and honest pricing. Highly recommend!',
+      ),
+      Testimonial(
+        'Deepak M.',
+        'Transparent weight and purity. Smooth buying experience.',
+      ),
+      Testimonial(
+        'Fatima S.',
+        'Loved the collection and the lifetime exchange policy.',
+      ),
+    ],
+    address: 'Johari Bazaar, Jaipur, Rajasthan 302003',
+    phone: '+91 141 000 0000  ·  +91 98290 00000',
+    whatsapp: '+91 98290 00000',
+    hours: 'Mon–Sat: 10:30 AM – 8:00 PM  ·  Sun: Closed',
+  );
 }
 
 /// Shared singleton instance used across the builder and the live site.

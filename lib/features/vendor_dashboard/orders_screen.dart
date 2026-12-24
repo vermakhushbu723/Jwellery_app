@@ -12,16 +12,15 @@ class OrdersScreen extends StatelessWidget {
   const OrdersScreen({super.key});
 
   (String, Color) _status(OrderStatus s) => switch (s) {
-        OrderStatus.requested => ('Requested', AppColors.amber),
-        OrderStatus.accepted => ('Accepted', AppColors.burgundy),
-        OrderStatus.rejected => ('Rejected', AppColors.mutedRed),
-        OrderStatus.partiallyFulfilled =>
-          ('Partial', AppColors.amber),
-        OrderStatus.ready => ('Ready', AppColors.burgundy),
-        OrderStatus.dispatched => ('Dispatched', AppColors.burgundy),
-        OrderStatus.delivered => ('Delivered', AppColors.darkGreen),
-        OrderStatus.cancelled => ('Cancelled', AppColors.inkSoft),
-      };
+    OrderStatus.requested => ('Requested', AppColors.amber),
+    OrderStatus.accepted => ('Accepted', AppColors.burgundy),
+    OrderStatus.rejected => ('Rejected', AppColors.mutedRed),
+    OrderStatus.partiallyFulfilled => ('Partial', AppColors.amber),
+    OrderStatus.ready => ('Ready', AppColors.burgundy),
+    OrderStatus.dispatched => ('Dispatched', AppColors.burgundy),
+    OrderStatus.delivered => ('Delivered', AppColors.darkGreen),
+    OrderStatus.cancelled => ('Cancelled', AppColors.inkSoft),
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -44,19 +43,25 @@ class OrdersScreen extends StatelessWidget {
             for (final o in MockData.orders)
               ListTile(
                 leading: const CircleAvatar(
-                    backgroundColor: AppColors.beige,
-                    child: Icon(Icons.local_shipping_rounded,
-                        color: AppColors.burgundy)),
-                title: Text('${o.id} · ${o.item} ×${o.qty}',
-                    style: const TextStyle(fontWeight: FontWeight.w600)),
-                subtitle:
-                    Text('${o.counterpartVendor} · ${Fmt.date(o.date)}'),
+                  backgroundColor: AppColors.beige,
+                  child: Icon(
+                    Icons.local_shipping_rounded,
+                    color: AppColors.burgundy,
+                  ),
+                ),
+                title: Text(
+                  '${o.id} · ${o.item} ×${o.qty}',
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+                subtitle: Text('${o.counterpartVendor} · ${Fmt.date(o.date)}'),
                 trailing: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text(Fmt.money(o.value),
-                        style: const TextStyle(fontWeight: FontWeight.w700)),
+                    Text(
+                      Fmt.money(o.value),
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
                     StatusPill(_status(o.status).$1, _status(o.status).$2),
                   ],
                 ),

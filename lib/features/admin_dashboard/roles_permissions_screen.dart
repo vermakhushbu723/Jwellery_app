@@ -10,7 +10,10 @@ class RolesPermissionsScreen extends StatelessWidget {
 
   static const _roles = [
     ('Super Admin', 'Platform-wide admin with strong auth & audit logging'),
-    ('Platform Support', 'Support access only when authorised; data restricted'),
+    (
+      'Platform Support',
+      'Support access only when authorised; data restricted',
+    ),
     ('Vendor Owner', 'Full access to own business and settings'),
     ('Manager', 'Inventory, orders, customers, reports'),
     ('Cashier', 'Billing and payments; limited reports'),
@@ -35,11 +38,17 @@ class RolesPermissionsScreen extends StatelessWidget {
             for (final r in _roles)
               ListTile(
                 leading: const CircleAvatar(
-                    backgroundColor: AppColors.beige,
-                    child: Icon(Icons.shield_rounded,
-                        color: AppColors.burgundy, size: 20)),
-                title: Text(r.$1,
-                    style: const TextStyle(fontWeight: FontWeight.w600)),
+                  backgroundColor: AppColors.beige,
+                  child: Icon(
+                    Icons.shield_rounded,
+                    color: AppColors.burgundy,
+                    size: 20,
+                  ),
+                ),
+                title: Text(
+                  r.$1,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
                 subtitle: Text(r.$2),
               ),
           ],

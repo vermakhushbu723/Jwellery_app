@@ -21,19 +21,22 @@ class InventoryScreen extends StatelessWidget {
       primaryAction: 'Add Stock Item',
       stats: [
         StatCard(
-            label: 'Stock Items',
-            value: '${MockData.products.length}',
-            icon: Icons.category_rounded),
+          label: 'Stock Items',
+          value: '${MockData.products.length}',
+          icon: Icons.category_rounded,
+        ),
         const StatCard(
-            label: 'Stock Value',
-            value: '₹82.4 L',
-            icon: Icons.account_balance_rounded,
-            accent: AppColors.darkGreen),
+          label: 'Stock Value',
+          value: '₹82.4 L',
+          icon: Icons.account_balance_rounded,
+          accent: AppColors.darkGreen,
+        ),
         StatCard(
-            label: 'Low Stock',
-            value: '$low',
-            icon: Icons.warning_amber_rounded,
-            accent: AppColors.amber),
+          label: 'Low Stock',
+          value: '$low',
+          icon: Icons.warning_amber_rounded,
+          accent: AppColors.amber,
+        ),
       ],
       capabilities: const [
         'Create/edit stock item, upload images, unique SKU/barcode',
@@ -50,17 +53,25 @@ class InventoryScreen extends StatelessWidget {
             for (final p in MockData.products)
               ListTile(
                 leading: const CircleAvatar(
-                    backgroundColor: AppColors.beige,
-                    child: Icon(Icons.diamond_outlined,
-                        color: AppColors.burgundy)),
-                title: Text(p.name,
-                    style: const TextStyle(fontWeight: FontWeight.w600)),
+                  backgroundColor: AppColors.beige,
+                  child: Icon(
+                    Icons.diamond_outlined,
+                    color: AppColors.burgundy,
+                  ),
+                ),
+                title: Text(
+                  p.name,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
                 subtitle: Text(
-                    '${p.sku} · ${p.metal} · Gross ${Fmt.gm(p.grossWeight)} / Net ${Fmt.gm(p.netWeight)}'),
+                  '${p.sku} · ${p.metal} · Gross ${Fmt.gm(p.grossWeight)} / Net ${Fmt.gm(p.netWeight)}',
+                ),
                 trailing: p.status == StockStatus.outOfStock
                     ? const StatusPill('Out of stock', AppColors.mutedRed)
-                    : StatusPill('${p.available} avail',
-                        p.lowStock ? AppColors.amber : AppColors.darkGreen),
+                    : StatusPill(
+                        '${p.available} avail',
+                        p.lowStock ? AppColors.amber : AppColors.darkGreen,
+                      ),
               ),
           ],
         ),

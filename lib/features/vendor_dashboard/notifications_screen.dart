@@ -13,25 +13,25 @@ class NotificationsScreen extends StatelessWidget {
       'Order OR-9001 received',
       'Meena Jewellers requested 2× Rope Gold Chain',
       Icons.shopping_cart_rounded,
-      AppColors.amber
+      AppColors.amber,
     ),
     (
       'Cheque #004512 due for deposit',
       'HDFC Bank · ₹50,000 · Sunita Agarwal',
       Icons.receipt_long_rounded,
-      AppColors.burgundy
+      AppColors.burgundy,
     ),
     (
       'Subscription renews soon',
       'Annual plan renews on 14 May 2027',
       Icons.card_membership_rounded,
-      AppColors.darkGreen
+      AppColors.darkGreen,
     ),
     (
       'Payment received',
       '₹30,000 via UPI from Deepak Malhotra',
       Icons.payments_rounded,
-      AppColors.darkGreen
+      AppColors.darkGreen,
     ),
   ];
 
@@ -54,10 +54,13 @@ class NotificationsScreen extends StatelessWidget {
             for (final n in _items)
               ListTile(
                 leading: CircleAvatar(
-                    backgroundColor: n.$4.withValues(alpha: 0.15),
-                    child: Icon(n.$3, color: n.$4, size: 20)),
-                title: Text(n.$1,
-                    style: const TextStyle(fontWeight: FontWeight.w600)),
+                  backgroundColor: n.$4.withValues(alpha: 0.15),
+                  child: Icon(n.$3, color: n.$4, size: 20),
+                ),
+                title: Text(
+                  n.$1,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
                 subtitle: Text(n.$2),
               ),
           ],

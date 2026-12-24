@@ -54,17 +54,21 @@ class StatCard extends StatelessWidget {
               color: AppColors.ink,
             ),
           ),
-          Text(label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 12.5, color: AppColors.inkSoft)),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 12.5, color: AppColors.inkSoft),
+          ),
           if (sub != null)
             Padding(
               padding: const EdgeInsets.only(top: 4),
-              child: Text(sub!,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 11.5, color: accent)),
+              child: Text(
+                sub!,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 11.5, color: accent),
+              ),
             ),
         ],
       ),
@@ -94,13 +98,14 @@ class SectionHeader extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context)
-                    .textTheme
-                    .titleLarge
-                    ?.copyWith(fontSize: 20)),
+            child: Text(
+              title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontSize: 20),
+            ),
           ),
           ?trailing,
         ],
@@ -139,8 +144,11 @@ class StatusPill extends StatelessWidget {
 class Panel extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
-  const Panel(
-      {super.key, required this.child, this.padding = const EdgeInsets.all(20)});
+  const Panel({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(20),
+  });
 
   @override
   Widget build(BuildContext context) {

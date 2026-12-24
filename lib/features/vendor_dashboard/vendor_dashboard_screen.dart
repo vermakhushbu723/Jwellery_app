@@ -24,22 +24,26 @@ class VendorDashboardScreen extends StatelessWidget {
           const SectionHeader('Quick Actions'),
           const _QuickActions(),
           const SizedBox(height: 24),
-          LayoutBuilder(builder: (context, c) {
-            final wide = c.maxWidth >= 820;
-            final left = _OrdersPanel();
-            final right = _ChequePanel();
-            if (!wide) {
-              return Column(children: [left, const SizedBox(height: 20), right]);
-            }
-            return Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(flex: 3, child: left),
-                const SizedBox(width: 20),
-                Expanded(flex: 2, child: right),
-              ],
-            );
-          }),
+          LayoutBuilder(
+            builder: (context, c) {
+              final wide = c.maxWidth >= 820;
+              final left = _OrdersPanel();
+              final right = _ChequePanel();
+              if (!wide) {
+                return Column(
+                  children: [left, const SizedBox(height: 20), right],
+                );
+              }
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(flex: 3, child: left),
+                  const SizedBox(width: 20),
+                  Expanded(flex: 2, child: right),
+                ],
+              );
+            },
+          ),
         ],
       ),
     );
@@ -63,11 +67,14 @@ class _Greeting extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: const [
-                Text('Namaste, Rakesh 👋',
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w700)),
+                Text(
+                  'Namaste, Rakesh 👋',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 SizedBox(height: 6),
                 Text(
                   'Shree Gold Palace · Annual plan · KYC Approved',
@@ -82,11 +89,14 @@ class _Greeting extends StatelessWidget {
               color: AppColors.gold,
               borderRadius: BorderRadius.circular(20),
             ),
-            child: const Text('Rate today: ₹9,700/g',
-                style: TextStyle(
-                    color: AppColors.burgundyDark,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 12)),
+            child: const Text(
+              'Rate today: ₹9,700/g',
+              style: TextStyle(
+                color: AppColors.burgundyDark,
+                fontWeight: FontWeight.w700,
+                fontSize: 12,
+              ),
+            ),
           ),
         ],
       ),
@@ -99,44 +109,50 @@ class _StatsGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     final items = const [
       StatCard(
-          label: "Today's Sales",
-          value: '₹2,48,500',
-          icon: Icons.trending_up_rounded,
-          accent: AppColors.darkGreen,
-          sub: '+12% vs yesterday'),
+        label: "Today's Sales",
+        value: '₹2,48,500',
+        icon: Icons.trending_up_rounded,
+        accent: AppColors.darkGreen,
+        sub: '+12% vs yesterday',
+      ),
       StatCard(
-          label: 'Stock Value',
-          value: '₹82.4 L',
-          icon: Icons.inventory_2_rounded,
-          accent: AppColors.burgundy),
+        label: 'Stock Value',
+        value: '₹82.4 L',
+        icon: Icons.inventory_2_rounded,
+        accent: AppColors.burgundy,
+      ),
       StatCard(
-          label: 'Outstanding Dues',
-          value: '₹60,500',
-          icon: Icons.schedule_rounded,
-          accent: AppColors.mutedRed,
-          sub: '3 customers'),
+        label: 'Outstanding Dues',
+        value: '₹60,500',
+        icon: Icons.schedule_rounded,
+        accent: AppColors.mutedRed,
+        sub: '3 customers',
+      ),
       StatCard(
-          label: 'Low Stock Items',
-          value: '2',
-          icon: Icons.warning_amber_rounded,
-          accent: AppColors.amber),
+        label: 'Low Stock Items',
+        value: '2',
+        icon: Icons.warning_amber_rounded,
+        accent: AppColors.amber,
+      ),
     ];
-    return LayoutBuilder(builder: (context, c) {
-      final cols = c.maxWidth >= 1000
-          ? 4
-          : c.maxWidth >= 640
-              ? 2
-              : 1;
-      return GridView.count(
-        crossAxisCount: cols,
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        mainAxisSpacing: 16,
-        crossAxisSpacing: 16,
-        childAspectRatio: 1.7,
-        children: items,
-      );
-    });
+    return LayoutBuilder(
+      builder: (context, c) {
+        final cols = c.maxWidth >= 1000
+            ? 4
+            : c.maxWidth >= 640
+            ? 2
+            : 1;
+        return GridView.count(
+          crossAxisCount: cols,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: 16,
+          crossAxisSpacing: 16,
+          childAspectRatio: 1.7,
+          children: items,
+        );
+      },
+    );
   }
 }
 
@@ -155,10 +171,7 @@ class _QuickActions extends StatelessWidget {
     return Wrap(
       spacing: 12,
       runSpacing: 12,
-      children: [
-        for (final a in actions)
-          _ActionChip(label: a.$1, icon: a.$2),
-      ],
+      children: [for (final a in actions) _ActionChip(label: a.$1, icon: a.$2)],
     );
   }
 }
@@ -186,9 +199,13 @@ class _ActionChip extends StatelessWidget {
             children: [
               Icon(icon, size: 18, color: AppColors.burgundy),
               const SizedBox(width: 10),
-              Text(label,
-                  style: const TextStyle(
-                      fontWeight: FontWeight.w600, color: AppColors.ink)),
+              Text(
+                label,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.ink,
+                ),
+              ),
             ],
           ),
         ),
@@ -217,11 +234,11 @@ class _OrderRow extends StatelessWidget {
   const _OrderRow(this.o);
 
   (String, Color) get _status => switch (o.status) {
-        OrderStatus.requested => ('Requested', AppColors.amber),
-        OrderStatus.dispatched => ('Dispatched', AppColors.burgundy),
-        OrderStatus.delivered => ('Delivered', AppColors.darkGreen),
-        _ => (o.status.name, AppColors.inkSoft),
-      };
+    OrderStatus.requested => ('Requested', AppColors.amber),
+    OrderStatus.dispatched => ('Dispatched', AppColors.burgundy),
+    OrderStatus.delivered => ('Delivered', AppColors.darkGreen),
+    _ => (o.status.name, AppColors.inkSoft),
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -233,28 +250,41 @@ class _OrderRow extends StatelessWidget {
           const CircleAvatar(
             radius: 18,
             backgroundColor: AppColors.beige,
-            child: Icon(Icons.inventory_rounded,
-                size: 18, color: AppColors.burgundy),
+            child: Icon(
+              Icons.inventory_rounded,
+              size: 18,
+              color: AppColors.burgundy,
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('${o.item}  ×${o.qty}',
-                    style: const TextStyle(
-                        fontWeight: FontWeight.w600, color: AppColors.ink)),
-                Text('${o.counterpartVendor} · ${Fmt.date(o.date)}',
-                    style:
-                        const TextStyle(fontSize: 12, color: AppColors.inkSoft)),
+                Text(
+                  '${o.item}  ×${o.qty}',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.ink,
+                  ),
+                ),
+                Text(
+                  '${o.counterpartVendor} · ${Fmt.date(o.date)}',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppColors.inkSoft,
+                  ),
+                ),
               ],
             ),
           ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text(Fmt.money(o.value),
-                  style: const TextStyle(fontWeight: FontWeight.w700)),
+              Text(
+                Fmt.money(o.value),
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
               const SizedBox(height: 4),
               StatusPill(s.$1, s.$2),
             ],
@@ -285,11 +315,11 @@ class _ChequeRow extends StatelessWidget {
   const _ChequeRow(this.c);
 
   (String, Color) get _status => switch (c.status) {
-        ChequeStatus.cleared => ('Cleared', AppColors.darkGreen),
-        ChequeStatus.bounced => ('Bounced', AppColors.mutedRed),
-        ChequeStatus.received => ('Received', AppColors.amber),
-        _ => (c.status.name, AppColors.inkSoft),
-      };
+    ChequeStatus.cleared => ('Cleared', AppColors.darkGreen),
+    ChequeStatus.bounced => ('Bounced', AppColors.mutedRed),
+    ChequeStatus.received => ('Received', AppColors.amber),
+    _ => (c.status.name, AppColors.inkSoft),
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -302,20 +332,30 @@ class _ChequeRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('#${c.number} · ${c.bank}',
-                    style: const TextStyle(
-                        fontWeight: FontWeight.w600, color: AppColors.ink)),
-                Text(c.customer,
-                    style:
-                        const TextStyle(fontSize: 12, color: AppColors.inkSoft)),
+                Text(
+                  '#${c.number} · ${c.bank}',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.ink,
+                  ),
+                ),
+                Text(
+                  c.customer,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppColors.inkSoft,
+                  ),
+                ),
               ],
             ),
           ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text(Fmt.money(c.amount),
-                  style: const TextStyle(fontWeight: FontWeight.w700)),
+              Text(
+                Fmt.money(c.amount),
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
               const SizedBox(height: 4),
               StatusPill(s.$1, s.$2),
             ],
