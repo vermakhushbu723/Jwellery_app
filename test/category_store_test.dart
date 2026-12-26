@@ -1,10 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jewel_platform/data/category_store.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+
+import 'support/fake_api.dart';
 
 void main() {
-  test('categories: seed, add, update, delete, persist', () async {
-    SharedPreferences.setMockInitialValues({});
+  test('categories: load, add, update, delete, undo', () async {
+    useFakeApi();
+    await signInAdmin();
     final s = CategoryStore.instance;
     await s.load();
     final seeded = s.items.length;
@@ -24,7 +26,10 @@ void main() {
     await s.remove(c.id);
     expect(s.items.length, seeded);
 
-    final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getString('business_categories_v1'), isNotNull);
+    // Undo puts a deleted category back in its old place.
+    final third = s.items[2];
+    await s.remove(third.id);
+    await s.restore(third, 2);
+    expect(s.items[2].id, third.id);
   });
 }

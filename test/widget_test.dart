@@ -3,7 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:jewel_platform/main.dart';
 
+import 'support/fake_api.dart';
+
 void main() {
+  setUp(useFakeApi);
+
   testWidgets('App boots on the public company profile', (
     WidgetTester tester,
   ) async {

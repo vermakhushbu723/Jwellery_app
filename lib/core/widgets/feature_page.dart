@@ -7,8 +7,7 @@ import 'stat_card.dart';
 /// optional KPI stat row, a grid of capability cards (sourced from the PRD),
 /// and an optional custom body.
 ///
-/// This keeps every menu item backed by a real, informative page so the
-/// full platform scope is visible even before each module is wired to APIs.
+/// Screens fill it with live data through `ApiView`.
 class FeaturePage extends StatelessWidget {
   final String title;
   final String subtitle;
@@ -26,6 +25,7 @@ class FeaturePage extends StatelessWidget {
 
   /// Optional primary action button label.
   final String? primaryAction;
+  final VoidCallback? onPrimary;
 
   const FeaturePage({
     super.key,
@@ -37,6 +37,7 @@ class FeaturePage extends StatelessWidget {
     this.stats = const [],
     this.body,
     this.primaryAction,
+    this.onPrimary,
   });
 
   @override
@@ -77,9 +78,7 @@ class FeaturePage extends StatelessWidget {
               ),
               if (primaryAction != null)
                 ElevatedButton.icon(
-                  onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('$primaryAction (demo)')),
-                  ),
+                  onPressed: onPrimary,
                   icon: const Icon(Icons.add, size: 18),
                   label: Text(primaryAction!),
                 ),
@@ -138,44 +137,49 @@ class FeaturePage extends StatelessWidget {
   }
 }
 
-/// One demo row in a [DemoList].
-class DemoRow {
+/// One row in a [RecordList].
+class RecordRow {
   final IconData icon;
   final String title;
   final String subtitle;
-  final String trailing;
-  final Color? trailingColor;
-  const DemoRow(
+
+  /// Bold text above the status pill, usually an amount.
+  final String? amount;
+  final Widget? status;
+
+  /// Row menu: label -> what it does.
+  final Map<String, VoidCallback> actions;
+  final VoidCallback? onTap;
+
+  const RecordRow(
     this.title,
-    this.subtitle,
-    this.trailing, {
+    this.subtitle, {
     this.icon = Icons.circle,
-    this.trailingColor,
+    this.amount,
+    this.status,
+    this.actions = const {},
+    this.onTap,
   });
 }
 
-/// A titled panel listing demo rows — a quick way to give any module page
-/// representative sample data.
-class DemoList extends StatelessWidget {
+/// A titled panel listing records from the API.
+class RecordList extends StatelessWidget {
   final String title;
-  final List<DemoRow> rows;
+  final List<RecordRow> rows;
   final Color accent;
-  const DemoList({
+  final String emptyText;
+  const RecordList({
     super.key,
     required this.title,
     required this.rows,
     this.accent = AppColors.burgundy,
+    this.emptyText = 'Nothing here yet.',
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Panel(
       padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.line),
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -183,8 +187,17 @@ class DemoList extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(10, 10, 10, 4),
             child: SectionHeader(title),
           ),
+          if (rows.isEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+              child: Text(
+                emptyText,
+                style: const TextStyle(color: AppColors.inkSoft),
+              ),
+            ),
           for (final r in rows)
             ListTile(
+              onTap: r.onTap,
               leading: CircleAvatar(
                 backgroundColor: accent.withValues(alpha: 0.12),
                 child: Icon(r.icon, color: accent, size: 20),
@@ -194,12 +207,43 @@ class DemoList extends StatelessWidget {
                 style: const TextStyle(fontWeight: FontWeight.w600),
               ),
               subtitle: r.subtitle.isEmpty ? null : Text(r.subtitle),
-              trailing: r.trailing.isEmpty
-                  ? null
-                  : StatusPill(r.trailing, r.trailingColor ?? accent),
+              trailing: _trailing(r),
             ),
         ],
       ),
+    );
+  }
+
+  Widget? _trailing(RecordRow r) {
+    if (r.amount == null && r.status == null && r.actions.isEmpty) return null;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            if (r.amount != null)
+              Text(
+                r.amount!,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 14,
+                ),
+              ),
+            ?r.status,
+          ],
+        ),
+        if (r.actions.isNotEmpty)
+          PopupMenuButton<VoidCallback>(
+            tooltip: 'Actions for ${r.title}',
+            onSelected: (run) => run(),
+            itemBuilder: (_) => [
+              for (final a in r.actions.entries)
+                PopupMenuItem(value: a.value, child: Text(a.key)),
+            ],
+          ),
+      ],
     );
   }
 }

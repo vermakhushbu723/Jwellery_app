@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../../core/format.dart';
+import '../../core/status.dart';
+import '../../core/widgets/api_view.dart';
 import '../../core/widgets/stat_card.dart';
-import '../../data/mock_data.dart';
-import '../../data/models.dart';
+import '../../data/api_client.dart';
+import '../../shell/shell_scope.dart';
 import '../../theme/app_colors.dart';
+import 'kyc_actions.dart';
 
 /// Super Admin Dashboard — Ivory background, Gold highlights, clean tables.
 class AdminDashboardScreen extends StatelessWidget {
@@ -11,40 +15,33 @@ class AdminDashboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final approved = MockData.vendors
-        .where((v) => v.kyc == KycStatus.approved)
-        .length;
-    final pending = MockData.vendors
-        .where((v) => v.kyc == KycStatus.pending || v.kyc == KycStatus.moreInfo)
-        .length;
-    final rejected = MockData.vendors
-        .where((v) => v.kyc == KycStatus.rejected)
-        .length;
-
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _StatsGrid(
-            total: MockData.vendors.length,
-            approved: approved,
-            pending: pending,
-            rejected: rejected,
-          ),
-          const SizedBox(height: 24),
-          const SectionHeader('Platform Revenue (This Month)'),
-          const _RevenueRow(),
-          const SizedBox(height: 24),
-          SectionHeader(
-            'Vendor KYC Review',
-            trailing: TextButton(
-              onPressed: () {},
-              child: const Text('View all'),
+    return ApiView(
+      path: '/admin/dashboard',
+      builder: (context, data, page) => SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _StatsGrid(
+              total: data['stats']['total'],
+              approved: data['stats']['approved'],
+              pending: data['stats']['pending'],
+              rejected: data['stats']['rejected'],
             ),
-          ),
-          const _VendorTable(),
-        ],
+            const SizedBox(height: 24),
+            const SectionHeader('Platform Revenue (This Month)'),
+            _RevenueRow(data['revenue']),
+            const SizedBox(height: 24),
+            SectionHeader(
+              'Vendor KYC Review',
+              trailing: TextButton(
+                onPressed: () => ShellScope.open(context, 'KYC Review'),
+                child: const Text('View all'),
+              ),
+            ),
+            _VendorTable(data['vendors'], page),
+          ],
+        ),
       ),
     );
   }
@@ -109,14 +106,27 @@ class _StatsGrid extends StatelessWidget {
 }
 
 class _RevenueRow extends StatelessWidget {
-  const _RevenueRow();
+  final Json revenue;
+  const _RevenueRow(this.revenue);
   @override
   Widget build(BuildContext context) {
-    final items = const [
-      ('Subscriptions', '₹4,20,000', Icons.card_membership_rounded),
-      ('Commissions', '₹1,85,500', Icons.percent_rounded),
-      ('Advertising', '₹96,000', Icons.campaign_rounded),
-      ('Digital Services', '₹54,250', Icons.language_rounded),
+    final items = [
+      (
+        'Subscriptions',
+        Fmt.money(revenue['subscriptions']),
+        Icons.card_membership_rounded,
+      ),
+      ('Commissions', Fmt.money(revenue['commissions']), Icons.percent_rounded),
+      (
+        'Advertising',
+        Fmt.money(revenue['advertising']),
+        Icons.campaign_rounded,
+      ),
+      (
+        'Digital Services',
+        Fmt.money(revenue['services']),
+        Icons.language_rounded,
+      ),
     ];
     return LayoutBuilder(
       builder: (context, c) {
@@ -179,14 +189,9 @@ class _RevenueRow extends StatelessWidget {
 }
 
 class _VendorTable extends StatelessWidget {
-  const _VendorTable();
-
-  (String, Color) _kyc(KycStatus s) => switch (s) {
-    KycStatus.approved => ('Approved', AppColors.darkGreen),
-    KycStatus.pending => ('Pending', AppColors.amber),
-    KycStatus.moreInfo => ('More Info', AppColors.amber),
-    KycStatus.rejected => ('Rejected', AppColors.mutedRed),
-  };
+  final List vendors;
+  final ApiViewState page;
+  const _VendorTable(this.vendors, this.page);
 
   @override
   Widget build(BuildContext context) {
@@ -208,14 +213,13 @@ class _VendorTable extends StatelessWidget {
             ),
           ),
           const Divider(height: 1),
-          for (final v in MockData.vendors) _row(context, v),
+          for (final v in vendors) _row(context, v),
         ],
       ),
     );
   }
 
-  Widget _row(BuildContext context, Vendor v) {
-    final k = _kyc(v.kyc);
+  Widget _row(BuildContext context, Json v) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: const BoxDecoration(
@@ -229,11 +233,11 @@ class _VendorTable extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  v.businessName,
+                  v['businessName'],
                   style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
                 Text(
-                  '${v.id} · ${v.ownerName}',
+                  '${v['code']} · ${v['ownerName']}',
                   style: const TextStyle(
                     fontSize: 11,
                     color: AppColors.inkSoft,
@@ -242,13 +246,13 @@ class _VendorTable extends StatelessWidget {
               ],
             ),
           ),
-          Expanded(flex: 2, child: Text(v.type.name)),
-          Expanded(flex: 2, child: Text(v.city)),
-          Expanded(flex: 2, child: Text(v.plan)),
-          Expanded(flex: 2, child: StatusPill(k.$1, k.$2)),
+          Expanded(flex: 2, child: Text(statusLabel(v['type']))),
+          Expanded(flex: 2, child: Text(v['city'])),
+          Expanded(flex: 2, child: Text(v['plan'] ?? '—')),
+          Expanded(flex: 2, child: statusPill(v['kyc'])),
           SizedBox(
             width: 96,
-            child: v.kyc == KycStatus.approved
+            child: v['kyc'] == 'approved'
                 ? const Icon(
                     Icons.verified,
                     color: AppColors.darkGreen,
@@ -264,42 +268,45 @@ class _VendorTable extends StatelessWidget {
     );
   }
 
-  void _review(BuildContext context, Vendor v) {
+  void _review(BuildContext context, Json v) {
+    void decide(BuildContext dialog, String status) {
+      Navigator.pop(dialog);
+      reviewKyc(page, v, status);
+    }
+
     showDialog(
       context: context,
-      builder: (_) => AlertDialog(
+      builder: (context) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text('Review KYC — ${v.businessName}'),
+        title: Text('Review KYC — ${v['businessName']}'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
-            _DocRow('Aadhaar document'),
-            _DocRow('PAN card'),
-            _DocRow('Shop photograph'),
-            _DocRow('BIS licence (if applicable)'),
-            SizedBox(height: 10),
-            Text(
-              'Documents are access-controlled and audit-logged.',
+          children: [
+            for (final d in v['documents'] as List)
+              _DocRow(d['name'], d['submitted']),
+            const SizedBox(height: 10),
+            const Text(
+              'Ticked documents are marked submitted by the vendor. Your decision is audit-logged.',
               style: TextStyle(fontSize: 12, color: AppColors.inkSoft),
             ),
           ],
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => decide(context, 'moreInfo'),
             child: const Text('More Info'),
           ),
           TextButton(
             style: TextButton.styleFrom(foregroundColor: AppColors.mutedRed),
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => decide(context, 'rejected'),
             child: const Text('Reject'),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.darkGreen,
             ),
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => decide(context, 'approved'),
             child: const Text('Approve'),
           ),
         ],
@@ -310,21 +317,21 @@ class _VendorTable extends StatelessWidget {
 
 class _DocRow extends StatelessWidget {
   final String name;
-  const _DocRow(this.name);
+  final bool submitted;
+  const _DocRow(this.name, this.submitted);
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         children: [
-          const Icon(
-            Icons.description_outlined,
+          Icon(
+            submitted ? Icons.check_circle : Icons.radio_button_unchecked,
             size: 18,
-            color: AppColors.burgundy,
+            color: submitted ? AppColors.darkGreen : AppColors.inkSoft,
           ),
           const SizedBox(width: 10),
           Expanded(child: Text(name)),
-          const Icon(Icons.lock_outline, size: 14, color: AppColors.inkSoft),
         ],
       ),
     );

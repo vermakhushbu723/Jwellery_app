@@ -1,71 +1,81 @@
 import 'package:flutter/material.dart';
 
+import '../../core/format.dart';
+import '../../core/widgets/api_view.dart';
 import '../../core/widgets/feature_page.dart';
 import '../../core/widgets/stat_card.dart';
+import '../../data/api_client.dart';
 import '../../theme/app_colors.dart';
 
 /// Notifications & Communication (PRD §15).
 class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});
 
-  static const _items = [
-    (
-      'Order OR-9001 received',
-      'Meena Jewellers requested 2× Rope Gold Chain',
-      Icons.shopping_cart_rounded,
-      AppColors.amber,
-    ),
-    (
-      'Cheque #004512 due for deposit',
-      'HDFC Bank · ₹50,000 · Sunita Agarwal',
-      Icons.receipt_long_rounded,
-      AppColors.burgundy,
-    ),
-    (
-      'Subscription renews soon',
-      'Annual plan renews on 14 May 2027',
-      Icons.card_membership_rounded,
-      AppColors.darkGreen,
-    ),
-    (
-      'Payment received',
-      '₹30,000 via UPI from Deepak Malhotra',
-      Icons.payments_rounded,
-      AppColors.darkGreen,
-    ),
-  ];
+  static const _icons = {
+    'order': Icons.shopping_cart_rounded,
+    'cheque': Icons.receipt_long_rounded,
+    'subscription': Icons.card_membership_rounded,
+    'payment': Icons.payments_rounded,
+    'kyc': Icons.verified_user_rounded,
+    'network': Icons.hub_rounded,
+    'announcement': Icons.campaign_rounded,
+    'enquiry': Icons.chat_rounded,
+    'service': Icons.dns_rounded,
+  };
 
   @override
   Widget build(BuildContext context) {
-    return FeaturePage(
-      title: 'Notifications',
-      subtitle: 'In-app, SMS and WhatsApp alerts across your business.',
-      icon: Icons.notifications_rounded,
-      capabilities: const [
-        'WhatsApp via approved Business Platform provider & templates',
-        'SMS via authorised DLT-compliant provider (India)',
-        'Store delivery status and provider reference IDs',
-        'Events: KYC, connections, orders, invoices, payments, subscription',
-      ],
-      body: Panel(
-        padding: const EdgeInsets.all(8),
-        child: Column(
-          children: [
-            for (final n in _items)
-              ListTile(
-                leading: CircleAvatar(
-                  backgroundColor: n.$4.withValues(alpha: 0.15),
-                  child: Icon(n.$3, color: n.$4, size: 20),
+    return ApiView(
+      path: '/vendor/notifications',
+      builder: (context, data, page) {
+        final items = data['items'] as List;
+        return FeaturePage(
+          title: 'Notifications',
+          subtitle: 'In-app, SMS and WhatsApp alerts across your business.',
+          icon: Icons.notifications_rounded,
+          primaryAction: 'Mark all read',
+          onPrimary: data['unread'] == 0
+              ? null
+              : () => page.run(
+                  () => api.post('/vendor/notifications/read-all'),
+                  done: 'All marked as read.',
                 ),
-                title: Text(
-                  n.$1,
-                  style: const TextStyle(fontWeight: FontWeight.w600),
-                ),
-                subtitle: Text(n.$2),
-              ),
+          capabilities: const [
+            'WhatsApp via approved Business Platform provider & templates',
+            'SMS via authorised DLT-compliant provider (India)',
+            'Store delivery status and provider reference IDs',
+            'Events: KYC, connections, orders, invoices, payments, subscription',
           ],
-        ),
-      ),
+          body: RecordList(
+            title: data['unread'] == 0
+                ? 'All caught up'
+                : '${data['unread']} unread',
+            emptyText: 'No notifications yet.',
+            rows: [
+              for (final n in items)
+                RecordRow(
+                  n['title'],
+                  [
+                    if (n['body'] != '') n['body'],
+                    (n['createdAt'] as String).asDateTime,
+                  ].join('\n'),
+                  icon: _icons[n['kind']] ?? Icons.notifications_rounded,
+                  status: n['read']
+                      ? null
+                      : const StatusPill('New', AppColors.amber),
+                  onTap: n['read']
+                      ? null
+                      : () => page.run(
+                          () => api.patch(
+                            '/vendor/notifications/${n['id']}/read',
+                            const {},
+                          ),
+                        ),
+                ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

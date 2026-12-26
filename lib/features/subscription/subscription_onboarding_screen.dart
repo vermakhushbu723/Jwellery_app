@@ -1,72 +1,14 @@
 import 'package:flutter/material.dart';
 
-import '../../theme/app_colors.dart';
+import '../../core/widgets/api_view.dart';
+import '../../core/widgets/form_dialog.dart';
+import '../../data/api_client.dart';
+import '../../data/plan_store.dart';
+import '../../data/session_store.dart';
 import '../../shell/app_shell.dart';
+import '../../theme/app_colors.dart';
 
-/// A subscription plan offered before a vendor is granted workspace access.
-class SubPlan {
-  final String name;
-  final String price;
-  final String period;
-  final String tagline;
-  final List<String> features;
-  final bool popular;
-  const SubPlan({
-    required this.name,
-    required this.price,
-    required this.period,
-    required this.tagline,
-    required this.features,
-    this.popular = false,
-  });
-}
-
-const kOnboardingPlans = <SubPlan>[
-  SubPlan(
-    name: 'Starter',
-    price: '₹499',
-    period: '/month',
-    tagline: 'For a single small shop getting started.',
-    features: [
-      'Billing / POS software',
-      'Inventory & catalogue',
-      'Up to 500 products',
-      'Daily metal rate updates',
-      'Basic sales reports',
-    ],
-  ),
-  SubPlan(
-    name: 'Growth',
-    price: '₹1,299',
-    period: '/month',
-    tagline: 'Most popular — sell online + offline.',
-    popular: true,
-    features: [
-      'Everything in Starter',
-      'Marketplace listing',
-      'Website builder (multi-page)',
-      'Customer & vendor network',
-      'Cheque & payment tracking',
-      'Unlimited products',
-    ],
-  ),
-  SubPlan(
-    name: 'Premium',
-    price: '₹2,499',
-    period: '/month',
-    tagline: 'For multi-store & growing brands.',
-    features: [
-      'Everything in Growth',
-      'Custom domain + hosting',
-      'Staff roles & permissions',
-      'Advanced reports & exports',
-      'Marketing campaigns',
-      'Priority support',
-    ],
-  ),
-];
-
-/// Step 1: choose a plan. On subscribe, the vendor workspace opens.
+/// Choose a plan, fill in the business details, then the workspace opens.
 class SubscriptionOnboardingScreen extends StatefulWidget {
   /// Index of the plan to pre-select (e.g. the one tapped on the landing page).
   final int initialPlan;
@@ -81,10 +23,41 @@ class _SubscriptionOnboardingScreenState
     extends State<SubscriptionOnboardingScreen> {
   late int _selected = widget.initialPlan;
 
-  void _subscribe() {
-    final plan = kOnboardingPlans[_selected];
+  final _store = PlanStore.instance;
+
+  @override
+  void initState() {
+    super.initState();
+    _store.load();
+  }
+
+  Future<void> _subscribe(SubPlan plan) async {
+    final registered = await showFormDialog(
+      context,
+      title: 'Create your vendor account',
+      note: '${plan.name} plan · ${plan.price}${plan.period}',
+      fields: const [
+        FormFieldSpec.text('businessName', 'Business name'),
+        FormFieldSpec.text('ownerName', 'Owner name'),
+        FormFieldSpec.mobile('mobile', 'Mobile number (your login)'),
+        FormFieldSpec.password('password', 'Password'),
+        FormFieldSpec.pick('type', 'Business type', {
+          'retailer': 'Retailer',
+          'wholesaler': 'Wholesaler',
+          'individual': 'Individual',
+        }),
+        FormFieldSpec.text('city', 'City'),
+        FormFieldSpec.text('state', 'State'),
+      ],
+      submitLabel: 'Create account',
+      onSubmit: (v) async => SessionStore.vendor.save(
+        await api.post('/auth/vendor/register', {'planId': plan.id, ...v}),
+      ),
+    );
+    if (!registered || !mounted) return;
     showDialog<void>(
       context: context,
+      barrierDismissible: false,
       builder: (ctx) => AlertDialog(
         icon: const Icon(
           Icons.verified_rounded,
@@ -93,8 +66,9 @@ class _SubscriptionOnboardingScreenState
         ),
         title: const Text('Subscription activated'),
         content: Text(
-          'Your "${plan.name}" plan (${plan.price}${plan.period}) is now active. '
-          'Your vendor workspace is ready.',
+          'Your "${plan.name}" plan (${plan.price}${plan.period}) is now active '
+          'and your workspace is ready. Online payment is not available yet, '
+          'so our team will contact you for the payment.',
         ),
         actions: [
           FilledButton(
@@ -115,7 +89,22 @@ class _SubscriptionOnboardingScreenState
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: _store,
+    builder: (context, _) => _content(context),
+  );
+
+  Widget _content(BuildContext context) {
+    final plans = _store.plans;
+    if (plans.isEmpty) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Choose your subscription')),
+        body: _store.error == null
+            ? const Center(child: CircularProgressIndicator())
+            : ErrorRetry(message: _store.error!, onRetry: _store.load),
+      );
+    }
+    final selected = plans[_selected.clamp(0, plans.length - 1)];
     final w = MediaQuery.sizeOf(context).width;
     final cols = w >= 1000
         ? 3
@@ -159,7 +148,7 @@ class _SubscriptionOnboardingScreenState
                 GridView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  itemCount: kOnboardingPlans.length,
+                  itemCount: plans.length,
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: cols,
                     crossAxisSpacing: 18,
@@ -167,8 +156,8 @@ class _SubscriptionOnboardingScreenState
                     childAspectRatio: cols == 1 ? 1.5 : 0.72,
                   ),
                   itemBuilder: (context, i) {
-                    final p = kOnboardingPlans[i];
-                    final sel = i == _selected;
+                    final p = plans[i];
+                    final sel = p == selected;
                     return _PlanCard(
                       plan: p,
                       selected: sel,
@@ -185,10 +174,9 @@ class _SubscriptionOnboardingScreenState
                         backgroundColor: AppColors.burgundy,
                         padding: const EdgeInsets.symmetric(vertical: 16),
                       ),
-                      onPressed: _subscribe,
+                      onPressed: () => _subscribe(selected),
                       child: Text(
-                        'Subscribe to ${kOnboardingPlans[_selected].name} '
-                        '${kOnboardingPlans[_selected].price}',
+                        'Subscribe to ${selected.name} ${selected.price}',
                         style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
@@ -200,7 +188,7 @@ class _SubscriptionOnboardingScreenState
                 const SizedBox(height: 10),
                 const Center(
                   child: Text(
-                    'Secure payment • Cancel anytime',
+                    'Cancel anytime',
                     style: TextStyle(color: AppColors.inkSoft, fontSize: 12),
                   ),
                 ),

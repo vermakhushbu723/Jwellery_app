@@ -1,50 +1,10 @@
-// Lightweight domain models for the prototype (mock-data backed).
-// These mirror the "Core Data Entities" section of the PRD at a high level.
+import 'api_client.dart';
 
-enum KycStatus { pending, approved, rejected, moreInfo }
+double _d(dynamic v) => (v as num).toDouble();
 
-enum BusinessType { wholesaler, retailer, individual }
-
-enum StockStatus { draft, active, outOfStock, inactive, archived }
-
-enum ChequeStatus { received, deposited, cleared, bounced, cancelled, pending }
-
-enum OrderStatus {
-  requested,
-  accepted,
-  rejected,
-  partiallyFulfilled,
-  ready,
-  dispatched,
-  delivered,
-  cancelled,
-}
-
-class Vendor {
-  final String id;
-  final String businessName;
-  final String ownerName;
-  final BusinessType type;
-  final String city;
-  final String state;
-  final KycStatus kyc;
-  final String plan;
-  final bool active;
-
-  const Vendor({
-    required this.id,
-    required this.businessName,
-    required this.ownerName,
-    required this.type,
-    required this.city,
-    required this.state,
-    required this.kyc,
-    required this.plan,
-    this.active = true,
-  });
-}
-
+/// A stock item of the signed-in vendor.
 class Product {
+  final String id;
   final String sku;
   final String name;
   final String category;
@@ -56,22 +16,22 @@ class Product {
   final int reserved;
   final double ratePerGram;
   final double makingChargePct;
-  final StockStatus status;
+  final String status; // draft, active, inactive
 
-  const Product({
-    required this.sku,
-    required this.name,
-    required this.category,
-    required this.metal,
-    required this.grossWeight,
-    required this.netWeight,
-    required this.purity,
-    required this.quantity,
-    required this.reserved,
-    required this.ratePerGram,
-    required this.makingChargePct,
-    required this.status,
-  });
+  Product.fromJson(Json j)
+    : id = j['id'] as String,
+      sku = j['sku'] as String,
+      name = j['name'] as String,
+      category = j['category'] as String,
+      metal = j['metal'] as String,
+      grossWeight = _d(j['grossWeight']),
+      netWeight = _d(j['netWeight']),
+      purity = j['purity'] as String,
+      quantity = j['quantity'] as int,
+      reserved = j['reserved'] as int,
+      ratePerGram = _d(j['ratePerGram']),
+      makingChargePct = _d(j['makingChargePct']),
+      status = j['status'] as String;
 
   int get available => quantity - reserved;
   bool get lowStock => available <= 3;
@@ -79,63 +39,30 @@ class Product {
 
 class Customer {
   final String id;
+  final String code;
   final String name;
   final String mobile;
   final String city;
   final double totalPurchase;
   final double outstanding;
-  final DateTime lastPurchase;
+  final double advance;
+  final DateTime? lastPurchase;
 
-  const Customer({
-    required this.id,
-    required this.name,
-    required this.mobile,
-    required this.city,
-    required this.totalPurchase,
-    required this.outstanding,
-    required this.lastPurchase,
-  });
+  Customer.fromJson(Json j)
+    : id = j['id'] as String,
+      code = j['code'] as String,
+      name = j['name'] as String,
+      mobile = j['mobile'] as String,
+      city = j['city'] as String? ?? '',
+      totalPurchase = _d(j['totalPurchase']),
+      outstanding = _d(j['outstanding']),
+      advance = _d(j['advance']),
+      lastPurchase = j['lastPurchase'] == null
+          ? null
+          : DateTime.parse(j['lastPurchase'] as String).toLocal();
 }
 
-class VendorOrder {
-  final String id;
-  final String counterpartVendor;
-  final String item;
-  final int qty;
-  final double value;
-  final OrderStatus status;
-  final DateTime date;
-
-  const VendorOrder({
-    required this.id,
-    required this.counterpartVendor,
-    required this.item,
-    required this.qty,
-    required this.value,
-    required this.status,
-    required this.date,
-  });
-}
-
-class Cheque {
-  final String number;
-  final String bank;
-  final String customer;
-  final double amount;
-  final DateTime date;
-  final ChequeStatus status;
-
-  const Cheque({
-    required this.number,
-    required this.bank,
-    required this.customer,
-    required this.amount,
-    required this.date,
-    required this.status,
-  });
-}
-
-/// A single line on a bill (snapshot of values at billing time).
+/// A single line on a bill. The server recalculates every amount on save.
 class BillLine {
   final Product product;
   int qty;
@@ -156,4 +83,13 @@ class BillLine {
   double get metalValue => product.netWeight * ratePerGram * qty;
   double get makingCharge => metalValue * (makingChargePct / 100);
   double get lineSubtotal => metalValue + makingCharge + otherCharge - discount;
+
+  Json toJson() => {
+    'productId': product.id,
+    'qty': qty,
+    'ratePerGram': ratePerGram,
+    'makingChargePct': makingChargePct,
+    'otherCharge': otherCharge,
+    'discount': discount,
+  };
 }

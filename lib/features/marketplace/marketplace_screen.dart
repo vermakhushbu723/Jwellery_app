@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../core/format.dart';
+import '../../core/widgets/api_view.dart';
+import '../../core/widgets/form_dialog.dart';
 import '../../core/widgets/stat_card.dart';
-import '../../data/mock_data.dart';
-import '../../data/models.dart';
+import '../../data/api_client.dart';
 import '../../theme/app_colors.dart';
 
 /// Marketplace & Product Catalogue — white product cards, subtle gold accents.
@@ -17,17 +18,17 @@ class MarketplaceScreen extends StatefulWidget {
 class _MarketplaceScreenState extends State<MarketplaceScreen> {
   String _category = 'All';
 
-  List<String> get _categories => [
-    'All',
-    ...{for (final p in MockData.products) p.category},
-  ];
-
-  List<Product> get _filtered => _category == 'All'
-      ? MockData.products
-      : MockData.products.where((p) => p.category == _category).toList();
-
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      ApiView(path: '/vendor/marketplace', builder: _page);
+
+  Widget _page(BuildContext context, Json data, ApiViewState page) {
+    final items = data['items'] as List;
+    final categories = {'All', for (final p in items) p['category'] as String};
+    final filtered = [
+      for (final p in items)
+        if (_category == 'All' || p['category'] == _category) p as Json,
+    ];
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Column(
@@ -43,7 +44,7 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
           Wrap(
             spacing: 10,
             children: [
-              for (final c in _categories)
+              for (final c in categories)
                 ChoiceChip(
                   label: Text(c),
                   selected: _category == c,
@@ -57,6 +58,11 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
             ],
           ),
           const SizedBox(height: 20),
+          if (filtered.isEmpty)
+            const Text(
+              'No stock is shared with you yet. Connect with vendors from Vendor Network.',
+              style: TextStyle(color: AppColors.inkSoft),
+            ),
           LayoutBuilder(
             builder: (context, c) {
               final cols = c.maxWidth >= 1100
@@ -73,7 +79,7 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
                 mainAxisSpacing: 16,
                 crossAxisSpacing: 16,
                 childAspectRatio: 0.72,
-                children: [for (final p in _filtered) _ProductCard(p)],
+                children: [for (final p in filtered) _ProductCard(p, page)],
               );
             },
           ),
@@ -84,12 +90,13 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
 }
 
 class _ProductCard extends StatelessWidget {
-  final Product p;
-  const _ProductCard(this.p);
+  final Json p;
+  final ApiViewState page;
+  const _ProductCard(this.p, this.page);
 
   @override
   Widget build(BuildContext context) {
-    final out = p.status == StockStatus.outOfStock;
+    final out = !(p['inStock'] as bool);
     return Container(
       decoration: BoxDecoration(
         color: AppColors.surface,
@@ -133,7 +140,7 @@ class _ProductCard extends StatelessWidget {
                         border: Border.all(color: AppColors.goldSoft),
                       ),
                       child: Text(
-                        p.metal,
+                        p['metal'],
                         style: const TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.w700,
@@ -148,7 +155,9 @@ class _ProductCard extends StatelessWidget {
                     child: out
                         ? const StatusPill('Out of stock', AppColors.mutedRed)
                         : StatusPill(
-                            '${p.available} avail',
+                            p['available'] == null
+                                ? 'In stock'
+                                : '${p['available']} avail',
                             AppColors.darkGreen,
                           ),
                   ),
@@ -162,7 +171,7 @@ class _ProductCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  p.name,
+                  p['name'],
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
@@ -172,7 +181,9 @@ class _ProductCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '${p.sku} · Net ${Fmt.gm(p.netWeight)} · ${p.purity}',
+                  '${p['vendor']} · Net ${Fmt.gm(p['netWeight'])} · ${p['purity']}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     fontSize: 11,
                     color: AppColors.inkSoft,
@@ -182,7 +193,7 @@ class _ProductCard extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      '₹${p.ratePerGram.toStringAsFixed(0)}/g',
+                      '${Fmt.money(p['ratePerGram'])}/g',
                       style: const TextStyle(
                         fontWeight: FontWeight.w800,
                         color: AppColors.burgundy,
@@ -190,7 +201,7 @@ class _ProductCard extends StatelessWidget {
                     ),
                     const Spacer(),
                     Text(
-                      'MC ${p.makingChargePct.toStringAsFixed(0)}%',
+                      'MC ${numText(p['makingChargePct'])}%',
                       style: const TextStyle(
                         fontSize: 11,
                         color: AppColors.inkSoft,
@@ -202,7 +213,7 @@ class _ProductCard extends StatelessWidget {
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
-                    onPressed: out ? null : () => _order(context),
+                    onPressed: out ? null : _order,
                     style: ElevatedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 10),
                       backgroundColor: AppColors.burgundy,
@@ -221,15 +232,16 @@ class _ProductCard extends StatelessWidget {
     );
   }
 
-  void _order(BuildContext context) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        backgroundColor: AppColors.darkGreen,
-        content: Text(
-          'Order request sent for ${p.name}. '
-          'Stock reserved pending seller confirmation.',
-        ),
-      ),
-    );
-  }
+  void _order() => page.form(
+    title: 'Order ${p['name']}',
+    note:
+        'From ${p['vendor']}, ${p['city']}. Stock is reserved until they respond.',
+    fields: const [
+      FormFieldSpec.number('qty', 'Quantity', initial: '1', integer: true),
+      FormFieldSpec.text('note', 'Note for the seller', required: false),
+    ],
+    submitLabel: 'Send request',
+    onSubmit: (v) => api.post('/vendor/orders', {'productId': p['id'], ...v}),
+    done: 'Order request sent. Track it on the Orders page.',
+  );
 }

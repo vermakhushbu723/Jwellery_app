@@ -3,7 +3,9 @@ import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:go_router/go_router.dart';
 
 import 'features/company/company_profile_screen.dart';
+import 'data/session_store.dart';
 import 'features/admin_dashboard/admin_login_screen.dart';
+import 'features/website_builder/published_site_screen.dart';
 import 'shell/app_shell.dart';
 import 'theme/app_theme.dart';
 
@@ -24,6 +26,12 @@ final _router = GoRouter(
           child: CompanyProfileScreen(page: p),
         ),
       ),
+    // Published vendor websites.
+    GoRoute(
+      path: '/site/:slug',
+      builder: (context, state) =>
+          PublicSiteScreen(slug: state.pathParameters['slug']!),
+    ),
     // Owner-only admin area — not linked from the public site.
     GoRoute(
       path: '/admin',
@@ -31,6 +39,10 @@ final _router = GoRouter(
     ),
     GoRoute(
       path: '/admin/console',
+      redirect: (context, state) async {
+        await SessionStore.admin.load();
+        return SessionStore.admin.signedIn ? null : '/admin';
+      },
       builder: (context, state) => const AppShell(area: AppArea.admin),
     ),
   ],

@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../core/app_images.dart';
+import 'api_client.dart';
 
 /// A jewellery item listed on the public storefront.
 class ShopProduct {
@@ -22,28 +22,27 @@ class ShopProduct {
   final String? badge;
   final String description;
 
-  const ShopProduct({
-    required this.id,
-    required this.name,
-    required this.category,
-    required this.vendor,
-    required this.city,
-    required this.image,
-    required this.purity,
-    required this.weight,
-    required this.price,
-    required this.mrp,
-    required this.rating,
-    required this.reviews,
-    this.badge,
-    required this.description,
-  });
+  ShopProduct.fromJson(Json j)
+    : id = j['id'] as String,
+      name = j['name'] as String,
+      category = j['category'] as String,
+      vendor = j['vendor'] as String,
+      city = j['city'] as String,
+      image = j['image'] as String,
+      purity = j['purity'] as String,
+      weight = (j['weight'] as num).toDouble(),
+      price = (j['price'] as num).toDouble(),
+      mrp = (j['mrp'] as num).toDouble(),
+      rating = (j['rating'] as num).toDouble(),
+      reviews = j['reviews'] as int,
+      badge = j['badge'] as String?,
+      description = j['description'] as String? ?? '';
 
   int get discountPct => mrp > price ? ((mrp - price) / mrp * 100).round() : 0;
 }
 
-/// Storefront catalogue + cart + wishlist. Cart and wishlist persist in
-/// shared_preferences (browser localStorage on web).
+/// Storefront catalogue (from the API) + cart + wishlist. Cart and wishlist
+/// persist in shared_preferences (browser localStorage on web).
 class ShopStore extends ChangeNotifier {
   ShopStore._();
   static final ShopStore instance = ShopStore._();
@@ -51,12 +50,12 @@ class ShopStore extends ChangeNotifier {
   static const _cartKey = 'shop_cart_v1';
   static const _wishKey = 'shop_wishlist_v1';
 
-  /// GST on jewellery in India.
-  static const gstPct = 3.0;
+  // Defaults; the server sends the real values with the catalogue.
+  static double gstPct = 3;
 
   /// Orders at or above this value ship free.
-  static const freeShippingAbove = 25000.0;
-  static const shippingFee = 199.0;
+  static double freeShippingAbove = 25000;
+  static double shippingFee = 199;
 
   static const categories = [
     'All',
@@ -66,141 +65,8 @@ class ShopStore extends ChangeNotifier {
     'Earrings',
   ];
 
-  static const List<ShopProduct> products = [
-    ShopProduct(
-      id: 'P101',
-      name: 'Pearl Strand Necklace',
-      category: 'Necklaces',
-      vendor: 'Shree Gold Palace',
-      city: 'Jaipur',
-      image: AppImages.hero1,
-      purity: '22K Gold clasp',
-      weight: 18.5,
-      price: 86500,
-      mrp: 92000,
-      rating: 4.8,
-      reviews: 126,
-      badge: 'Bestseller',
-      description:
-          'Hand-knotted freshwater pearls with a 22K gold rose clasp. Comes in a velvet gift box.',
-    ),
-    ShopProduct(
-      id: 'P102',
-      name: 'Solitaire Diamond Ring',
-      category: 'Rings',
-      vendor: 'Anmol Designs',
-      city: 'Indore',
-      image: AppImages.hero2,
-      purity: '18K White Gold',
-      weight: 4.2,
-      price: 68500,
-      mrp: 74000,
-      rating: 4.9,
-      reviews: 88,
-      badge: 'New',
-      description:
-          'A 0.40 ct certified solitaire with a pavé halo and band. Free resizing within 30 days.',
-    ),
-    ShopProduct(
-      id: 'P103',
-      name: 'Gold Link Bracelet',
-      category: 'Bracelets',
-      vendor: 'Kalyan Silver House',
-      city: 'Kochi',
-      image: AppImages.bangles,
-      purity: '22K Gold',
-      weight: 21.0,
-      price: 132000,
-      mrp: 140000,
-      rating: 4.7,
-      reviews: 64,
-      description:
-          'Bold hand-finished cable links with a secure box clasp. BIS hallmarked.',
-    ),
-    ShopProduct(
-      id: 'P104',
-      name: 'Blue Heart Drop Earrings',
-      category: 'Earrings',
-      vendor: 'Meena Jewellers',
-      city: 'Surat',
-      image: AppImages.earrings,
-      purity: '18K Gold',
-      weight: 3.6,
-      price: 24900,
-      mrp: 26800,
-      rating: 4.6,
-      reviews: 152,
-      badge: 'Trending',
-      description:
-          'Sapphire-blue heart crystals on slim 18K gold hooks — light enough for daily wear.',
-    ),
-    ShopProduct(
-      id: 'P105',
-      name: 'Delicate Gold Chain Necklace',
-      category: 'Necklaces',
-      vendor: 'Royal Chains Co.',
-      city: 'Mumbai',
-      image: AppImages.hero3,
-      purity: '22K Gold',
-      weight: 6.8,
-      price: 46500,
-      mrp: 49000,
-      rating: 4.8,
-      reviews: 41,
-      description:
-          'A fine everyday chain with a tiny gem accent. Adjustable length, lifetime polish service.',
-    ),
-    ShopProduct(
-      id: 'P106',
-      name: 'Twisted Gold Hoops (Pair)',
-      category: 'Rings',
-      vendor: 'Shree Gold Palace',
-      city: 'Jaipur',
-      image: AppImages.ring,
-      purity: '22K Gold',
-      weight: 7.4,
-      price: 49900,
-      mrp: 54000,
-      rating: 4.5,
-      reviews: 73,
-      description:
-          'Chunky twisted hoops with a mirror finish. Free engraving inside.',
-    ),
-    ShopProduct(
-      id: 'P107',
-      name: 'Gold Pendant Chain',
-      category: 'Necklaces',
-      vendor: 'Kalyan Silver House',
-      city: 'Kochi',
-      image: AppImages.shop,
-      purity: 'Gold-plated 925 Silver',
-      weight: 12.0,
-      price: 6400,
-      mrp: 7800,
-      rating: 4.4,
-      reviews: 210,
-      badge: 'Sale',
-      description:
-          'Gold-plated sterling silver chain with a stone-set open pendant. Hypoallergenic.',
-    ),
-    ShopProduct(
-      id: 'P108',
-      name: 'Sapphire Statement Earrings',
-      category: 'Earrings',
-      vendor: 'Anmol Designs',
-      city: 'Indore',
-      image: AppImages.necklace,
-      purity: '18K White Gold',
-      weight: 11.2,
-      price: 158000,
-      mrp: 168000,
-      rating: 4.7,
-      reviews: 97,
-      badge: 'New',
-      description:
-          'Pear-cut blue sapphires framed by baguette and marquise crystals. Statement bridal pair.',
-    ),
-  ];
+  /// Catalogue from the server; empty until [load] has finished.
+  static List<ShopProduct> products = const [];
 
   static ShopProduct? byId(String id) {
     for (final p in products) {
@@ -212,6 +78,11 @@ class ShopStore extends ChangeNotifier {
   final Map<String, int> _cart = {};
   final Set<String> _wishlist = {};
   bool _loaded = false;
+  bool _loading = false;
+
+  /// Why the catalogue could not be loaded, if it failed.
+  String? error;
+  bool get loaded => _loaded;
 
   /// Cart lines in insertion order (product + quantity).
   List<(ShopProduct, int)> get cartLines => [
@@ -234,9 +105,31 @@ class ShopStore extends ChangeNotifier {
       subtotal == 0 || subtotal >= freeShippingAbove ? 0 : shippingFee;
   double get total => subtotal + gst + shipping;
 
-  Future<void> load() async {
-    if (_loaded) return;
-    _loaded = true;
+  /// Loads the catalogue once; [force] fetches fresh prices.
+  Future<void> load({bool force = false}) async {
+    if (_loading || (_loaded && !force)) return;
+    _loading = true;
+    error = null;
+    try {
+      final data = await api.get('/public/shop/products');
+      products = [
+        for (final p in data['items'] as List) ShopProduct.fromJson(p),
+      ];
+      final pricing = data['pricing'];
+      gstPct = (pricing['gstPct'] as num).toDouble();
+      freeShippingAbove = (pricing['freeShippingAbove'] as num).toDouble();
+      shippingFee = (pricing['shippingFee'] as num).toDouble();
+      if (!_loaded) await _restore();
+      _loaded = true;
+    } on ApiException catch (e) {
+      error = e.message;
+    } finally {
+      _loading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> _restore() async {
     try {
       final prefs = await SharedPreferences.getInstance();
       final cart = prefs.getString(_cartKey);
@@ -248,9 +141,27 @@ class ShopStore extends ChangeNotifier {
       for (final id in prefs.getStringList(_wishKey) ?? const <String>[]) {
         if (byId(id) != null) _wishlist.add(id);
       }
-      notifyListeners();
     } catch (_) {
       // Storage unavailable (e.g. private mode) — start with empty cart.
+    }
+  }
+
+  /// Places the order and empties the cart. Returns the order ID.
+  Future<String> checkout(Json customer) async {
+    try {
+      final data = await api.post('/public/shop/orders', {
+        ...customer,
+        'expectedTotal': total,
+        'items': [
+          for (final (p, qty) in cartLines) {'id': p.id, 'qty': qty},
+        ],
+      });
+      clearCart();
+      return data['orderId'] as String;
+    } on ApiException catch (e) {
+      // Prices or availability changed: show the current ones.
+      if (e.status == 409) await load(force: true);
+      rethrow;
     }
   }
 

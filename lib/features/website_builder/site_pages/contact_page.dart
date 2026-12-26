@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../data/api_client.dart';
 import '../../../theme/app_colors.dart';
 import '../site_model.dart';
 import 'site_shared.dart';
@@ -19,7 +20,7 @@ class SiteContactPage extends StatelessWidget {
         builder: (context, c) {
           final wide = c.maxWidth >= 720;
           final info = _Info(data: data);
-          final form = _Form(accent: data.accent);
+          final form = _Form(slug: data.slug);
           if (!wide) {
             return Column(children: [info, const SizedBox(height: 24), form]);
           }
@@ -87,9 +88,49 @@ class _Info extends StatelessWidget {
   }
 }
 
-class _Form extends StatelessWidget {
-  final Color accent;
-  const _Form({required this.accent});
+class _Form extends StatefulWidget {
+  final String slug;
+  const _Form({required this.slug});
+
+  @override
+  State<_Form> createState() => _FormState();
+}
+
+class _FormState extends State<_Form> {
+  final _name = TextEditingController();
+  final _mobile = TextEditingController();
+  final _message = TextEditingController();
+  bool _busy = false;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _mobile.dispose();
+    _message.dispose();
+    super.dispose();
+  }
+
+  Future<void> _send() async {
+    setState(() => _busy = true);
+    var result = 'Enquiry sent. We will contact you soon.';
+    try {
+      await api.post('/public/sites/${widget.slug}/enquiries', {
+        'name': _name.text,
+        'mobile': _mobile.text,
+        'message': _message.text,
+      });
+      _name.clear();
+      _mobile.clear();
+      _message.clear();
+    } on ApiException catch (e) {
+      result = e.status == 404
+          ? 'Publish the website first to receive enquiries.'
+          : e.message;
+    }
+    if (!mounted) return;
+    setState(() => _busy = false);
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(result)));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -102,15 +143,21 @@ class _Form extends StatelessWidget {
       ),
       child: Column(
         children: [
-          const TextField(decoration: InputDecoration(labelText: 'Your name')),
-          const SizedBox(height: 14),
-          const TextField(
-            decoration: InputDecoration(labelText: 'Mobile number'),
+          TextField(
+            controller: _name,
+            decoration: const InputDecoration(labelText: 'Your name'),
           ),
           const SizedBox(height: 14),
-          const TextField(
+          TextField(
+            controller: _mobile,
+            keyboardType: TextInputType.phone,
+            decoration: const InputDecoration(labelText: 'Mobile number'),
+          ),
+          const SizedBox(height: 14),
+          TextField(
+            controller: _message,
             maxLines: 3,
-            decoration: InputDecoration(
+            decoration: const InputDecoration(
               labelText: 'Your enquiry',
               alignLabelWithHint: true,
             ),
@@ -119,16 +166,14 @@ class _Form extends StatelessWidget {
           SizedBox(
             width: double.infinity,
             child: ElevatedButton.icon(
-              onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Enquiry sent (demo)')),
-              ),
+              onPressed: _busy ? null : _send,
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.burgundy,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 16),
               ),
               icon: const Icon(Icons.send_rounded, size: 18),
-              label: const Text('Send Enquiry'),
+              label: Text(_busy ? 'Sending…' : 'Send Enquiry'),
             ),
           ),
         ],

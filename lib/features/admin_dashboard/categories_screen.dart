@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../core/widgets/api_view.dart';
 import '../../core/widgets/stat_card.dart';
+import '../../data/api_client.dart';
 import '../../data/category_store.dart';
 import '../../theme/app_colors.dart';
 
@@ -18,11 +20,36 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
   final _store = CategoryStore.instance;
   String _query = '';
   String _group = 'All';
+  String? _error;
 
   @override
   void initState() {
     super.initState();
-    _store.load();
+    _load();
+  }
+
+  Future<void> _load() async {
+    setState(() => _error = null);
+    try {
+      await _store.load();
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    }
+  }
+
+  /// Runs a change on the server; shows the reason if it fails.
+  Future<bool> _try(Future<void> Function() change) async {
+    try {
+      await change();
+      return true;
+    } on ApiException catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(e.message)));
+      }
+      return false;
+    }
   }
 
   List<BusinessCategory> _filtered(List<BusinessCategory> all) {
@@ -42,8 +69,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
       builder: (_) => _CategoryEditor(existing: existing),
     );
     if (result == null) return;
-    await _store.upsert(result);
-    if (!mounted) return;
+    if (!await _try(() => _store.upsert(result)) || !mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
@@ -81,14 +107,13 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     );
     if (ok != true) return;
     final index = _store.items.indexWhere((e) => e.id == c.id);
-    await _store.remove(c.id);
-    if (!mounted) return;
+    if (!await _try(() => _store.remove(c.id)) || !mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('"${c.name}" deleted'),
         action: SnackBarAction(
           label: 'UNDO',
-          onPressed: () => _store.restore(c, index),
+          onPressed: () => _try(() => _store.restore(c, index)),
         ),
       ),
     );
@@ -114,7 +139,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
         ],
       ),
     );
-    if (ok == true) await _store.resetToDefaults();
+    if (ok == true) await _try(_store.resetToDefaults);
   }
 
   @override
@@ -122,6 +147,9 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     return ListenableBuilder(
       listenable: _store,
       builder: (context, _) {
+        if (_error != null) {
+          return ErrorRetry(message: _error!, onRetry: _load);
+        }
         if (!_store.loaded) {
           return const Center(child: CircularProgressIndicator());
         }
@@ -163,7 +191,8 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                               cat: cat,
                               onEdit: () => _openEditor(cat),
                               onDelete: () => _delete(cat),
-                              onToggle: () => _store.toggleActive(cat.id),
+                              onToggle: () =>
+                                  _try(() => _store.toggleActive(cat.id)),
                             ),
                           ),
                       ],
@@ -200,21 +229,23 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
               ),
             ),
             const SizedBox(width: 16),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Business Categories',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleLarge?.copyWith(fontSize: 24),
-                ),
-                const SizedBox(height: 4),
-                const Text(
-                  'Add, edit or remove any business vertical.',
-                  style: TextStyle(color: AppColors.inkSoft),
-                ),
-              ],
+            Flexible(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Business Categories',
+                    style: Theme.of(
+                      context,
+                    ).textTheme.titleLarge?.copyWith(fontSize: 24),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    'Add, edit or remove any business vertical.',
+                    style: TextStyle(color: AppColors.inkSoft),
+                  ),
+                ],
+              ),
             ),
           ],
         ),

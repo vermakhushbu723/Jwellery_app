@@ -6,9 +6,13 @@ import 'package:jewel_platform/main.dart';
 import 'package:jewel_platform/shell/app_shell.dart';
 import 'package:jewel_platform/features/admin_dashboard/admin_login_screen.dart';
 import 'package:jewel_platform/features/website_builder/published_site_screen.dart';
+import 'package:jewel_platform/features/website_builder/site_model.dart';
+
+import 'support/fake_api.dart';
 
 /// Workspace-focused tests pump the shell directly with a fixed area.
 Future<void> _enterVendor(WidgetTester tester) async {
+  await signInVendor();
   await tester.pumpWidget(
     const MaterialApp(home: AppShell(area: AppArea.vendor)),
   );
@@ -16,6 +20,7 @@ Future<void> _enterVendor(WidgetTester tester) async {
 }
 
 Future<void> _enterAdmin(WidgetTester tester) async {
+  await signInAdmin();
   await tester.pumpWidget(
     const MaterialApp(home: AppShell(area: AppArea.admin)),
   );
@@ -23,6 +28,8 @@ Future<void> _enterAdmin(WidgetTester tester) async {
 }
 
 void main() {
+  setUp(useFakeApi);
+
   // ---- App boot: public company profile at root ----
   testWidgets('App boots on the company profile landing', (tester) async {
     tester.view.physicalSize = const Size(1400, 1200); // wide -> full navbar
@@ -63,6 +70,21 @@ void main() {
     await tester.tap(find.textContaining('Subscribe to'));
     await tester.pumpAndSettle();
 
+    // Business details
+    final fields = find.byType(TextFormField);
+    for (final (i, text) in [
+      'New Shop',
+      'Asha Patil',
+      '9876543210',
+      'long-enough',
+      'Pune',
+      'MH',
+    ].indexed) {
+      await tester.enterText(fields.at(i), text);
+    }
+    await tester.tap(find.text('Create account'));
+    await tester.pumpAndSettle();
+
     // Confirmation dialog -> enter workspace
     expect(find.text('Subscription activated'), findsOneWidget);
     await tester.tap(find.text('Enter Vendor Workspace'));
@@ -85,7 +107,7 @@ void main() {
   });
 
   // ---- Admin login gate (/admin) ----
-  testWidgets('Admin login rejects wrong password, accepts demo creds', (
+  testWidgets('Admin login rejects wrong password, accepts the right one', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(1200, 1000);
@@ -109,6 +131,11 @@ void main() {
 
     expect(find.text('Admin Console'), findsWidgets);
 
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Username'),
+      'admin',
+    );
+
     // Wrong password -> error, stays on login.
     await tester.enterText(
       find.widgetWithText(TextFormField, 'Password'),
@@ -118,10 +145,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Invalid admin'), findsOneWidget);
 
-    // Correct demo password -> admin console opens.
+    // Correct password -> admin console opens.
     await tester.enterText(
       find.widgetWithText(TextFormField, 'Password'),
-      'admin123',
+      'right-password',
     );
     await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
     await tester.pumpAndSettle();
@@ -208,7 +235,13 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(const MaterialApp(home: PublishedSiteScreen()));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: PublishedSiteScreen(
+          data: SiteData.fromJson(fixture('GET /vendor/website')),
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
 
     // Home hero heading from demo data
@@ -222,6 +255,6 @@ void main() {
     // Navigate to About page
     await tester.tap(find.text('About').first);
     await tester.pumpAndSettle();
-    expect(find.textContaining('Crafting Trust'), findsWidgets);
+    expect(find.textContaining('About Shree Gold Palace'), findsWidgets);
   });
 }

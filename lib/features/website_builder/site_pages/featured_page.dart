@@ -7,7 +7,12 @@ import 'site_shared.dart';
 /// Featured products page — all products, dynamic names/details/prices.
 class SiteFeaturedPage extends StatelessWidget {
   final SiteData data;
-  const SiteFeaturedPage({super.key, required this.data});
+  final ValueChanged<SitePage> onNavigate;
+  const SiteFeaturedPage({
+    super.key,
+    required this.data,
+    required this.onNavigate,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -90,12 +95,7 @@ class SiteFeaturedPage extends StatelessWidget {
                         SizedBox(
                           width: double.infinity,
                           child: OutlinedButton(
-                            onPressed: () =>
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text('Enquiry for ${f.name}'),
-                                  ),
-                                ),
+                            onPressed: () => onNavigate(SitePage.contact),
                             child: const Text('Enquire'),
                           ),
                         ),

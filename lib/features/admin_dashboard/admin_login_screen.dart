@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../data/api_client.dart';
+import '../../data/session_store.dart';
 import '../../theme/app_colors.dart';
 
 /// Owner-only admin entry at /admin. Not linked from the public site.
@@ -14,14 +16,12 @@ class AdminLoginScreen extends StatefulWidget {
 
 class _AdminLoginScreenState extends State<AdminLoginScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _user = TextEditingController(text: 'admin');
+  final _user = TextEditingController();
   final _pass = TextEditingController();
   bool _obscure = true;
   String? _error;
 
-  // Demo credentials for the owner's admin console.
-  static const _demoUser = 'admin';
-  static const _demoPass = 'admin123';
+  bool _busy = false;
 
   @override
   void dispose() {
@@ -30,13 +30,23 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
     super.dispose();
   }
 
-  void _login() {
-    setState(() => _error = null);
-    if (!_formKey.currentState!.validate()) return;
-    if (_user.text.trim() == _demoUser && _pass.text == _demoPass) {
-      context.go('/admin/console');
-    } else {
-      setState(() => _error = 'Invalid admin username or password.');
+  Future<void> _login() async {
+    if (_busy || !_formKey.currentState!.validate()) return;
+    setState(() {
+      _error = null;
+      _busy = true;
+    });
+    try {
+      final session = await api.post('/auth/admin/login', {
+        'username': _user.text.trim(),
+        'password': _pass.text,
+      });
+      await SessionStore.admin.save(session);
+      if (mounted) context.go('/admin/console');
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
   }
 
@@ -144,30 +154,16 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                         backgroundColor: AppColors.burgundy,
                         padding: const EdgeInsets.symmetric(vertical: 15),
                       ),
-                      onPressed: _login,
-                      child: const Text(
-                        'Sign in',
-                        style: TextStyle(
+                      onPressed: _busy ? null : _login,
+                      child: Text(
+                        _busy ? 'Signing in…' : 'Sign in',
+                        style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
                     const SizedBox(height: 16),
-                    Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: AppColors.beige,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: const Text(
-                        'Demo login — username: admin  •  password: admin123',
-                        style: TextStyle(
-                          color: AppColors.inkSoft,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ),
                     const SizedBox(height: 10),
                     Center(
                       child: TextButton(

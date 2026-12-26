@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../core/format.dart';
+import '../../core/widgets/api_view.dart';
+import '../../core/widgets/form_dialog.dart';
 import '../../core/widgets/stat_card.dart';
-import '../../data/mock_data.dart';
+import '../../data/api_client.dart';
 import '../../data/models.dart';
 import '../../theme/app_colors.dart';
 
@@ -19,6 +21,27 @@ class _BillingScreenState extends State<BillingScreen> {
   final List<BillLine> _lines = [];
   double _gstPct = 3; // default 3%, editable by authorised user
   double _billDiscount = 0;
+  int _bill = 0; // new key per bill, so the summary fields reset
+
+  @override
+  void initState() {
+    super.initState();
+    _loadGst();
+  }
+
+  Future<void> _loadGst() async {
+    try {
+      final settings = await api.get('/vendor/settings');
+      if (mounted) {
+        setState(() {
+          _gstPct = (settings['gstPct'] as num).toDouble();
+          _bill++;
+        });
+      }
+    } on ApiException {
+      // Keeps the 3% default; the field stays editable.
+    }
+  }
 
   double get _subtotal =>
       _lines.fold(0.0, (s, l) => s + l.lineSubtotal) - _billDiscount;
@@ -61,6 +84,7 @@ class _BillingScreenState extends State<BillingScreen> {
           onRemove: (l) => setState(() => _lines.remove(l)),
         );
         final summaryPane = _SummaryPane(
+          key: ValueKey(_bill),
           subtotal: _subtotal,
           gstPct: _gstPct,
           gst: _gst,
@@ -69,7 +93,8 @@ class _BillingScreenState extends State<BillingScreen> {
           onGst: (v) => setState(() => _gstPct = v),
           onDiscount: (v) => setState(() => _billDiscount = v),
           canSave: _lines.isNotEmpty && _customer != null,
-          onSave: _save,
+          onSave: () => _save('invoice'),
+          onQuote: () => _save('quotation'),
         );
 
         if (!wide) {
@@ -107,34 +132,70 @@ class _BillingScreenState extends State<BillingScreen> {
     if (cust != null) setState(() => _customer = cust);
   }
 
-  void _save() {
-    final invoiceNo = 'INV-${DateTime.now().millisecondsSinceEpoch % 100000}';
-    showDialog(
+  Future<void> _save(String kind) async {
+    final isInvoice = kind == 'invoice';
+    Json? saved;
+    final body = {
+      'kind': kind,
+      'customerId': _customer!.id,
+      'gstPct': _gstPct,
+      'billDiscount': _billDiscount,
+      'received': 0,
+      'mode': 'Cash',
+      'lines': [for (final l in _lines) l.toJson()],
+    };
+    final ok = await showFormDialog(
+      context,
+      title: isInvoice ? 'Save invoice' : 'Save quotation',
+      note:
+          'Payable ${Fmt.money2(_total)} by ${_customer!.name}.'
+          '${isInvoice ? ' Anything not received now is added to dues.' : ''}',
+      fields: [
+        if (isInvoice) ...[
+          const FormFieldSpec.number(
+            'received',
+            'Amount received now (₹)',
+            initial: '0',
+          ),
+          const FormFieldSpec.pick('mode', 'Payment mode', {
+            'Cash': 'Cash',
+            'UPI': 'UPI',
+            'Card': 'Card',
+            'Bank Transfer': 'Bank Transfer',
+          }),
+        ],
+      ],
+      onSubmit: (v) async {
+        saved = await api.post('/vendor/billing', {...body, ...v});
+      },
+    );
+    if (!ok || saved == null || !mounted) return;
+    setState(() {
+      _lines.clear();
+      _customer = null;
+      _billDiscount = 0;
+      _bill++;
+    });
+    showDialog<void>(
       context: context,
       builder: (_) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Row(
-          children: const [
-            Icon(Icons.check_circle, color: AppColors.darkGreen),
-            SizedBox(width: 10),
-            Text('Invoice Saved'),
+          children: [
+            const Icon(Icons.check_circle, color: AppColors.darkGreen),
+            const SizedBox(width: 10),
+            Text(isInvoice ? 'Invoice Saved' : 'Quotation Saved'),
           ],
         ),
         content: Text(
-          'Invoice $invoiceNo generated for ${_customer!.name}.\n'
-          'Total ${Fmt.money2(_total)} · GST ${_gstPct.toStringAsFixed(0)}%.\n\n'
-          'A snapshot of rate, weight, charges & tax is stored with this '
-          'invoice. Bill will be sent via SMS/WhatsApp where configured.',
+          '${saved!['number']} for ${saved!['customerName']}.\n'
+          'Total ${Fmt.money2(saved!['total'])}'
+          '${isInvoice ? ' · Received ${Fmt.money2(saved!['paid'])} · Due ${Fmt.money2(saved!['due'])}' : ''}',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: const Text('Close'),
-          ),
-          ElevatedButton.icon(
-            onPressed: () => Navigator.pop(context),
-            icon: const Icon(Icons.print, size: 18),
-            label: const Text('Print PDF'),
           ),
         ],
       ),
@@ -241,6 +302,7 @@ class _ItemsPane extends StatelessWidget {
         else
           for (final l in lines)
             _LineCard(
+              key: ObjectKey(l),
               line: l,
               onChanged: onChanged,
               onRemove: () => onRemove(l),
@@ -255,6 +317,7 @@ class _LineCard extends StatelessWidget {
   final VoidCallback onChanged;
   final VoidCallback onRemove;
   const _LineCard({
+    super.key,
     required this.line,
     required this.onChanged,
     required this.onRemove,
@@ -443,11 +506,14 @@ class _MakingDropdown extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final List<double> options = [10, 11, 12, 13, 14, 15, 16, 17, 18];
+    final options = {
+      for (var i = 10; i <= 18; i++) i.toDouble(),
+      value,
+    }.toList()..sort();
     return SizedBox(
       width: 120,
       child: DropdownButtonFormField<double>(
-        initialValue: options.contains(value) ? value : 12,
+        initialValue: value,
         isDense: true,
         decoration: const InputDecoration(
           labelText: 'Making %',
@@ -456,7 +522,7 @@ class _MakingDropdown extends StatelessWidget {
         ),
         items: [
           for (final o in options)
-            DropdownMenuItem(value: o, child: Text('${o.toStringAsFixed(0)}%')),
+            DropdownMenuItem(value: o, child: Text('${numText(o)}%')),
         ],
         onChanged: (v) => onChanged(v ?? value),
       ),
@@ -476,8 +542,10 @@ class _SummaryPane extends StatelessWidget {
   final ValueChanged<double> onDiscount;
   final bool canSave;
   final VoidCallback onSave;
+  final VoidCallback onQuote;
 
   const _SummaryPane({
+    super.key,
     required this.subtotal,
     required this.gstPct,
     required this.gst,
@@ -487,6 +555,7 @@ class _SummaryPane extends StatelessWidget {
     required this.onDiscount,
     required this.canSave,
     required this.onSave,
+    required this.onQuote,
   });
 
   @override
@@ -550,12 +619,18 @@ class _SummaryPane extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                Text(
-                  Fmt.money2(total),
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 20,
+                const SizedBox(width: 10),
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      Fmt.money2(total),
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 20,
+                      ),
+                    ),
                   ),
                 ),
               ],
@@ -574,7 +649,7 @@ class _SummaryPane extends StatelessWidget {
           SizedBox(
             width: double.infinity,
             child: OutlinedButton.icon(
-              onPressed: canSave ? onSave : null,
+              onPressed: canSave ? onQuote : null,
               icon: const Icon(Icons.request_quote_rounded, size: 18),
               label: const Text('Save as Quotation'),
             ),
@@ -634,78 +709,94 @@ class _MiniField extends StatelessWidget {
 
 class _ProductPicker extends StatelessWidget {
   @override
-  Widget build(BuildContext context) {
-    final avail = MockData.products
-        .where((p) => p.status == StockStatus.active)
-        .toList();
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'Select Item',
-              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
+  Widget build(BuildContext context) => _PickerSheet(
+    title: 'Select Item',
+    path: '/vendor/inventory',
+    empty: 'No stock available. Add items from Inventory.',
+    tiles: (items) => [
+      for (final p in items.map((j) => Product.fromJson(j)))
+        if (p.status == 'active' && p.available > 0)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const CircleAvatar(
+              backgroundColor: AppColors.beige,
+              child: Icon(Icons.diamond_outlined, color: AppColors.burgundy),
             ),
-            const SizedBox(height: 14),
-            for (final p in avail)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const CircleAvatar(
-                  backgroundColor: AppColors.beige,
-                  child: Icon(
-                    Icons.diamond_outlined,
-                    color: AppColors.burgundy,
-                  ),
-                ),
-                title: Text(p.name),
-                subtitle: Text(
-                  '${p.sku} · ${p.category} · ${Fmt.gm(p.netWeight)} · ${p.available} in stock',
-                ),
-                trailing: Text('₹${p.ratePerGram.toStringAsFixed(0)}/g'),
-                onTap: () => Navigator.pop(context, p),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
+            title: Text(p.name),
+            subtitle: Text(
+              '${p.sku} · ${p.category} · ${Fmt.gm(p.netWeight)} · ${p.available} in stock',
+            ),
+            trailing: Text('${Fmt.money(p.ratePerGram)}/g'),
+            onTap: () => Navigator.pop(context, p),
+          ),
+    ],
+  );
 }
 
 class _CustomerPicker extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => _PickerSheet(
+    title: 'Select Customer',
+    path: '/vendor/customers',
+    empty: 'No customers yet. Add one from Customers.',
+    tiles: (items) => [
+      for (final c in items.map((j) => Customer.fromJson(j)))
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const CircleAvatar(
+            backgroundColor: AppColors.beige,
+            child: Icon(Icons.person, color: AppColors.burgundy),
+          ),
+          title: Text(c.name),
+          subtitle: Text('${c.mobile} · ${c.code}'),
+          trailing: c.outstanding > 0
+              ? StatusPill(
+                  'Due ${Fmt.money(c.outstanding)}',
+                  AppColors.mutedRed,
+                )
+              : const StatusPill('Clear', AppColors.darkGreen),
+          onTap: () => Navigator.pop(context, c),
+        ),
+    ],
+  );
+}
+
+class _PickerSheet extends StatelessWidget {
+  final String title;
+  final String path;
+  final String empty;
+  final List<Widget> Function(List<Json> items) tiles;
+  const _PickerSheet({
+    required this.title,
+    required this.path,
+    required this.empty,
+    required this.tiles,
+  });
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Select Customer',
-              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
+            Text(
+              title,
+              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
             ),
             const SizedBox(height: 14),
-            for (final c in MockData.customers)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const CircleAvatar(
-                  backgroundColor: AppColors.beige,
-                  child: Icon(Icons.person, color: AppColors.burgundy),
-                ),
-                title: Text(c.name),
-                subtitle: Text('${c.mobile} · ${c.id}'),
-                trailing: c.outstanding > 0
-                    ? StatusPill(
-                        'Due ${Fmt.money(c.outstanding)}',
-                        AppColors.mutedRed,
-                      )
-                    : const StatusPill('Clear', AppColors.darkGreen),
-                onTap: () => Navigator.pop(context, c),
+            Expanded(
+              child: ApiView(
+                path: path,
+                builder: (context, data, _) {
+                  final rows = tiles((data['items'] as List).cast<Json>());
+                  return ListView(
+                    children: rows.isEmpty ? [Text(empty)] : rows,
+                  );
+                },
               ),
+            ),
           ],
         ),
       ),

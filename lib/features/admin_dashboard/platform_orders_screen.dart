@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../../core/format.dart';
+import '../../core/status.dart';
+import '../../core/widgets/api_view.dart';
 import '../../core/widgets/feature_page.dart';
 import '../../core/widgets/stat_card.dart';
+import '../../data/api_client.dart';
 import '../../theme/app_colors.dart';
 
 /// Platform Orders & GMV — admin view (PRD §16).
@@ -10,73 +14,91 @@ class PlatformOrdersScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FeaturePage(
-      title: 'Orders & GMV',
-      subtitle: 'Platform-wide orders, GMV, cancellations and disputes.',
-      icon: Icons.insights_rounded,
-      stats: [
-        StatCard(
-          label: 'GMV (MTD)',
-          value: '₹1.24 Cr',
-          icon: Icons.trending_up_rounded,
-          accent: AppColors.darkGreen,
-        ),
-        StatCard(
-          label: 'Orders',
-          value: '842',
-          icon: Icons.receipt_long_rounded,
-        ),
-        StatCard(
-          label: 'Cancellations',
-          value: '19',
-          icon: Icons.cancel_rounded,
-          accent: AppColors.mutedRed,
-        ),
-        StatCard(
-          label: 'Open Disputes',
-          value: '4',
-          icon: Icons.gavel_rounded,
-          accent: AppColors.amber,
-        ),
-      ],
-      capabilities: [
-        'View orders, GMV, cancellations and disputes',
-        'Monitor vendor activity across the platform',
-        'Drill into order value, commission and settlement',
-      ],
-      body: const DemoList(
-        title: 'Recent Platform Orders',
-        rows: [
-          DemoRow(
-            'OR-9001 · Rope Gold Chain ×2',
-            'Meena Jewellers → Shree Gold Palace · ₹3,49,200',
-            'Requested',
-            icon: Icons.shopping_cart_rounded,
-            trailingColor: AppColors.amber,
+    return ApiView(
+      path: '/admin/orders',
+      builder: (context, data, page) {
+        final items = data['items'] as List;
+        final stats = data['stats'];
+        return FeaturePage(
+          title: 'Orders & GMV',
+          subtitle: 'Platform-wide orders, GMV, cancellations and disputes.',
+          icon: Icons.insights_rounded,
+          stats: [
+            StatCard(
+              label: 'GMV (MTD)',
+              value: Fmt.money(stats['gmv']),
+              icon: Icons.trending_up_rounded,
+              accent: AppColors.darkGreen,
+            ),
+            StatCard(
+              label: 'Orders (MTD)',
+              value: '${stats['orders']}',
+              icon: Icons.receipt_long_rounded,
+            ),
+            StatCard(
+              label: 'Cancellations',
+              value: '${stats['cancellations']}',
+              icon: Icons.cancel_rounded,
+              accent: AppColors.mutedRed,
+            ),
+            StatCard(
+              label: 'Open Disputes',
+              value: '${stats['disputes']}',
+              icon: Icons.gavel_rounded,
+              accent: AppColors.amber,
+            ),
+          ],
+          capabilities: const [
+            'View orders, GMV, cancellations and disputes',
+            'Monitor vendor activity across the platform',
+            'Drill into order value, commission and settlement',
+          ],
+          body: Column(
+            children: [
+              RecordList(
+                title: 'Vendor-to-Vendor Orders',
+                emptyText: 'No orders yet.',
+                rows: [
+                  for (final o in items)
+                    RecordRow(
+                      '${o['code']} · ${o['item']} ×${o['qty']}',
+                      '${o['buyer']} → ${o['seller']}${o['disputed'] ? '\nDispute: ${o['disputeNote']}' : ''}',
+                      icon: Icons.shopping_cart_rounded,
+                      amount: Fmt.money(o['value']),
+                      status: statusPill(
+                        o['disputed'] ? 'disputed' : o['status'],
+                      ),
+                      actions: {
+                        if (o['disputed'])
+                          'Mark dispute resolved': () => page.run(
+                            () => api.post(
+                              '/admin/orders/${o['id']}/resolve-dispute',
+                            ),
+                            done: 'Dispute resolved.',
+                          ),
+                      },
+                    ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              RecordList(
+                title: 'Online Shop Orders',
+                emptyText: 'No online orders yet.',
+                rows: [
+                  for (final o in data['shopItems'] as List)
+                    RecordRow(
+                      '${o['code']} · ${o['items']}',
+                      '${(o['date'] as String).asDate} · ${o['paymentMethod']}',
+                      icon: Icons.shopping_bag_rounded,
+                      amount: Fmt.money(o['total']),
+                      status: statusPill((o['statuses'] as List).first),
+                    ),
+                ],
+              ),
+            ],
           ),
-          DemoRow(
-            'OR-9002 · Silver Jhumka ×10',
-            'Kalyan Silver House · ₹21,400',
-            'Dispatched',
-            icon: Icons.local_shipping_rounded,
-            trailingColor: AppColors.burgundy,
-          ),
-          DemoRow(
-            'OR-9003 · Diamond Ring ×5',
-            'Anmol Designs · ₹1,84,300',
-            'Delivered',
-            icon: Icons.check_circle_rounded,
-            trailingColor: AppColors.darkGreen,
-          ),
-          DemoRow(
-            'OR-8994 · Gold Coin ×20',
-            'Royal Chains Co. · ₹1,94,000',
-            'Disputed',
-            icon: Icons.gavel_rounded,
-            trailingColor: AppColors.mutedRed,
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

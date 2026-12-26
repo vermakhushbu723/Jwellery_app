@@ -159,7 +159,8 @@ class Panel extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.line),
       ),
-      child: child,
+      // Lets tappable rows inside draw their ink above the panel colour.
+      child: Material(type: MaterialType.transparency, child: child),
     );
   }
 }

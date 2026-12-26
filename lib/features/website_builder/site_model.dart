@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../theme/app_colors.dart';
+import '../../data/api_client.dart';
 
 /// One featured product shown on the website.
 class FeaturedItem {
@@ -37,9 +37,8 @@ class Testimonial {
   Testimonial(this.name, this.text);
 }
 
-/// All editable website content. A single shared instance (`siteData`) is
-/// used by both the Website Builder editor and the published site, so edits
-/// are reflected live. Pure local state — no backend.
+/// All editable website content. The Website Builder edits one instance and
+/// saves it with [toJson]; visitors get their own copy from the public API.
 class SiteData extends ChangeNotifier {
   // Branding
   String businessName;
@@ -76,31 +75,85 @@ class SiteData extends ChangeNotifier {
   String whatsapp;
   String hours;
 
-  SiteData({
-    required this.businessName,
-    required this.accent,
-    required this.announcement,
-    required this.heroEyebrow,
-    required this.heroHeading,
-    required this.heroSub,
-    required this.heroCta,
-    required this.collections,
-    required this.featured,
-    required this.aboutTitle,
-    required this.aboutText,
-    required this.stats,
-    required this.offerTitle,
-    required this.offerSub,
-    required this.galleryCount,
-    required this.testimonials,
-    required this.address,
-    required this.phone,
-    required this.whatsapp,
-    required this.hours,
-  });
+  /// Address part of the public page: `/site/slug`.
+  final String slug;
 
-  String get demoDomain =>
-      'www.${businessName.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '')}.jewelsite.in';
+  static const _collectionIcons = {
+    'Gold': Icons.workspace_premium_rounded,
+    'Diamond': Icons.diamond_rounded,
+    'Silver': Icons.brightness_7_rounded,
+    'Bridal': Icons.favorite_rounded,
+  };
+
+  /// From an API response `{slug, content}`.
+  factory SiteData.fromJson(Json j) => SiteData._(j['slug'], j['content']);
+
+  SiteData._(this.slug, Json c)
+    : businessName = c['businessName'],
+      accent = Color(c['accent']),
+      announcement = c['announcement'],
+      heroEyebrow = c['heroEyebrow'],
+      heroHeading = c['heroHeading'],
+      heroSub = c['heroSub'],
+      heroCta = c['heroCta'],
+      collections = [
+        for (final String name in c['collections'])
+          CollectionItem(
+            name,
+            _collectionIcons[name] ?? Icons.diamond_outlined,
+          ),
+      ],
+      featured = [
+        for (final f in c['featured'])
+          FeaturedItem(name: f['name'], detail: f['detail'], price: f['price']),
+      ],
+      aboutTitle = c['aboutTitle'],
+      aboutText = c['aboutText'],
+      stats = [for (final s in c['stats']) StatItem(s['value'], s['label'])],
+      offerTitle = c['offerTitle'],
+      offerSub = c['offerSub'],
+      galleryCount = 8,
+      testimonials = [
+        for (final t in c['testimonials']) Testimonial(t['name'], t['text']),
+      ],
+      address = c['address'],
+      phone = c['phone'],
+      whatsapp = c['whatsapp'],
+      hours = c['hours'];
+
+  Json toJson() => {
+    'businessName': businessName,
+    'accent': accent.toARGB32(),
+    'announcement': announcement,
+    'heroEyebrow': heroEyebrow,
+    'heroHeading': heroHeading,
+    'heroSub': heroSub,
+    'heroCta': heroCta,
+    'collections': [for (final c in collections) c.name],
+    'featured': [
+      for (final f in featured)
+        {'name': f.name, 'detail': f.detail, 'price': f.price},
+    ],
+    'aboutTitle': aboutTitle,
+    'aboutText': aboutText,
+    'stats': [
+      for (final s in stats) {'value': s.value, 'label': s.label},
+    ],
+    'offerTitle': offerTitle,
+    'offerSub': offerSub,
+    'testimonials': [
+      for (final t in testimonials) {'name': t.name, 'text': t.text},
+    ],
+    'address': address,
+    'phone': phone,
+    'whatsapp': whatsapp,
+    'hours': hours,
+  };
+
+  /// Full link on web, path only inside the mobile app.
+  String get publicUrl => Uri.base.scheme.startsWith('http')
+      ? '${Uri.base.origin}/site/$slug'
+      : '/site/$slug';
 
   /// Notify listeners after any edit.
   void touch() => notifyListeners();
@@ -126,78 +179,4 @@ class SiteData extends ChangeNotifier {
     testimonials.remove(t);
     notifyListeners();
   }
-
-  /// Demo seed content.
-  factory SiteData.demo() => SiteData(
-    businessName: 'Shree Gold Palace',
-    accent: AppColors.gold,
-    announcement:
-        '✦  Festive Offer — Zero making charges on gold coins  ·  Free insured shipping  ✦',
-    heroEyebrow: 'TIMELESS ELEGANCE',
-    heroHeading: 'Handcrafted Jewellery for Every Celebration',
-    heroSub:
-        'Discover our exquisite collection of gold, diamond and silver jewellery — certified purity, transparent pricing and designs that last for generations.',
-    heroCta: 'Explore Collection',
-    collections: [
-      CollectionItem('Gold', Icons.workspace_premium_rounded),
-      CollectionItem('Diamond', Icons.diamond_rounded),
-      CollectionItem('Silver', Icons.brightness_7_rounded),
-      CollectionItem('Bridal', Icons.favorite_rounded),
-    ],
-    featured: [
-      FeaturedItem(
-        name: 'Antique Bridal Necklace',
-        detail: 'Gold 22K · 44 g',
-        price: '₹4,26,800',
-      ),
-      FeaturedItem(
-        name: 'Diamond Solitaire Ring',
-        detail: '18K · VVS1',
-        price: '₹89,500',
-      ),
-      FeaturedItem(
-        name: 'Rope Gold Chain 20"',
-        detail: 'Gold 22K · 18 g',
-        price: '₹1,74,600',
-      ),
-      FeaturedItem(
-        name: 'Jadau Kundan Earrings',
-        detail: 'Gold 22K',
-        price: '₹1,12,000',
-      ),
-    ],
-    aboutTitle: 'Crafting Trust Since 1978',
-    aboutText:
-        'For over four decades, our family has crafted jewellery that blends traditional artistry with modern design. Every piece is BIS hallmarked, transparently priced by weight and purity, and backed by lifetime buy-back and exchange.',
-    stats: [
-      StatItem('45+', 'Years of Trust'),
-      StatItem('50K+', 'Happy Customers'),
-      StatItem('100%', 'BIS Hallmarked'),
-      StatItem('25+', 'Master Artisans'),
-    ],
-    offerTitle: 'Flat 50% off on Making Charges',
-    offerSub: 'On all gold jewellery above 10g. Offer ends this month.',
-    galleryCount: 8,
-    testimonials: [
-      Testimonial(
-        'Sunita A.',
-        'Beautiful bridal set and honest pricing. Highly recommend!',
-      ),
-      Testimonial(
-        'Deepak M.',
-        'Transparent weight and purity. Smooth buying experience.',
-      ),
-      Testimonial(
-        'Fatima S.',
-        'Loved the collection and the lifetime exchange policy.',
-      ),
-    ],
-    address: 'Johari Bazaar, Jaipur, Rajasthan 302003',
-    phone: '+91 141 000 0000  ·  +91 98290 00000',
-    whatsapp: '+91 98290 00000',
-    hours: 'Mon–Sat: 10:30 AM – 8:00 PM  ·  Sun: Closed',
-  );
 }
-
-/// Shared singleton instance used across the builder and the live site.
-final SiteData siteData = SiteData.demo();

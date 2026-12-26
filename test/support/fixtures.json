@@ -1,0 +1,3632 @@
+{
+ "POST /auth/vendor/register": {
+  "token": "vendor-token",
+  "user": {
+   "id": "6b2fc5cb1f23fafc4565edd3",
+   "name": "Asha Patil",
+   "login": "9876543210",
+   "role": "owner"
+  },
+  "vendor": {
+   "id": "6b2fc5cb1f23fafc4565edd2",
+   "code": "VN-1006",
+   "businessName": "New Shop",
+   "kyc": "pending",
+   "plan": "Growth"
+  }
+ },
+ "POST /vendor/billing": {
+  "vendor": "6b2fc5ca1f23fafc4565ed81",
+  "number": "INV-20482",
+  "kind": "invoice",
+  "customer": "6b2fc5ca1f23fafc4565edaa",
+  "customerName": "Deepak Malhotra",
+  "lines": [
+   {
+    "product": "6b2fc5ca1f23fafc4565ed94",
+    "sku": "BNG-22K-001",
+    "name": "Antique Gold Bangles (Pair)",
+    "metal": "Gold 22K",
+    "purity": "916",
+    "netWeight": 10.5,
+    "qty": 1,
+    "ratePerGram": 9700,
+    "makingChargePct": 12.5,
+    "otherCharge": 0,
+    "discount": 0,
+    "total": 114581.25
+   }
+  ],
+  "billDiscount": 0,
+  "subtotal": 114581.25,
+  "gstPct": 3,
+  "gst": 3437.44,
+  "total": 118018.69,
+  "paid": 5000,
+  "due": 113018.69,
+  "by": "Rakesh Soni",
+  "createdAt": "2026-12-26T13:48:59.111Z",
+  "updatedAt": "2026-12-26T13:48:59.114Z",
+  "id": "6b2fc5cb1f23fafc4565edd7"
+ },
+ "GET /public/shop/products": {
+  "items": [
+   {
+    "id": "P101",
+    "name": "Pearl Strand Necklace",
+    "category": "Necklaces",
+    "vendor": "Shree Gold Palace",
+    "city": "Jaipur",
+    "image": "assets/images/hero1.jpg",
+    "purity": "22K Gold clasp",
+    "weight": 18.5,
+    "price": 86500,
+    "mrp": 92000,
+    "rating": 4.8,
+    "reviews": 126,
+    "badge": "Bestseller",
+    "description": "Hand-knotted freshwater pearls with a 22K gold rose clasp. Comes in a velvet gift box."
+   },
+   {
+    "id": "P102",
+    "name": "Solitaire Diamond Ring",
+    "category": "Rings",
+    "vendor": "Anmol Designs",
+    "city": "Indore",
+    "image": "assets/images/hero2.jpg",
+    "purity": "18K White Gold",
+    "weight": 4.2,
+    "price": 68500,
+    "mrp": 74000,
+    "rating": 4.9,
+    "reviews": 88,
+    "badge": "New",
+    "description": "A 0.40 ct certified solitaire with a pavé halo and band. Free resizing within 30 days."
+   },
+   {
+    "id": "P103",
+    "name": "Gold Link Bracelet",
+    "category": "Bracelets",
+    "vendor": "Kalyan Silver House",
+    "city": "Kochi",
+    "image": "assets/images/bangles.jpg",
+    "purity": "22K Gold",
+    "weight": 21,
+    "price": 132000,
+    "mrp": 140000,
+    "rating": 4.7,
+    "reviews": 64,
+    "badge": null,
+    "description": "Bold hand-finished cable links with a secure box clasp. BIS hallmarked."
+   },
+   {
+    "id": "P104",
+    "name": "Blue Heart Drop Earrings",
+    "category": "Earrings",
+    "vendor": "Meena Jewellers",
+    "city": "Surat",
+    "image": "assets/images/earrings.jpg",
+    "purity": "18K Gold",
+    "weight": 3.6,
+    "price": 24900,
+    "mrp": 26800,
+    "rating": 4.6,
+    "reviews": 152,
+    "badge": "Trending",
+    "description": "Sapphire-blue heart crystals on slim 18K gold hooks — light enough for daily wear."
+   },
+   {
+    "id": "P105",
+    "name": "Delicate Gold Chain Necklace",
+    "category": "Necklaces",
+    "vendor": "Royal Chains Co.",
+    "city": "Mumbai",
+    "image": "assets/images/hero3.jpg",
+    "purity": "22K Gold",
+    "weight": 6.8,
+    "price": 46500,
+    "mrp": 49000,
+    "rating": 4.8,
+    "reviews": 41,
+    "badge": null,
+    "description": "A fine everyday chain with a tiny gem accent. Adjustable length, lifetime polish service."
+   },
+   {
+    "id": "P106",
+    "name": "Twisted Gold Hoops (Pair)",
+    "category": "Rings",
+    "vendor": "Shree Gold Palace",
+    "city": "Jaipur",
+    "image": "assets/images/ring.jpg",
+    "purity": "22K Gold",
+    "weight": 7.4,
+    "price": 49900,
+    "mrp": 54000,
+    "rating": 4.5,
+    "reviews": 73,
+    "badge": null,
+    "description": "Chunky twisted hoops with a mirror finish. Free engraving inside."
+   },
+   {
+    "id": "P107",
+    "name": "Gold Pendant Chain",
+    "category": "Necklaces",
+    "vendor": "Kalyan Silver House",
+    "city": "Kochi",
+    "image": "assets/images/shop.jpg",
+    "purity": "Gold-plated 925 Silver",
+    "weight": 12,
+    "price": 6400,
+    "mrp": 7800,
+    "rating": 4.4,
+    "reviews": 210,
+    "badge": "Sale",
+    "description": "Gold-plated sterling silver chain with a stone-set open pendant. Hypoallergenic."
+   },
+   {
+    "id": "P108",
+    "name": "Sapphire Statement Earrings",
+    "category": "Earrings",
+    "vendor": "Anmol Designs",
+    "city": "Indore",
+    "image": "assets/images/necklace.jpg",
+    "purity": "18K White Gold",
+    "weight": 11.2,
+    "price": 158000,
+    "mrp": 168000,
+    "rating": 4.7,
+    "reviews": 97,
+    "badge": "New",
+    "description": "Pear-cut blue sapphires framed by baguette and marquise crystals. Statement bridal pair."
+   }
+  ],
+  "pricing": {
+   "gstPct": 3,
+   "freeShippingAbove": 25000,
+   "shippingFee": 199
+  }
+ },
+ "POST /public/shop/orders": {
+  "orderId": "JP100001",
+  "total": 6791,
+  "paymentStatus": "pending"
+ },
+ "GET /public/plans": {
+  "items": [
+   {
+    "name": "Starter",
+    "kind": "onboarding",
+    "price": 499,
+    "months": 1,
+    "tagline": "For a single small shop getting started.",
+    "features": [
+     "Billing / POS software",
+     "Inventory & catalogue",
+     "Up to 500 products",
+     "Daily metal rate updates",
+     "Basic sales reports"
+    ],
+    "popular": false,
+    "active": true,
+    "sort": 0,
+    "createdAt": "2026-12-26T13:48:58.589Z",
+    "updatedAt": "2026-12-26T13:48:58.589Z",
+    "id": "6b2fc5ca1f23fafc4565ed79"
+   },
+   {
+    "name": "Growth",
+    "kind": "onboarding",
+    "price": 1299,
+    "months": 1,
+    "tagline": "Most popular — sell online + offline.",
+    "features": [
+     "Everything in Starter",
+     "Marketplace listing",
+     "Website builder (multi-page)",
+     "Customer & vendor network",
+     "Cheque & payment tracking",
+     "Unlimited products"
+    ],
+    "popular": true,
+    "active": true,
+    "sort": 1,
+    "createdAt": "2026-12-26T13:48:58.589Z",
+    "updatedAt": "2026-12-26T13:48:58.589Z",
+    "id": "6b2fc5ca1f23fafc4565ed7a"
+   },
+   {
+    "name": "Premium",
+    "kind": "onboarding",
+    "price": 2499,
+    "months": 1,
+    "tagline": "For multi-store & growing brands.",
+    "features": [
+     "Everything in Growth",
+     "Custom domain + hosting",
+     "Staff roles & permissions",
+     "Advanced reports & exports",
+     "Marketing campaigns",
+     "Priority support"
+    ],
+    "popular": false,
+    "active": true,
+    "sort": 2,
+    "createdAt": "2026-12-26T13:48:58.590Z",
+    "updatedAt": "2026-12-26T13:48:58.590Z",
+    "id": "6b2fc5ca1f23fafc4565ed7b"
+   }
+  ]
+ },
+ "GET /vendor/dashboard": {
+  "ownerName": "Rakesh Soni",
+  "businessName": "Shree Gold Palace",
+  "kyc": "approved",
+  "plan": "Annual",
+  "goldRate": 9700,
+  "stats": {
+   "salesToday": 118018.69,
+   "salesChangePct": null,
+   "stockValue": 2643250,
+   "lowStock": 3,
+   "outstanding": 173518.69,
+   "dueCustomers": 3
+  },
+  "orders": [
+   {
+    "id": "6b2fc5ca1f23fafc4565edbb",
+    "code": "OR-9001",
+    "incoming": true,
+    "counterpart": "Meena Jewellers",
+    "item": "Rope Gold Chain 20\"",
+    "qty": 2,
+    "value": 384120,
+    "status": "requested",
+    "disputed": false,
+    "date": "2026-12-13T13:48:58.616Z",
+    "next": [
+     "accepted",
+     "partiallyFulfilled",
+     "rejected"
+    ]
+   },
+   {
+    "id": "6b2fc5ca1f23fafc4565edbc",
+    "code": "OR-9002",
+    "incoming": true,
+    "counterpart": "Kalyan Silver House",
+    "item": "Silver Jhumka Earrings",
+    "qty": 10,
+    "value": 23231.8,
+    "status": "dispatched",
+    "disputed": false,
+    "date": "2026-12-11T13:48:58.616Z",
+    "next": [
+     "delivered"
+    ]
+   },
+   {
+    "id": "6b2fc5ca1f23fafc4565edbd",
+    "code": "OR-9003",
+    "incoming": true,
+    "counterpart": "Anmol Designs",
+    "item": "Diamond-cut Gold Ring",
+    "qty": 5,
+    "value": 211945,
+    "status": "delivered",
+    "disputed": false,
+    "date": "2026-12-08T13:48:58.616Z",
+    "next": []
+   }
+  ],
+  "cheques": [
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "customer": "6b2fc5ca1f23fafc4565eda9",
+    "customerName": "Sunita Agarwal",
+    "number": "004512",
+    "bank": "HDFC Bank",
+    "amount": 50000,
+    "date": "2026-12-20T13:48:58.612Z",
+    "status": "received",
+    "history": [],
+    "createdAt": "2026-12-26T13:48:58.612Z",
+    "updatedAt": "2026-12-26T13:48:58.612Z",
+    "id": "6b2fc5ca1f23fafc4565edaf"
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "customer": "6b2fc5ca1f23fafc4565edab",
+    "customerName": "Fatima Sheikh",
+    "number": "771234",
+    "bank": "SBI",
+    "amount": 120000,
+    "date": "2026-12-05T13:48:58.612Z",
+    "status": "cleared",
+    "history": [],
+    "createdAt": "2026-12-26T13:48:58.612Z",
+    "updatedAt": "2026-12-26T13:48:58.612Z",
+    "id": "6b2fc5ca1f23fafc4565edb0"
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "customer": "6b2fc5ca1f23fafc4565edaa",
+    "customerName": "Deepak Malhotra",
+    "number": "220988",
+    "bank": "ICICI Bank",
+    "amount": 30000,
+    "date": "2026-12-01T13:48:58.612Z",
+    "status": "bounced",
+    "history": [],
+    "createdAt": "2026-12-26T13:48:58.613Z",
+    "updatedAt": "2026-12-26T13:48:58.613Z",
+    "id": "6b2fc5ca1f23fafc4565edb1"
+   }
+  ]
+ },
+ "GET /vendor/notifications": {
+  "items": [
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "title": "Hello",
+    "body": "Welcome",
+    "kind": "announcement",
+    "read": false,
+    "createdAt": "2026-12-26T13:48:59.212Z",
+    "updatedAt": "2026-12-26T13:48:59.212Z",
+    "id": "6b2fc5cb1f23fafc4565ede4"
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "title": "Website enquiry from A",
+    "body": "9876543210 · Hi",
+    "kind": "enquiry",
+    "read": false,
+    "createdAt": "2026-12-26T13:48:59.198Z",
+    "updatedAt": "2026-12-26T13:48:59.198Z",
+    "id": "6b2fc5cb1f23fafc4565ede2"
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "title": "Order OR-9001 received",
+    "body": "Meena Jewellers requested 2× Rope Gold Chain 20\"",
+    "kind": "order",
+    "read": false,
+    "createdAt": "2026-12-26T13:48:58.622Z",
+    "updatedAt": "2026-12-26T13:48:58.622Z",
+    "id": "6b2fc5ca1f23fafc4565edc8"
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "title": "Cheque #004512 due for deposit",
+    "body": "HDFC Bank · ₹50,000 · Sunita Agarwal",
+    "kind": "cheque",
+    "read": false,
+    "createdAt": "2026-12-26T13:48:58.622Z",
+    "updatedAt": "2026-12-26T13:48:58.622Z",
+    "id": "6b2fc5ca1f23fafc4565edc9"
+   }
+  ],
+  "unread": 4
+ },
+ "GET /vendor/billing": {
+  "items": [
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "number": "INV-20482",
+    "kind": "invoice",
+    "customer": "6b2fc5ca1f23fafc4565edaa",
+    "customerName": "Deepak Malhotra",
+    "lines": [
+     {
+      "product": "6b2fc5ca1f23fafc4565ed94",
+      "sku": "BNG-22K-001",
+      "name": "Antique Gold Bangles (Pair)",
+      "metal": "Gold 22K",
+      "purity": "916",
+      "netWeight": 10.5,
+      "qty": 1,
+      "ratePerGram": 9700,
+      "makingChargePct": 12.5,
+      "otherCharge": 0,
+      "discount": 0,
+      "total": 114581.25
+     }
+    ],
+    "billDiscount": 0,
+    "subtotal": 114581.25,
+    "gstPct": 3,
+    "gst": 3437.44,
+    "total": 118018.69,
+    "paid": 5000,
+    "due": 113018.69,
+    "by": "Rakesh Soni",
+    "createdAt": "2026-12-26T13:48:59.111Z",
+    "updatedAt": "2026-12-26T13:48:59.114Z",
+    "id": "6b2fc5cb1f23fafc4565edd7"
+   }
+  ]
+ },
+ "GET /vendor/customers": {
+  "items": [
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "code": "CU-5002",
+    "name": "Deepak Malhotra",
+    "mobile": "9910055667",
+    "city": "Delhi",
+    "totalPurchase": 330018.69,
+    "purchases": 2,
+    "outstanding": 113018.69,
+    "advance": 0,
+    "lastPurchase": "2026-12-26T13:48:59.112Z",
+    "createdAt": "2026-12-26T13:48:58.610Z",
+    "updatedAt": "2026-12-26T13:48:59.114Z",
+    "id": "6b2fc5ca1f23fafc4565edaa"
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "code": "CU-5003",
+    "name": "Fatima Sheikh",
+    "mobile": "9000044556",
+    "city": "Surat",
+    "totalPurchase": 1320000,
+    "purchases": 9,
+    "outstanding": 48000,
+    "advance": 35000,
+    "lastPurchase": "2026-12-02T13:48:58.610Z",
+    "createdAt": "2026-12-26T13:48:58.610Z",
+    "updatedAt": "2026-12-26T13:48:58.610Z",
+    "id": "6b2fc5ca1f23fafc4565edab"
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "code": "CU-5001",
+    "name": "Sunita Agarwal",
+    "mobile": "9829011223",
+    "city": "Jaipur",
+    "totalPurchase": 845000,
+    "purchases": 6,
+    "outstanding": 12500,
+    "advance": 0,
+    "lastPurchase": "2026-11-28T13:48:58.609Z",
+    "createdAt": "2026-12-26T13:48:58.610Z",
+    "updatedAt": "2026-12-26T13:48:58.610Z",
+    "id": "6b2fc5ca1f23fafc4565eda9"
+   }
+  ],
+  "stats": {
+   "total": 3,
+   "outstanding": 173518.69,
+   "repeatPct": 100
+  }
+ },
+ "GET /vendor/payments": {
+  "items": [
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "customer": "6b2fc5ca1f23fafc4565edaa",
+    "customerName": "Deepak Malhotra",
+    "type": "payment",
+    "mode": "UPI",
+    "amount": 5000,
+    "reference": "INV-20482",
+    "date": "2026-12-26T13:48:59.115Z",
+    "by": "Rakesh Soni",
+    "createdAt": "2026-12-26T13:48:59.115Z",
+    "updatedAt": "2026-12-26T13:48:59.115Z",
+    "id": "6b2fc5cb1f23fafc4565edd8"
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "customer": "6b2fc5ca1f23fafc4565eda9",
+    "customerName": "Sunita Agarwal",
+    "type": "payment",
+    "mode": "UPI",
+    "amount": 50000,
+    "date": "2026-12-14T13:48:58.611Z",
+    "by": "Rakesh Soni",
+    "createdAt": "2026-12-26T13:48:58.611Z",
+    "updatedAt": "2026-12-26T13:48:58.611Z",
+    "id": "6b2fc5ca1f23fafc4565edac"
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "customer": "6b2fc5ca1f23fafc4565edaa",
+    "customerName": "Deepak Malhotra",
+    "type": "payment",
+    "mode": "Cash",
+    "amount": 30000,
+    "date": "2026-12-12T13:48:58.611Z",
+    "by": "Rakesh Soni",
+    "createdAt": "2026-12-26T13:48:58.611Z",
+    "updatedAt": "2026-12-26T13:48:58.611Z",
+    "id": "6b2fc5ca1f23fafc4565edad"
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "customer": "6b2fc5ca1f23fafc4565edab",
+    "customerName": "Fatima Sheikh",
+    "type": "advance",
+    "mode": "UPI",
+    "amount": 35000,
+    "date": "2026-12-10T13:48:58.611Z",
+    "by": "Rakesh Soni",
+    "createdAt": "2026-12-26T13:48:58.611Z",
+    "updatedAt": "2026-12-26T13:48:58.611Z",
+    "id": "6b2fc5ca1f23fafc4565edae"
+   }
+  ],
+  "stats": {
+   "collectedToday": 5000,
+   "outstanding": 173518.69,
+   "advances": 35000
+  }
+ },
+ "GET /vendor/cheques": {
+  "items": [
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "customer": "6b2fc5ca1f23fafc4565eda9",
+    "customerName": "Sunita Agarwal",
+    "number": "004512",
+    "bank": "HDFC Bank",
+    "amount": 50000,
+    "date": "2026-12-20T13:48:58.612Z",
+    "status": "received",
+    "history": [],
+    "createdAt": "2026-12-26T13:48:58.612Z",
+    "updatedAt": "2026-12-26T13:48:58.612Z",
+    "id": "6b2fc5ca1f23fafc4565edaf",
+    "next": [
+     "deposited",
+     "cancelled"
+    ]
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "customer": "6b2fc5ca1f23fafc4565edab",
+    "customerName": "Fatima Sheikh",
+    "number": "771234",
+    "bank": "SBI",
+    "amount": 120000,
+    "date": "2026-12-05T13:48:58.612Z",
+    "status": "cleared",
+    "history": [],
+    "createdAt": "2026-12-26T13:48:58.612Z",
+    "updatedAt": "2026-12-26T13:48:58.612Z",
+    "id": "6b2fc5ca1f23fafc4565edb0",
+    "next": []
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "customer": "6b2fc5ca1f23fafc4565edaa",
+    "customerName": "Deepak Malhotra",
+    "number": "220988",
+    "bank": "ICICI Bank",
+    "amount": 30000,
+    "date": "2026-12-01T13:48:58.612Z",
+    "status": "bounced",
+    "history": [],
+    "createdAt": "2026-12-26T13:48:58.613Z",
+    "updatedAt": "2026-12-26T13:48:58.613Z",
+    "id": "6b2fc5ca1f23fafc4565edb1",
+    "next": [
+     "deposited",
+     "cancelled"
+    ]
+   }
+  ]
+ },
+ "GET /vendor/barcodes": {
+  "items": [
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "product": "6b2fc5ca1f23fafc4565ed98",
+    "sku": "NCK-22K-003",
+    "name": "Bridal Gold Necklace Set",
+    "copies": 2,
+    "status": "queued",
+    "createdAt": "2026-12-26T13:48:58.615Z",
+    "updatedAt": "2026-12-26T13:48:58.615Z",
+    "id": "6b2fc5ca1f23fafc4565edb7"
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "product": "6b2fc5ca1f23fafc4565ed94",
+    "sku": "BNG-22K-001",
+    "name": "Antique Gold Bangles (Pair)",
+    "copies": 8,
+    "status": "printed",
+    "createdAt": "2026-12-26T13:48:58.614Z",
+    "updatedAt": "2026-12-26T13:48:58.614Z",
+    "id": "6b2fc5ca1f23fafc4565edb6"
+   }
+  ]
+ },
+ "GET /vendor/rates": {
+  "items": [
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "metal": "Gold 18K",
+    "rate": 7940,
+    "by": "Rakesh Soni",
+    "effectiveAt": "2026-12-14T13:48:58.613Z",
+    "createdAt": "2026-12-26T13:48:58.614Z",
+    "updatedAt": "2026-12-26T13:48:58.614Z",
+    "id": "6b2fc5ca1f23fafc4565edb5"
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "metal": "Gold 22K",
+    "rate": 9700,
+    "oldRate": 9640,
+    "by": "Rakesh Soni",
+    "effectiveAt": "2026-12-14T13:48:58.613Z",
+    "createdAt": "2026-12-26T13:48:58.613Z",
+    "updatedAt": "2026-12-26T13:48:58.613Z",
+    "id": "6b2fc5ca1f23fafc4565edb3"
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "metal": "Silver 925",
+    "rate": 92,
+    "oldRate": 94,
+    "by": "Anita Soni",
+    "effectiveAt": "2026-12-14T13:48:58.613Z",
+    "createdAt": "2026-12-26T13:48:58.614Z",
+    "updatedAt": "2026-12-26T13:48:58.614Z",
+    "id": "6b2fc5ca1f23fafc4565edb4"
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "metal": "Gold 22K",
+    "rate": 9640,
+    "by": "Rakesh Soni",
+    "effectiveAt": "2026-12-13T13:48:58.613Z",
+    "createdAt": "2026-12-26T13:48:58.613Z",
+    "updatedAt": "2026-12-26T13:48:58.613Z",
+    "id": "6b2fc5ca1f23fafc4565edb2"
+   }
+  ]
+ },
+ "GET /vendor/inventory": {
+  "items": [
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "sku": "BNG-22K-001",
+    "name": "Antique Gold Bangles (Pair)",
+    "category": "Bangles",
+    "metal": "Gold 22K",
+    "grossWeight": 11.2,
+    "netWeight": 10.5,
+    "purity": "916",
+    "quantity": 7,
+    "reserved": 0,
+    "ratePerGram": 9700,
+    "makingChargePct": 12,
+    "status": "active",
+    "createdAt": "2026-12-26T13:48:58.601Z",
+    "updatedAt": "2026-12-26T13:48:59.108Z",
+    "id": "6b2fc5ca1f23fafc4565ed94"
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "sku": "CHN-22K-009",
+    "name": "Rope Gold Chain 20\"",
+    "category": "Chains",
+    "metal": "Gold 22K",
+    "grossWeight": 18.6,
+    "netWeight": 18,
+    "purity": "916",
+    "quantity": 3,
+    "reserved": 2,
+    "ratePerGram": 9700,
+    "makingChargePct": 10,
+    "status": "active",
+    "createdAt": "2026-12-26T13:48:58.602Z",
+    "updatedAt": "2026-12-26T13:48:58.602Z",
+    "id": "6b2fc5ca1f23fafc4565ed96"
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "sku": "EAR-SS-121",
+    "name": "Silver Jhumka Earrings",
+    "category": "Earrings",
+    "metal": "Silver 925",
+    "grossWeight": 22,
+    "netWeight": 21.4,
+    "purity": "925",
+    "quantity": 0,
+    "reserved": 0,
+    "ratePerGram": 92,
+    "makingChargePct": 18,
+    "status": "active",
+    "createdAt": "2026-12-26T13:48:58.602Z",
+    "updatedAt": "2026-12-26T13:48:58.602Z",
+    "id": "6b2fc5ca1f23fafc4565ed97"
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "sku": "RNG-22K-014",
+    "name": "Diamond-cut Gold Ring",
+    "category": "Rings",
+    "metal": "Gold 22K",
+    "grossWeight": 4.1,
+    "netWeight": 3.8,
+    "purity": "916",
+    "quantity": 15,
+    "reserved": 0,
+    "ratePerGram": 9700,
+    "makingChargePct": 15,
+    "status": "active",
+    "createdAt": "2026-12-26T13:48:58.602Z",
+    "updatedAt": "2026-12-26T13:48:58.602Z",
+    "id": "6b2fc5ca1f23fafc4565ed95"
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "sku": "NCK-22K-003",
+    "name": "Bridal Gold Necklace Set",
+    "category": "Necklaces",
+    "metal": "Gold 22K",
+    "grossWeight": 46.2,
+    "netWeight": 44,
+    "purity": "916",
+    "quantity": 2,
+    "reserved": 0,
+    "ratePerGram": 9700,
+    "makingChargePct": 16,
+    "status": "active",
+    "createdAt": "2026-12-26T13:48:58.603Z",
+    "updatedAt": "2026-12-26T13:48:58.603Z",
+    "id": "6b2fc5ca1f23fafc4565ed98"
+   }
+  ],
+  "stats": {
+   "items": 5,
+   "value": 2643250,
+   "low": 3
+  }
+ },
+ "GET /vendor/products": {
+  "items": [
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "sku": "BNG-22K-001",
+    "name": "Antique Gold Bangles (Pair)",
+    "category": "Bangles",
+    "metal": "Gold 22K",
+    "grossWeight": 11.2,
+    "netWeight": 10.5,
+    "purity": "916",
+    "quantity": 7,
+    "reserved": 0,
+    "ratePerGram": 9700,
+    "makingChargePct": 12,
+    "status": "active",
+    "createdAt": "2026-12-26T13:48:58.601Z",
+    "updatedAt": "2026-12-26T13:48:59.108Z",
+    "id": "6b2fc5ca1f23fafc4565ed94",
+    "listing": {
+     "code": "P109",
+     "vendor": "6b2fc5ca1f23fafc4565ed81",
+     "product": "6b2fc5ca1f23fafc4565ed94",
+     "name": "Antique Gold Bangles (Pair)",
+     "category": "Bracelets",
+     "image": "assets/images/bangles.jpg",
+     "purity": "Gold 22K (916)",
+     "weight": 10.5,
+     "price": 110000.5,
+     "mrp": 120000,
+     "rating": 0,
+     "reviews": 0,
+     "description": "",
+     "active": true,
+     "createdAt": "2026-12-26T13:48:59.135Z",
+     "updatedAt": "2026-12-26T13:48:59.135Z",
+     "id": "6b2fc5cb1f23fafc4565edda"
+    }
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "sku": "CHN-22K-009",
+    "name": "Rope Gold Chain 20\"",
+    "category": "Chains",
+    "metal": "Gold 22K",
+    "grossWeight": 18.6,
+    "netWeight": 18,
+    "purity": "916",
+    "quantity": 3,
+    "reserved": 2,
+    "ratePerGram": 9700,
+    "makingChargePct": 10,
+    "status": "active",
+    "createdAt": "2026-12-26T13:48:58.602Z",
+    "updatedAt": "2026-12-26T13:48:58.602Z",
+    "id": "6b2fc5ca1f23fafc4565ed96",
+    "listing": null
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "sku": "EAR-SS-121",
+    "name": "Silver Jhumka Earrings",
+    "category": "Earrings",
+    "metal": "Silver 925",
+    "grossWeight": 22,
+    "netWeight": 21.4,
+    "purity": "925",
+    "quantity": 0,
+    "reserved": 0,
+    "ratePerGram": 92,
+    "makingChargePct": 18,
+    "status": "active",
+    "createdAt": "2026-12-26T13:48:58.602Z",
+    "updatedAt": "2026-12-26T13:48:58.602Z",
+    "id": "6b2fc5ca1f23fafc4565ed97",
+    "listing": null
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "sku": "RNG-22K-014",
+    "name": "Diamond-cut Gold Ring",
+    "category": "Rings",
+    "metal": "Gold 22K",
+    "grossWeight": 4.1,
+    "netWeight": 3.8,
+    "purity": "916",
+    "quantity": 15,
+    "reserved": 0,
+    "ratePerGram": 9700,
+    "makingChargePct": 15,
+    "status": "active",
+    "createdAt": "2026-12-26T13:48:58.602Z",
+    "updatedAt": "2026-12-26T13:48:58.602Z",
+    "id": "6b2fc5ca1f23fafc4565ed95",
+    "listing": null
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "sku": "NCK-22K-003",
+    "name": "Bridal Gold Necklace Set",
+    "category": "Necklaces",
+    "metal": "Gold 22K",
+    "grossWeight": 46.2,
+    "netWeight": 44,
+    "purity": "916",
+    "quantity": 2,
+    "reserved": 0,
+    "ratePerGram": 9700,
+    "makingChargePct": 16,
+    "status": "active",
+    "createdAt": "2026-12-26T13:48:58.603Z",
+    "updatedAt": "2026-12-26T13:48:58.603Z",
+    "id": "6b2fc5ca1f23fafc4565ed98",
+    "listing": null
+   }
+  ]
+ },
+ "GET /vendor/network": {
+  "items": [
+   {
+    "id": "6b2fc5ca1f23fafc4565edb9",
+    "vendor": {
+     "code": "VN-1002",
+     "businessName": "Meena Jewellers",
+     "type": "retailer",
+     "city": "Surat",
+     "state": "Gujarat",
+     "id": "6b2fc5ca1f23fafc4565ed82"
+    },
+    "status": "accepted",
+    "outgoing": false,
+    "blockedByMe": false,
+    "myShare": {
+     "catalogue": true,
+     "stock": true
+    },
+    "theirShare": {
+     "catalogue": true,
+     "stock": true
+    }
+   },
+   {
+    "id": "6b2fc5ca1f23fafc4565edba",
+    "vendor": {
+     "code": "VN-1005",
+     "businessName": "Royal Chains Co.",
+     "type": "wholesaler",
+     "city": "Mumbai",
+     "state": "Maharashtra",
+     "id": "6b2fc5ca1f23fafc4565ed85"
+    },
+    "status": "pending",
+    "outgoing": false,
+    "note": "We supply machine-made chains.",
+    "blockedByMe": false,
+    "myShare": {
+     "catalogue": true,
+     "stock": true
+    },
+    "theirShare": {
+     "catalogue": true,
+     "stock": true
+    }
+   },
+   {
+    "id": "6b2fc5ca1f23fafc4565edb8",
+    "vendor": {
+     "code": "VN-1003",
+     "businessName": "Kalyan Silver House",
+     "type": "retailer",
+     "city": "Kochi",
+     "state": "Kerala",
+     "id": "6b2fc5ca1f23fafc4565ed83"
+    },
+    "status": "accepted",
+    "outgoing": true,
+    "blockedByMe": false,
+    "myShare": {
+     "catalogue": true,
+     "stock": true
+    },
+    "theirShare": {
+     "catalogue": true,
+     "stock": true
+    }
+   }
+  ],
+  "stats": {
+   "connections": 2,
+   "pending": 1,
+   "sharedCatalogues": 2
+  }
+ },
+ "GET /vendor/marketplace": {
+  "items": [
+   {
+    "id": "6b2fc5ca1f23fafc4565ed99",
+    "sku": "ANK-SS-010",
+    "name": "Silver Payal Anklets (Pair)",
+    "category": "Anklets",
+    "metal": "Silver 925",
+    "netWeight": 60,
+    "purity": "925",
+    "ratePerGram": 92,
+    "makingChargePct": 14,
+    "vendor": "Kalyan Silver House",
+    "city": "Kochi",
+    "inStock": true,
+    "available": 20
+   },
+   {
+    "id": "6b2fc5ca1f23fafc4565ed9a",
+    "sku": "BRC-SS-022",
+    "name": "Silver Link Bracelet",
+    "category": "Bracelets",
+    "metal": "Silver 925",
+    "netWeight": 25,
+    "purity": "925",
+    "ratePerGram": 92,
+    "makingChargePct": 16,
+    "vendor": "Kalyan Silver House",
+    "city": "Kochi",
+    "inStock": true,
+    "available": 12
+   }
+  ]
+ },
+ "GET /vendor/orders": {
+  "items": [
+   {
+    "id": "6b2fc5ca1f23fafc4565edbb",
+    "code": "OR-9001",
+    "incoming": true,
+    "counterpart": "Meena Jewellers",
+    "item": "Rope Gold Chain 20\"",
+    "qty": 2,
+    "value": 384120,
+    "status": "requested",
+    "disputed": false,
+    "date": "2026-12-13T13:48:58.616Z",
+    "next": [
+     "accepted",
+     "partiallyFulfilled",
+     "rejected"
+    ]
+   },
+   {
+    "id": "6b2fc5ca1f23fafc4565edbc",
+    "code": "OR-9002",
+    "incoming": true,
+    "counterpart": "Kalyan Silver House",
+    "item": "Silver Jhumka Earrings",
+    "qty": 10,
+    "value": 23231.8,
+    "status": "dispatched",
+    "disputed": false,
+    "date": "2026-12-11T13:48:58.616Z",
+    "next": [
+     "delivered"
+    ]
+   },
+   {
+    "id": "6b2fc5ca1f23fafc4565edbd",
+    "code": "OR-9003",
+    "incoming": true,
+    "counterpart": "Anmol Designs",
+    "item": "Diamond-cut Gold Ring",
+    "qty": 5,
+    "value": 211945,
+    "status": "delivered",
+    "disputed": false,
+    "date": "2026-12-08T13:48:58.616Z",
+    "next": []
+   }
+  ],
+  "shopItems": []
+ },
+ "GET /vendor/reports": {
+  "items": [
+   {
+    "key": "daily-sales",
+    "title": "Daily Sales Report"
+   },
+   {
+    "key": "purchases",
+    "title": "Purchase Report"
+   },
+   {
+    "key": "cash-bank",
+    "title": "Cash & Bank Book"
+   },
+   {
+    "key": "customer-outstanding",
+    "title": "Customer Outstanding"
+   },
+   {
+    "key": "vendor-payables",
+    "title": "Vendor Payables"
+   },
+   {
+    "key": "stock",
+    "title": "Stock Report"
+   },
+   {
+    "key": "margin",
+    "title": "Profit / Margin Report"
+   },
+   {
+    "key": "cheques",
+    "title": "Cheque Report"
+   }
+  ]
+ },
+ "GET /vendor/reports/stock": {
+  "title": "Stock Report",
+  "columns": [
+   {
+    "label": "SKU",
+    "type": "text"
+   },
+   {
+    "label": "Item",
+    "type": "text"
+   },
+   {
+    "label": "Metal",
+    "type": "text"
+   },
+   {
+    "label": "In hand",
+    "type": "text"
+   },
+   {
+    "label": "Reserved",
+    "type": "text"
+   },
+   {
+    "label": "Rate /g",
+    "type": "money"
+   },
+   {
+    "label": "Metal value",
+    "type": "money"
+   }
+  ],
+  "rows": [
+   [
+    "BNG-22K-001",
+    "Antique Gold Bangles (Pair)",
+    "Gold 22K",
+    7,
+    0,
+    9700,
+    712950
+   ],
+   [
+    "CHN-22K-009",
+    "Rope Gold Chain 20\"",
+    "Gold 22K",
+    3,
+    2,
+    9700,
+    523800
+   ],
+   [
+    "EAR-SS-121",
+    "Silver Jhumka Earrings",
+    "Silver 925",
+    0,
+    0,
+    92,
+    0
+   ],
+   [
+    "NCK-22K-003",
+    "Bridal Gold Necklace Set",
+    "Gold 22K",
+    2,
+    0,
+    9700,
+    853600
+   ],
+   [
+    "RNG-22K-014",
+    "Diamond-cut Gold Ring",
+    "Gold 22K",
+    15,
+    0,
+    9700,
+    552900
+   ]
+  ]
+ },
+ "GET /vendor/campaigns": {
+  "items": [
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "name": "Diwali Coin Offer",
+    "platform": "YouTube",
+    "budget": 12000,
+    "fee": 1200,
+    "spend": 0,
+    "reach": 0,
+    "status": "Awaiting Approval",
+    "createdAt": "2026-12-26T13:48:58.619Z",
+    "updatedAt": "2026-12-26T13:48:58.619Z",
+    "id": "6b2fc5ca1f23fafc4565edc0"
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "name": "Festive Gold Sale",
+    "platform": "Instagram + Facebook",
+    "budget": 15000,
+    "fee": 1500,
+    "spend": 9000,
+    "reach": 30200,
+    "status": "Active",
+    "createdAt": "2026-12-26T13:48:58.618Z",
+    "updatedAt": "2026-12-26T13:48:58.618Z",
+    "id": "6b2fc5ca1f23fafc4565edbf"
+   }
+  ],
+  "stats": {
+   "active": 1,
+   "reach": 30200,
+   "spend": 9000
+  }
+ },
+ "GET /vendor/website": {
+  "slug": "shree-gold-palace",
+  "content": {
+   "businessName": "Shree Gold Palace",
+   "accent": 4291404327,
+   "announcement": "Welcome to Shree Gold Palace",
+   "heroEyebrow": "TIMELESS ELEGANCE",
+   "heroHeading": "Handcrafted Jewellery for Every Celebration",
+   "heroSub": "Discover our collection of gold, diamond and silver jewellery.",
+   "heroCta": "Explore Collection",
+   "collections": [
+    "Gold",
+    "Diamond",
+    "Silver",
+    "Bridal"
+   ],
+   "featured": [],
+   "aboutTitle": "About Shree Gold Palace",
+   "aboutText": "Tell your customers the story of your shop here.",
+   "stats": [],
+   "offerTitle": "Current offers",
+   "offerSub": "Add your latest offer here.",
+   "testimonials": [],
+   "address": "Jaipur, Rajasthan",
+   "phone": "9829000001",
+   "whatsapp": "9829000001",
+   "hours": ""
+  },
+  "publishedAt": "2026-12-26T13:48:59.180Z"
+ },
+ "GET /vendor/website/enquiries": {
+  "items": [
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "name": "A",
+    "mobile": "9876543210",
+    "message": "Hi",
+    "createdAt": "2026-12-26T13:48:59.194Z",
+    "updatedAt": "2026-12-26T13:48:59.194Z",
+    "id": "6b2fc5cb1f23fafc4565ede1"
+   }
+  ]
+ },
+ "GET /vendor/services": {
+  "items": [
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "kind": "Hosting",
+    "name": "Business Hosting (10 GB)",
+    "price": 4100,
+    "status": "Active",
+    "renewsAt": "2027-06-26T13:48:58.619Z",
+    "createdAt": "2026-12-26T13:48:58.620Z",
+    "updatedAt": "2026-12-26T13:48:58.620Z",
+    "id": "6b2fc5ca1f23fafc4565edc3"
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "kind": "Domain",
+    "name": "shreegoldpalace.in",
+    "price": 899,
+    "status": "Active",
+    "renewsAt": "2027-06-26T13:48:58.619Z",
+    "createdAt": "2026-12-26T13:48:58.619Z",
+    "updatedAt": "2026-12-26T13:48:58.619Z",
+    "id": "6b2fc5ca1f23fafc4565edc2"
+   }
+  ]
+ },
+ "GET /vendor/subscription": {
+  "current": {
+   "vendor": "6b2fc5ca1f23fafc4565ed81",
+   "plan": "6b2fc5ca1f23fafc4565ed7f",
+   "planName": "Annual",
+   "amount": 8999,
+   "startsAt": "2026-12-21T13:48:58.599Z",
+   "endsAt": "2027-12-21T13:48:58.599Z",
+   "status": "active",
+   "paymentStatus": "paid",
+   "paidAt": "2026-12-21T13:48:58.599Z",
+   "createdAt": "2026-12-26T13:48:58.599Z",
+   "updatedAt": "2026-12-26T13:48:58.599Z",
+   "id": "6b2fc5ca1f23fafc4565ed8f"
+  },
+  "plans": [
+   {
+    "name": "Monthly",
+    "kind": "duration",
+    "price": 999,
+    "months": 1,
+    "tagline": "",
+    "features": [],
+    "popular": false,
+    "active": true,
+    "sort": 3,
+    "createdAt": "2026-12-26T13:48:58.590Z",
+    "updatedAt": "2026-12-26T13:48:58.590Z",
+    "id": "6b2fc5ca1f23fafc4565ed7c"
+   },
+   {
+    "name": "Quarterly",
+    "kind": "duration",
+    "price": 2699,
+    "months": 3,
+    "tagline": "",
+    "features": [],
+    "popular": false,
+    "active": true,
+    "sort": 4,
+    "createdAt": "2026-12-26T13:48:58.591Z",
+    "updatedAt": "2026-12-26T13:48:58.591Z",
+    "id": "6b2fc5ca1f23fafc4565ed7d"
+   },
+   {
+    "name": "Half-Yearly",
+    "kind": "duration",
+    "price": 4999,
+    "months": 6,
+    "tagline": "",
+    "features": [],
+    "popular": false,
+    "active": true,
+    "sort": 5,
+    "createdAt": "2026-12-26T13:48:58.591Z",
+    "updatedAt": "2026-12-26T13:48:58.591Z",
+    "id": "6b2fc5ca1f23fafc4565ed7e"
+   },
+   {
+    "name": "Annual",
+    "kind": "duration",
+    "price": 8999,
+    "months": 12,
+    "tagline": "",
+    "features": [],
+    "popular": false,
+    "active": true,
+    "sort": 6,
+    "createdAt": "2026-12-26T13:48:58.591Z",
+    "updatedAt": "2026-12-26T13:48:58.591Z",
+    "id": "6b2fc5ca1f23fafc4565ed7f"
+   },
+   {
+    "name": "Lifetime",
+    "kind": "duration",
+    "price": 49999,
+    "months": 0,
+    "tagline": "",
+    "features": [],
+    "popular": false,
+    "active": true,
+    "sort": 7,
+    "createdAt": "2026-12-26T13:48:58.592Z",
+    "updatedAt": "2026-12-26T13:48:58.592Z",
+    "id": "6b2fc5ca1f23fafc4565ed80"
+   }
+  ],
+  "staff": 4,
+  "history": [
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "plan": "6b2fc5ca1f23fafc4565ed7f",
+    "planName": "Annual",
+    "amount": 8999,
+    "startsAt": "2026-12-21T13:48:58.599Z",
+    "endsAt": "2027-12-21T13:48:58.599Z",
+    "status": "active",
+    "paymentStatus": "paid",
+    "paidAt": "2026-12-21T13:48:58.599Z",
+    "createdAt": "2026-12-26T13:48:58.599Z",
+    "updatedAt": "2026-12-26T13:48:58.599Z",
+    "id": "6b2fc5ca1f23fafc4565ed8f"
+   }
+  ]
+ },
+ "GET /vendor/staff": {
+  "items": [
+   {
+    "login": "9829000001",
+    "name": "Rakesh Soni",
+    "role": "owner",
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "active": true,
+    "createdAt": "2026-12-26T13:48:58.596Z",
+    "updatedAt": "2026-12-26T13:48:58.903Z",
+    "lastLoginAt": "2026-12-26T13:48:58.902Z",
+    "id": "6b2fc5ca1f23fafc4565ed87"
+   },
+   {
+    "login": "9829000011",
+    "name": "Anita Soni",
+    "role": "manager",
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "active": true,
+    "createdAt": "2026-12-26T13:48:58.598Z",
+    "updatedAt": "2026-12-26T13:48:58.598Z",
+    "id": "6b2fc5ca1f23fafc4565ed8c"
+   },
+   {
+    "login": "9829000012",
+    "name": "Vikram",
+    "role": "cashier",
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "active": true,
+    "createdAt": "2026-12-26T13:48:58.598Z",
+    "updatedAt": "2026-12-26T13:48:58.598Z",
+    "id": "6b2fc5ca1f23fafc4565ed8d"
+   },
+   {
+    "login": "9829000013",
+    "name": "Suresh",
+    "role": "stock",
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "active": true,
+    "createdAt": "2026-12-26T13:48:58.599Z",
+    "updatedAt": "2026-12-26T13:48:58.599Z",
+    "id": "6b2fc5ca1f23fafc4565ed8e"
+   }
+  ]
+ },
+ "GET /vendor/profile": {
+  "settings": {
+   "invoicePrefix": "INV-",
+   "invoiceFormat": "A5",
+   "gstPct": 3
+  },
+  "code": "VN-1001",
+  "businessName": "Shree Gold Palace",
+  "ownerName": "Rakesh Soni",
+  "type": "wholesaler",
+  "mobile": "9829000001",
+  "city": "Jaipur",
+  "state": "Rajasthan",
+  "kyc": "approved",
+  "documents": [
+   {
+    "key": "mobile",
+    "name": "Mobile number",
+    "submitted": true
+   },
+   {
+    "key": "aadhaar",
+    "name": "Aadhaar document",
+    "submitted": true
+   },
+   {
+    "key": "pan",
+    "name": "PAN card",
+    "submitted": true
+   },
+   {
+    "key": "shopPhoto",
+    "name": "Shop photograph & video",
+    "submitted": true
+   },
+   {
+    "key": "gstin",
+    "name": "GSTIN & tax details",
+    "submitted": true
+   },
+   {
+    "key": "bis",
+    "name": "BIS licence (if applicable)",
+    "submitted": false
+   },
+   {
+    "key": "bank",
+    "name": "Bank/settlement details",
+    "submitted": true
+   }
+  ],
+  "active": true,
+  "createdAt": "2026-12-26T13:48:58.593Z",
+  "updatedAt": "2026-12-26T13:48:58.593Z",
+  "id": "6b2fc5ca1f23fafc4565ed81"
+ },
+ "GET /vendor/settings": {
+  "invoicePrefix": "INV-",
+  "invoiceFormat": "A5",
+  "gstPct": 3
+ },
+ "GET /vendor/support": {
+  "items": [
+   {
+    "code": "TKT-204",
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "subject": "Help",
+    "message": "Please call",
+    "status": "Open",
+    "by": "Rakesh Soni",
+    "createdAt": "2026-12-26T13:48:59.164Z",
+    "updatedAt": "2026-12-26T13:48:59.164Z",
+    "id": "6b2fc5cb1f23fafc4565edde"
+   },
+   {
+    "code": "TKT-201",
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "subject": "Invoice print alignment issue",
+    "message": "",
+    "status": "Open",
+    "createdAt": "2026-12-26T13:48:58.621Z",
+    "updatedAt": "2026-12-26T13:48:58.621Z",
+    "id": "6b2fc5ca1f23fafc4565edc5"
+   }
+  ]
+ },
+ "GET /admin/dashboard": {
+  "stats": {
+   "total": 6,
+   "approved": 3,
+   "pending": 3,
+   "rejected": 0
+  },
+  "revenue": {
+   "subscriptions": 63695,
+   "commissions": 5298.63,
+   "advertising": 1500,
+   "services": 4999,
+   "refunds": 0,
+   "total": 75492.63
+  },
+  "vendors": [
+   {
+    "settings": {
+     "invoicePrefix": "INV-",
+     "invoiceFormat": "A5",
+     "gstPct": 3
+    },
+    "code": "VN-1001",
+    "businessName": "Shree Gold Palace",
+    "ownerName": "Rakesh Soni",
+    "type": "wholesaler",
+    "mobile": "9829000001",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "kyc": "approved",
+    "documents": [
+     {
+      "key": "mobile",
+      "name": "Mobile number",
+      "submitted": true
+     },
+     {
+      "key": "aadhaar",
+      "name": "Aadhaar document",
+      "submitted": true
+     },
+     {
+      "key": "pan",
+      "name": "PAN card",
+      "submitted": true
+     },
+     {
+      "key": "shopPhoto",
+      "name": "Shop photograph & video",
+      "submitted": true
+     },
+     {
+      "key": "gstin",
+      "name": "GSTIN & tax details",
+      "submitted": true
+     },
+     {
+      "key": "bis",
+      "name": "BIS licence (if applicable)",
+      "submitted": false
+     },
+     {
+      "key": "bank",
+      "name": "Bank/settlement details",
+      "submitted": true
+     }
+    ],
+    "active": true,
+    "createdAt": "2026-12-26T13:48:58.593Z",
+    "updatedAt": "2026-12-26T13:48:58.593Z",
+    "id": "6b2fc5ca1f23fafc4565ed81",
+    "plan": "Annual"
+   },
+   {
+    "settings": {
+     "invoicePrefix": "INV-",
+     "invoiceFormat": "A5",
+     "gstPct": 3
+    },
+    "code": "VN-1002",
+    "businessName": "Meena Jewellers",
+    "ownerName": "Meena Verma",
+    "type": "retailer",
+    "mobile": "9829000002",
+    "city": "Surat",
+    "state": "Gujarat",
+    "kyc": "pending",
+    "documents": [
+     {
+      "key": "mobile",
+      "name": "Mobile number",
+      "submitted": true
+     },
+     {
+      "key": "aadhaar",
+      "name": "Aadhaar document",
+      "submitted": false
+     },
+     {
+      "key": "pan",
+      "name": "PAN card",
+      "submitted": false
+     },
+     {
+      "key": "shopPhoto",
+      "name": "Shop photograph & video",
+      "submitted": false
+     },
+     {
+      "key": "gstin",
+      "name": "GSTIN & tax details",
+      "submitted": false
+     },
+     {
+      "key": "bis",
+      "name": "BIS licence (if applicable)",
+      "submitted": false
+     },
+     {
+      "key": "bank",
+      "name": "Bank/settlement details",
+      "submitted": false
+     }
+    ],
+    "active": true,
+    "createdAt": "2026-12-26T13:48:58.594Z",
+    "updatedAt": "2026-12-26T13:48:58.594Z",
+    "id": "6b2fc5ca1f23fafc4565ed82",
+    "plan": "Monthly"
+   },
+   {
+    "settings": {
+     "invoicePrefix": "INV-",
+     "invoiceFormat": "A5",
+     "gstPct": 3
+    },
+    "code": "VN-1003",
+    "businessName": "Kalyan Silver House",
+    "ownerName": "S. Nair",
+    "type": "retailer",
+    "mobile": "9829000003",
+    "city": "Kochi",
+    "state": "Kerala",
+    "kyc": "approved",
+    "documents": [
+     {
+      "key": "mobile",
+      "name": "Mobile number",
+      "submitted": true
+     },
+     {
+      "key": "aadhaar",
+      "name": "Aadhaar document",
+      "submitted": true
+     },
+     {
+      "key": "pan",
+      "name": "PAN card",
+      "submitted": true
+     },
+     {
+      "key": "shopPhoto",
+      "name": "Shop photograph & video",
+      "submitted": true
+     },
+     {
+      "key": "gstin",
+      "name": "GSTIN & tax details",
+      "submitted": true
+     },
+     {
+      "key": "bis",
+      "name": "BIS licence (if applicable)",
+      "submitted": false
+     },
+     {
+      "key": "bank",
+      "name": "Bank/settlement details",
+      "submitted": true
+     }
+    ],
+    "active": true,
+    "createdAt": "2026-12-26T13:48:58.594Z",
+    "updatedAt": "2026-12-26T13:48:58.594Z",
+    "id": "6b2fc5ca1f23fafc4565ed83",
+    "plan": "Lifetime"
+   },
+   {
+    "settings": {
+     "invoicePrefix": "INV-",
+     "invoiceFormat": "A5",
+     "gstPct": 3
+    },
+    "code": "VN-1004",
+    "businessName": "Anmol Designs",
+    "ownerName": "Pooja Jain",
+    "type": "individual",
+    "mobile": "9829000004",
+    "city": "Indore",
+    "state": "MP",
+    "kyc": "moreInfo",
+    "documents": [
+     {
+      "key": "mobile",
+      "name": "Mobile number",
+      "submitted": true
+     },
+     {
+      "key": "aadhaar",
+      "name": "Aadhaar document",
+      "submitted": false
+     },
+     {
+      "key": "pan",
+      "name": "PAN card",
+      "submitted": false
+     },
+     {
+      "key": "shopPhoto",
+      "name": "Shop photograph & video",
+      "submitted": false
+     },
+     {
+      "key": "gstin",
+      "name": "GSTIN & tax details",
+      "submitted": false
+     },
+     {
+      "key": "bis",
+      "name": "BIS licence (if applicable)",
+      "submitted": false
+     },
+     {
+      "key": "bank",
+      "name": "Bank/settlement details",
+      "submitted": false
+     }
+    ],
+    "active": true,
+    "createdAt": "2026-12-26T13:48:58.595Z",
+    "updatedAt": "2026-12-26T13:48:58.595Z",
+    "id": "6b2fc5ca1f23fafc4565ed84",
+    "plan": "Quarterly"
+   },
+   {
+    "settings": {
+     "invoicePrefix": "INV-",
+     "invoiceFormat": "A5",
+     "gstPct": 3
+    },
+    "code": "VN-1005",
+    "businessName": "Royal Chains Co.",
+    "ownerName": "Imran Khan",
+    "type": "wholesaler",
+    "mobile": "9829000005",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "kyc": "approved",
+    "documents": [
+     {
+      "key": "mobile",
+      "name": "Mobile number",
+      "submitted": true
+     },
+     {
+      "key": "aadhaar",
+      "name": "Aadhaar document",
+      "submitted": true
+     },
+     {
+      "key": "pan",
+      "name": "PAN card",
+      "submitted": true
+     },
+     {
+      "key": "shopPhoto",
+      "name": "Shop photograph & video",
+      "submitted": true
+     },
+     {
+      "key": "gstin",
+      "name": "GSTIN & tax details",
+      "submitted": true
+     },
+     {
+      "key": "bis",
+      "name": "BIS licence (if applicable)",
+      "submitted": false
+     },
+     {
+      "key": "bank",
+      "name": "Bank/settlement details",
+      "submitted": true
+     }
+    ],
+    "active": true,
+    "createdAt": "2026-12-26T13:48:58.596Z",
+    "updatedAt": "2026-12-26T13:48:58.596Z",
+    "id": "6b2fc5ca1f23fafc4565ed85",
+    "plan": "Monthly"
+   },
+   {
+    "settings": {
+     "invoicePrefix": "INV-",
+     "invoiceFormat": "A5",
+     "gstPct": 3
+    },
+    "code": "VN-1006",
+    "businessName": "New Shop",
+    "ownerName": "Asha Patil",
+    "type": "retailer",
+    "mobile": "9876543210",
+    "city": "Pune",
+    "state": "MH",
+    "kyc": "pending",
+    "documents": [
+     {
+      "key": "mobile",
+      "name": "Mobile number",
+      "submitted": false
+     },
+     {
+      "key": "aadhaar",
+      "name": "Aadhaar document",
+      "submitted": false
+     },
+     {
+      "key": "pan",
+      "name": "PAN card",
+      "submitted": false
+     },
+     {
+      "key": "shopPhoto",
+      "name": "Shop photograph & video",
+      "submitted": false
+     },
+     {
+      "key": "gstin",
+      "name": "GSTIN & tax details",
+      "submitted": false
+     },
+     {
+      "key": "bis",
+      "name": "BIS licence (if applicable)",
+      "submitted": false
+     },
+     {
+      "key": "bank",
+      "name": "Bank/settlement details",
+      "submitted": false
+     }
+    ],
+    "active": true,
+    "createdAt": "2026-12-26T13:48:59.085Z",
+    "updatedAt": "2026-12-26T13:48:59.085Z",
+    "id": "6b2fc5cb1f23fafc4565edd2",
+    "plan": "Growth"
+   }
+  ]
+ },
+ "GET /admin/orders": {
+  "stats": {
+   "gmv": 625696.8,
+   "orders": 4,
+   "cancellations": 0,
+   "disputes": 0
+  },
+  "items": [
+   {
+    "id": "6b2fc5ca1f23fafc4565edbb",
+    "code": "OR-9001",
+    "item": "Rope Gold Chain 20\"",
+    "qty": 2,
+    "buyer": "Meena Jewellers",
+    "seller": "Shree Gold Palace",
+    "value": 384120,
+    "status": "requested",
+    "disputed": false
+   },
+   {
+    "id": "6b2fc5ca1f23fafc4565edbc",
+    "code": "OR-9002",
+    "item": "Silver Jhumka Earrings",
+    "qty": 10,
+    "buyer": "Kalyan Silver House",
+    "seller": "Shree Gold Palace",
+    "value": 23231.8,
+    "status": "dispatched",
+    "disputed": false
+   },
+   {
+    "id": "6b2fc5ca1f23fafc4565edbd",
+    "code": "OR-9003",
+    "item": "Diamond-cut Gold Ring",
+    "qty": 5,
+    "buyer": "Anmol Designs",
+    "seller": "Shree Gold Palace",
+    "value": 211945,
+    "status": "delivered",
+    "disputed": false
+   }
+  ],
+  "shopItems": [
+   {
+    "id": "6b2fc5cb1f23fafc4565eddb",
+    "code": "JP100001",
+    "items": "Gold Pendant Chain ×1",
+    "total": 6791,
+    "paymentMethod": "UPI",
+    "statuses": [
+     "placed"
+    ],
+    "date": "2026-12-26T13:48:59.149Z"
+   }
+  ]
+ },
+ "GET /admin/vendors": {
+  "items": [
+   {
+    "settings": {
+     "invoicePrefix": "INV-",
+     "invoiceFormat": "A5",
+     "gstPct": 3
+    },
+    "code": "VN-1001",
+    "businessName": "Shree Gold Palace",
+    "ownerName": "Rakesh Soni",
+    "type": "wholesaler",
+    "mobile": "9829000001",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "kyc": "approved",
+    "documents": [
+     {
+      "key": "mobile",
+      "name": "Mobile number",
+      "submitted": true
+     },
+     {
+      "key": "aadhaar",
+      "name": "Aadhaar document",
+      "submitted": true
+     },
+     {
+      "key": "pan",
+      "name": "PAN card",
+      "submitted": true
+     },
+     {
+      "key": "shopPhoto",
+      "name": "Shop photograph & video",
+      "submitted": true
+     },
+     {
+      "key": "gstin",
+      "name": "GSTIN & tax details",
+      "submitted": true
+     },
+     {
+      "key": "bis",
+      "name": "BIS licence (if applicable)",
+      "submitted": false
+     },
+     {
+      "key": "bank",
+      "name": "Bank/settlement details",
+      "submitted": true
+     }
+    ],
+    "active": true,
+    "createdAt": "2026-12-26T13:48:58.593Z",
+    "updatedAt": "2026-12-26T13:48:58.593Z",
+    "id": "6b2fc5ca1f23fafc4565ed81",
+    "plan": "Annual"
+   },
+   {
+    "settings": {
+     "invoicePrefix": "INV-",
+     "invoiceFormat": "A5",
+     "gstPct": 3
+    },
+    "code": "VN-1002",
+    "businessName": "Meena Jewellers",
+    "ownerName": "Meena Verma",
+    "type": "retailer",
+    "mobile": "9829000002",
+    "city": "Surat",
+    "state": "Gujarat",
+    "kyc": "pending",
+    "documents": [
+     {
+      "key": "mobile",
+      "name": "Mobile number",
+      "submitted": true
+     },
+     {
+      "key": "aadhaar",
+      "name": "Aadhaar document",
+      "submitted": false
+     },
+     {
+      "key": "pan",
+      "name": "PAN card",
+      "submitted": false
+     },
+     {
+      "key": "shopPhoto",
+      "name": "Shop photograph & video",
+      "submitted": false
+     },
+     {
+      "key": "gstin",
+      "name": "GSTIN & tax details",
+      "submitted": false
+     },
+     {
+      "key": "bis",
+      "name": "BIS licence (if applicable)",
+      "submitted": false
+     },
+     {
+      "key": "bank",
+      "name": "Bank/settlement details",
+      "submitted": false
+     }
+    ],
+    "active": true,
+    "createdAt": "2026-12-26T13:48:58.594Z",
+    "updatedAt": "2026-12-26T13:48:58.594Z",
+    "id": "6b2fc5ca1f23fafc4565ed82",
+    "plan": "Monthly"
+   },
+   {
+    "settings": {
+     "invoicePrefix": "INV-",
+     "invoiceFormat": "A5",
+     "gstPct": 3
+    },
+    "code": "VN-1003",
+    "businessName": "Kalyan Silver House",
+    "ownerName": "S. Nair",
+    "type": "retailer",
+    "mobile": "9829000003",
+    "city": "Kochi",
+    "state": "Kerala",
+    "kyc": "approved",
+    "documents": [
+     {
+      "key": "mobile",
+      "name": "Mobile number",
+      "submitted": true
+     },
+     {
+      "key": "aadhaar",
+      "name": "Aadhaar document",
+      "submitted": true
+     },
+     {
+      "key": "pan",
+      "name": "PAN card",
+      "submitted": true
+     },
+     {
+      "key": "shopPhoto",
+      "name": "Shop photograph & video",
+      "submitted": true
+     },
+     {
+      "key": "gstin",
+      "name": "GSTIN & tax details",
+      "submitted": true
+     },
+     {
+      "key": "bis",
+      "name": "BIS licence (if applicable)",
+      "submitted": false
+     },
+     {
+      "key": "bank",
+      "name": "Bank/settlement details",
+      "submitted": true
+     }
+    ],
+    "active": true,
+    "createdAt": "2026-12-26T13:48:58.594Z",
+    "updatedAt": "2026-12-26T13:48:58.594Z",
+    "id": "6b2fc5ca1f23fafc4565ed83",
+    "plan": "Lifetime"
+   },
+   {
+    "settings": {
+     "invoicePrefix": "INV-",
+     "invoiceFormat": "A5",
+     "gstPct": 3
+    },
+    "code": "VN-1004",
+    "businessName": "Anmol Designs",
+    "ownerName": "Pooja Jain",
+    "type": "individual",
+    "mobile": "9829000004",
+    "city": "Indore",
+    "state": "MP",
+    "kyc": "moreInfo",
+    "documents": [
+     {
+      "key": "mobile",
+      "name": "Mobile number",
+      "submitted": true
+     },
+     {
+      "key": "aadhaar",
+      "name": "Aadhaar document",
+      "submitted": false
+     },
+     {
+      "key": "pan",
+      "name": "PAN card",
+      "submitted": false
+     },
+     {
+      "key": "shopPhoto",
+      "name": "Shop photograph & video",
+      "submitted": false
+     },
+     {
+      "key": "gstin",
+      "name": "GSTIN & tax details",
+      "submitted": false
+     },
+     {
+      "key": "bis",
+      "name": "BIS licence (if applicable)",
+      "submitted": false
+     },
+     {
+      "key": "bank",
+      "name": "Bank/settlement details",
+      "submitted": false
+     }
+    ],
+    "active": true,
+    "createdAt": "2026-12-26T13:48:58.595Z",
+    "updatedAt": "2026-12-26T13:48:58.595Z",
+    "id": "6b2fc5ca1f23fafc4565ed84",
+    "plan": "Quarterly"
+   },
+   {
+    "settings": {
+     "invoicePrefix": "INV-",
+     "invoiceFormat": "A5",
+     "gstPct": 3
+    },
+    "code": "VN-1005",
+    "businessName": "Royal Chains Co.",
+    "ownerName": "Imran Khan",
+    "type": "wholesaler",
+    "mobile": "9829000005",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "kyc": "approved",
+    "documents": [
+     {
+      "key": "mobile",
+      "name": "Mobile number",
+      "submitted": true
+     },
+     {
+      "key": "aadhaar",
+      "name": "Aadhaar document",
+      "submitted": true
+     },
+     {
+      "key": "pan",
+      "name": "PAN card",
+      "submitted": true
+     },
+     {
+      "key": "shopPhoto",
+      "name": "Shop photograph & video",
+      "submitted": true
+     },
+     {
+      "key": "gstin",
+      "name": "GSTIN & tax details",
+      "submitted": true
+     },
+     {
+      "key": "bis",
+      "name": "BIS licence (if applicable)",
+      "submitted": false
+     },
+     {
+      "key": "bank",
+      "name": "Bank/settlement details",
+      "submitted": true
+     }
+    ],
+    "active": true,
+    "createdAt": "2026-12-26T13:48:58.596Z",
+    "updatedAt": "2026-12-26T13:48:58.596Z",
+    "id": "6b2fc5ca1f23fafc4565ed85",
+    "plan": "Monthly"
+   },
+   {
+    "settings": {
+     "invoicePrefix": "INV-",
+     "invoiceFormat": "A5",
+     "gstPct": 3
+    },
+    "code": "VN-1006",
+    "businessName": "New Shop",
+    "ownerName": "Asha Patil",
+    "type": "retailer",
+    "mobile": "9876543210",
+    "city": "Pune",
+    "state": "MH",
+    "kyc": "pending",
+    "documents": [
+     {
+      "key": "mobile",
+      "name": "Mobile number",
+      "submitted": false
+     },
+     {
+      "key": "aadhaar",
+      "name": "Aadhaar document",
+      "submitted": false
+     },
+     {
+      "key": "pan",
+      "name": "PAN card",
+      "submitted": false
+     },
+     {
+      "key": "shopPhoto",
+      "name": "Shop photograph & video",
+      "submitted": false
+     },
+     {
+      "key": "gstin",
+      "name": "GSTIN & tax details",
+      "submitted": false
+     },
+     {
+      "key": "bis",
+      "name": "BIS licence (if applicable)",
+      "submitted": false
+     },
+     {
+      "key": "bank",
+      "name": "Bank/settlement details",
+      "submitted": false
+     }
+    ],
+    "active": true,
+    "createdAt": "2026-12-26T13:48:59.085Z",
+    "updatedAt": "2026-12-26T13:48:59.085Z",
+    "id": "6b2fc5cb1f23fafc4565edd2",
+    "plan": "Growth"
+   }
+  ]
+ },
+ "GET /admin/kyc": {
+  "items": [
+   {
+    "settings": {
+     "invoicePrefix": "INV-",
+     "invoiceFormat": "A5",
+     "gstPct": 3
+    },
+    "code": "VN-1002",
+    "businessName": "Meena Jewellers",
+    "ownerName": "Meena Verma",
+    "type": "retailer",
+    "mobile": "9829000002",
+    "city": "Surat",
+    "state": "Gujarat",
+    "kyc": "pending",
+    "documents": [
+     {
+      "key": "mobile",
+      "name": "Mobile number",
+      "submitted": true
+     },
+     {
+      "key": "aadhaar",
+      "name": "Aadhaar document",
+      "submitted": false
+     },
+     {
+      "key": "pan",
+      "name": "PAN card",
+      "submitted": false
+     },
+     {
+      "key": "shopPhoto",
+      "name": "Shop photograph & video",
+      "submitted": false
+     },
+     {
+      "key": "gstin",
+      "name": "GSTIN & tax details",
+      "submitted": false
+     },
+     {
+      "key": "bis",
+      "name": "BIS licence (if applicable)",
+      "submitted": false
+     },
+     {
+      "key": "bank",
+      "name": "Bank/settlement details",
+      "submitted": false
+     }
+    ],
+    "active": true,
+    "createdAt": "2026-12-26T13:48:58.594Z",
+    "updatedAt": "2026-12-26T13:48:58.594Z",
+    "id": "6b2fc5ca1f23fafc4565ed82"
+   },
+   {
+    "settings": {
+     "invoicePrefix": "INV-",
+     "invoiceFormat": "A5",
+     "gstPct": 3
+    },
+    "code": "VN-1004",
+    "businessName": "Anmol Designs",
+    "ownerName": "Pooja Jain",
+    "type": "individual",
+    "mobile": "9829000004",
+    "city": "Indore",
+    "state": "MP",
+    "kyc": "moreInfo",
+    "documents": [
+     {
+      "key": "mobile",
+      "name": "Mobile number",
+      "submitted": true
+     },
+     {
+      "key": "aadhaar",
+      "name": "Aadhaar document",
+      "submitted": false
+     },
+     {
+      "key": "pan",
+      "name": "PAN card",
+      "submitted": false
+     },
+     {
+      "key": "shopPhoto",
+      "name": "Shop photograph & video",
+      "submitted": false
+     },
+     {
+      "key": "gstin",
+      "name": "GSTIN & tax details",
+      "submitted": false
+     },
+     {
+      "key": "bis",
+      "name": "BIS licence (if applicable)",
+      "submitted": false
+     },
+     {
+      "key": "bank",
+      "name": "Bank/settlement details",
+      "submitted": false
+     }
+    ],
+    "active": true,
+    "createdAt": "2026-12-26T13:48:58.595Z",
+    "updatedAt": "2026-12-26T13:48:58.595Z",
+    "id": "6b2fc5ca1f23fafc4565ed84"
+   },
+   {
+    "settings": {
+     "invoicePrefix": "INV-",
+     "invoiceFormat": "A5",
+     "gstPct": 3
+    },
+    "code": "VN-1006",
+    "businessName": "New Shop",
+    "ownerName": "Asha Patil",
+    "type": "retailer",
+    "mobile": "9876543210",
+    "city": "Pune",
+    "state": "MH",
+    "kyc": "pending",
+    "documents": [
+     {
+      "key": "mobile",
+      "name": "Mobile number",
+      "submitted": false
+     },
+     {
+      "key": "aadhaar",
+      "name": "Aadhaar document",
+      "submitted": false
+     },
+     {
+      "key": "pan",
+      "name": "PAN card",
+      "submitted": false
+     },
+     {
+      "key": "shopPhoto",
+      "name": "Shop photograph & video",
+      "submitted": false
+     },
+     {
+      "key": "gstin",
+      "name": "GSTIN & tax details",
+      "submitted": false
+     },
+     {
+      "key": "bis",
+      "name": "BIS licence (if applicable)",
+      "submitted": false
+     },
+     {
+      "key": "bank",
+      "name": "Bank/settlement details",
+      "submitted": false
+     }
+    ],
+    "active": true,
+    "createdAt": "2026-12-26T13:48:59.085Z",
+    "updatedAt": "2026-12-26T13:48:59.085Z",
+    "id": "6b2fc5cb1f23fafc4565edd2"
+   }
+  ]
+ },
+ "GET /admin/categories": {
+  "items": [
+   {
+    "id": "gold_jewellery",
+    "name": "Real Gold Jewellery",
+    "description": "Verified gold, silver & diamond jewellery sellers.",
+    "group": "Shopping",
+    "iconKey": "diamond",
+    "colorValue": 4291404327,
+    "active": true,
+    "subcategories": [
+     "Bangles",
+     "Rings",
+     "Chains",
+     "Earrings",
+     "Necklaces"
+    ]
+   },
+   {
+    "id": "food_delivery",
+    "name": "Food Delivery",
+    "description": "Restaurants and quick grocery delivery.",
+    "group": "Food & Grocery",
+    "iconKey": "food",
+    "colorValue": 4291974443,
+    "active": true,
+    "subcategories": [
+     "Restaurants",
+     "Groceries",
+     "Bakery",
+     "Sweets"
+    ]
+   },
+   {
+    "id": "shopping",
+    "name": "BgKart Shopping",
+    "description": "Multi-vendor online shopping marketplace.",
+    "group": "Shopping",
+    "iconKey": "shopping",
+    "colorValue": 4280246184,
+    "active": true,
+    "subcategories": [
+     "Electronics",
+     "Fashion",
+     "Home",
+     "Beauty",
+     "Toys"
+    ]
+   },
+   {
+    "id": "cab_booking",
+    "name": "Cab Booking",
+    "description": "City rides, outstation and rentals.",
+    "group": "Travel & Tickets",
+    "iconKey": "cab",
+    "colorValue": 4291529236,
+    "active": true,
+    "subcategories": [
+     "Mini",
+     "Sedan",
+     "SUV",
+     "Auto",
+     "Bike"
+    ]
+   },
+   {
+    "id": "delivery_partner",
+    "name": "Delivery Partner",
+    "description": "Onboard riders for parcel and order delivery.",
+    "group": "Food & Grocery",
+    "iconKey": "delivery",
+    "colorValue": 4279139451,
+    "active": true,
+    "subcategories": [
+     "Bike Rider",
+     "Cycle Rider",
+     "Tempo"
+    ]
+   },
+   {
+    "id": "mobile_recharge",
+    "name": "Mobile Recharge",
+    "description": "Prepaid, postpaid, DTH and bill payments.",
+    "group": "Utilities",
+    "iconKey": "recharge",
+    "colorValue": 4285218720,
+    "active": true,
+    "subcategories": [
+     "Prepaid",
+     "Postpaid",
+     "DTH",
+     "Electricity Bill"
+    ]
+   },
+   {
+    "id": "marriage_hall",
+    "name": "Marriage Hall Booking",
+    "description": "Banquet halls, lawns and wedding venues.",
+    "group": "Booking",
+    "iconKey": "hall",
+    "colorValue": 4285143850,
+    "active": true,
+    "subcategories": [
+     "Banquet Hall",
+     "Lawn",
+     "Resort",
+     "Farm House"
+    ]
+   },
+   {
+    "id": "event_organiser",
+    "name": "Event Organiser",
+    "description": "Weddings, birthdays and corporate events.",
+    "group": "Events & Media",
+    "iconKey": "event",
+    "colorValue": 4290136901,
+    "active": true,
+    "subcategories": [
+     "Wedding",
+     "Birthday",
+     "Corporate",
+     "Decoration"
+    ]
+   },
+   {
+    "id": "electrician",
+    "name": "Electrician",
+    "description": "Wiring, fittings and electrical repairs.",
+    "group": "Home Services",
+    "iconKey": "electrician",
+    "colorValue": 4291529236,
+    "active": true,
+    "subcategories": [
+     "Wiring",
+     "Fan / Light",
+     "Inverter",
+     "Switchboard"
+    ]
+   },
+   {
+    "id": "plumber",
+    "name": "Plumber",
+    "description": "Leakage, fittings and bathroom work.",
+    "group": "Home Services",
+    "iconKey": "plumber",
+    "colorValue": 4280246184,
+    "active": true,
+    "subcategories": [
+     "Leakage",
+     "Tap / Fitting",
+     "Water Tank",
+     "Drainage"
+    ]
+   },
+   {
+    "id": "ac_repair",
+    "name": "AC Repairing",
+    "description": "AC service, gas refill and installation.",
+    "group": "Home Services",
+    "iconKey": "ac",
+    "colorValue": 4279139451,
+    "active": true,
+    "subcategories": [
+     "Service",
+     "Gas Refill",
+     "Installation",
+     "Repair"
+    ]
+   },
+   {
+    "id": "photography",
+    "name": "Photography",
+    "description": "Wedding, pre-wedding and product shoots.",
+    "group": "Events & Media",
+    "iconKey": "photo",
+    "colorValue": 4282071867,
+    "active": true,
+    "subcategories": [
+     "Wedding",
+     "Pre-Wedding",
+     "Product",
+     "Portrait"
+    ]
+   },
+   {
+    "id": "videography",
+    "name": "Videography",
+    "description": "Cinematic wedding films and event videos.",
+    "group": "Events & Media",
+    "iconKey": "video",
+    "colorValue": 4285218720,
+    "active": true,
+    "subcategories": [
+     "Wedding Film",
+     "Drone",
+     "Event",
+     "Reels"
+    ]
+   },
+   {
+    "id": "bus_ticket",
+    "name": "Bus Ticket Booking",
+    "description": "Intercity AC / non-AC bus tickets.",
+    "group": "Travel & Tickets",
+    "iconKey": "bus",
+    "colorValue": 4291974443,
+    "active": true,
+    "subcategories": [
+     "AC Sleeper",
+     "Non-AC",
+     "Volvo",
+     "Seater"
+    ]
+   },
+   {
+    "id": "train_ticket",
+    "name": "Train Ticket",
+    "description": "Train ticket booking and PNR status.",
+    "group": "Travel & Tickets",
+    "iconKey": "train",
+    "colorValue": 4280695605,
+    "active": true,
+    "subcategories": [
+     "Sleeper",
+     "3AC",
+     "2AC",
+     "Tatkal"
+    ]
+   },
+   {
+    "id": "salon",
+    "name": "Salon Booking",
+    "description": "Salon, spa and beauty parlour appointments.",
+    "group": "Booking",
+    "iconKey": "salon",
+    "colorValue": 4290136901,
+    "active": true,
+    "subcategories": [
+     "Haircut",
+     "Spa",
+     "Bridal Makeup",
+     "Grooming"
+    ]
+   }
+  ]
+ },
+ "GET /admin/plans": {
+  "items": [
+   {
+    "name": "Starter",
+    "kind": "onboarding",
+    "price": 499,
+    "months": 1,
+    "tagline": "For a single small shop getting started.",
+    "features": [
+     "Billing / POS software",
+     "Inventory & catalogue",
+     "Up to 500 products",
+     "Daily metal rate updates",
+     "Basic sales reports"
+    ],
+    "popular": false,
+    "active": true,
+    "sort": 0,
+    "createdAt": "2026-12-26T13:48:58.589Z",
+    "updatedAt": "2026-12-26T13:48:58.589Z",
+    "id": "6b2fc5ca1f23fafc4565ed79",
+    "subscribers": 0
+   },
+   {
+    "name": "Growth",
+    "kind": "onboarding",
+    "price": 1299,
+    "months": 1,
+    "tagline": "Most popular — sell online + offline.",
+    "features": [
+     "Everything in Starter",
+     "Marketplace listing",
+     "Website builder (multi-page)",
+     "Customer & vendor network",
+     "Cheque & payment tracking",
+     "Unlimited products"
+    ],
+    "popular": true,
+    "active": true,
+    "sort": 1,
+    "createdAt": "2026-12-26T13:48:58.589Z",
+    "updatedAt": "2026-12-26T13:48:58.589Z",
+    "id": "6b2fc5ca1f23fafc4565ed7a",
+    "subscribers": 1
+   },
+   {
+    "name": "Premium",
+    "kind": "onboarding",
+    "price": 2499,
+    "months": 1,
+    "tagline": "For multi-store & growing brands.",
+    "features": [
+     "Everything in Growth",
+     "Custom domain + hosting",
+     "Staff roles & permissions",
+     "Advanced reports & exports",
+     "Marketing campaigns",
+     "Priority support"
+    ],
+    "popular": false,
+    "active": true,
+    "sort": 2,
+    "createdAt": "2026-12-26T13:48:58.590Z",
+    "updatedAt": "2026-12-26T13:48:58.590Z",
+    "id": "6b2fc5ca1f23fafc4565ed7b",
+    "subscribers": 0
+   },
+   {
+    "name": "Monthly",
+    "kind": "duration",
+    "price": 999,
+    "months": 1,
+    "tagline": "",
+    "features": [],
+    "popular": false,
+    "active": true,
+    "sort": 3,
+    "createdAt": "2026-12-26T13:48:58.590Z",
+    "updatedAt": "2026-12-26T13:48:58.590Z",
+    "id": "6b2fc5ca1f23fafc4565ed7c",
+    "subscribers": 2
+   },
+   {
+    "name": "Quarterly",
+    "kind": "duration",
+    "price": 2699,
+    "months": 3,
+    "tagline": "",
+    "features": [],
+    "popular": false,
+    "active": true,
+    "sort": 4,
+    "createdAt": "2026-12-26T13:48:58.591Z",
+    "updatedAt": "2026-12-26T13:48:58.591Z",
+    "id": "6b2fc5ca1f23fafc4565ed7d",
+    "subscribers": 1
+   },
+   {
+    "name": "Half-Yearly",
+    "kind": "duration",
+    "price": 4999,
+    "months": 6,
+    "tagline": "",
+    "features": [],
+    "popular": false,
+    "active": true,
+    "sort": 5,
+    "createdAt": "2026-12-26T13:48:58.591Z",
+    "updatedAt": "2026-12-26T13:48:58.591Z",
+    "id": "6b2fc5ca1f23fafc4565ed7e",
+    "subscribers": 0
+   },
+   {
+    "name": "Annual",
+    "kind": "duration",
+    "price": 8999,
+    "months": 12,
+    "tagline": "",
+    "features": [],
+    "popular": false,
+    "active": true,
+    "sort": 6,
+    "createdAt": "2026-12-26T13:48:58.591Z",
+    "updatedAt": "2026-12-26T13:48:58.591Z",
+    "id": "6b2fc5ca1f23fafc4565ed7f",
+    "subscribers": 1
+   },
+   {
+    "name": "Lifetime",
+    "kind": "duration",
+    "price": 49999,
+    "months": 0,
+    "tagline": "",
+    "features": [],
+    "popular": false,
+    "active": true,
+    "sort": 7,
+    "createdAt": "2026-12-26T13:48:58.592Z",
+    "updatedAt": "2026-12-26T13:48:58.592Z",
+    "id": "6b2fc5ca1f23fafc4565ed80",
+    "subscribers": 1
+   }
+  ],
+  "pendingPayments": [
+   {
+    "vendor": {
+     "code": "VN-1006",
+     "businessName": "New Shop",
+     "id": "6b2fc5cb1f23fafc4565edd2"
+    },
+    "plan": "6b2fc5ca1f23fafc4565ed7a",
+    "planName": "Growth",
+    "amount": 1299,
+    "startsAt": "2026-12-26T13:48:59.087Z",
+    "endsAt": "2027-01-26T13:48:59.087Z",
+    "status": "active",
+    "paymentStatus": "pending",
+    "createdAt": "2026-12-26T13:48:59.088Z",
+    "updatedAt": "2026-12-26T13:48:59.088Z",
+    "id": "6b2fc5cb1f23fafc4565edd4"
+   }
+  ]
+ },
+ "GET /admin/commission": {
+  "items": [
+   {
+    "vendor": {
+     "businessName": "Shree Gold Palace",
+     "id": "6b2fc5ca1f23fafc4565ed81"
+    },
+    "order": "6b2fc5ca1f23fafc4565edbd",
+    "type": "commission",
+    "gmv": 211945,
+    "pct": 2.5,
+    "amount": 5298.63,
+    "status": "pending",
+    "createdAt": "2026-12-26T13:48:58.618Z",
+    "updatedAt": "2026-12-26T13:48:58.618Z",
+    "id": "6b2fc5ca1f23fafc4565edbe"
+   }
+  ],
+  "commissionPct": 2.5,
+  "stats": {
+   "commission": 5298.63,
+   "pending": 5298.63,
+   "refunds": 0
+  }
+ },
+ "GET /admin/revenue": {
+  "stats": {
+   "total": 75492.63,
+   "activeSubscriptions": 6,
+   "expiringSoon": 2
+  },
+  "reports": [
+   {
+    "key": "subscriptions",
+    "title": "Subscription Revenue"
+   },
+   {
+    "key": "commission",
+    "title": "Platform Commission"
+   },
+   {
+    "key": "advertising",
+    "title": "Advertising Income"
+   },
+   {
+    "key": "services",
+    "title": "Digital Services Income"
+   },
+   {
+    "key": "summary",
+    "title": "Admin Revenue Summary"
+   },
+   {
+    "key": "refunds",
+    "title": "Refunds & Adjustments"
+   }
+  ]
+ },
+ "GET /admin/ads": {
+  "items": [
+   {
+    "vendor": {
+     "businessName": "Shree Gold Palace",
+     "id": "6b2fc5ca1f23fafc4565ed81"
+    },
+    "name": "Diwali Coin Offer",
+    "platform": "YouTube",
+    "budget": 12000,
+    "fee": 1200,
+    "spend": 0,
+    "reach": 0,
+    "status": "Awaiting Approval",
+    "createdAt": "2026-12-26T13:48:58.619Z",
+    "updatedAt": "2026-12-26T13:48:58.619Z",
+    "id": "6b2fc5ca1f23fafc4565edc0"
+   },
+   {
+    "vendor": {
+     "businessName": "Meena Jewellers",
+     "id": "6b2fc5ca1f23fafc4565ed82"
+    },
+    "name": "Bridal Showcase",
+    "platform": "Instagram",
+    "budget": 8000,
+    "fee": 800,
+    "spend": 0,
+    "reach": 0,
+    "status": "Submitted",
+    "createdAt": "2026-12-26T13:48:58.619Z",
+    "updatedAt": "2026-12-26T13:48:58.619Z",
+    "id": "6b2fc5ca1f23fafc4565edc1"
+   },
+   {
+    "vendor": {
+     "businessName": "Shree Gold Palace",
+     "id": "6b2fc5ca1f23fafc4565ed81"
+    },
+    "name": "Festive Gold Sale",
+    "platform": "Instagram + Facebook",
+    "budget": 15000,
+    "fee": 1500,
+    "spend": 9000,
+    "reach": 30200,
+    "status": "Active",
+    "createdAt": "2026-12-26T13:48:58.618Z",
+    "updatedAt": "2026-12-26T13:48:58.618Z",
+    "id": "6b2fc5ca1f23fafc4565edbf"
+   }
+  ],
+  "statuses": [
+   "Draft",
+   "Awaiting Approval",
+   "Submitted",
+   "Active",
+   "Paused",
+   "Completed",
+   "Rejected"
+  ]
+ },
+ "GET /admin/services": {
+  "items": [
+   {
+    "vendor": {
+     "businessName": "Shree Gold Palace",
+     "id": "6b2fc5ca1f23fafc4565ed81"
+    },
+    "kind": "Hosting",
+    "name": "Business Hosting (10 GB)",
+    "price": 4100,
+    "status": "Active",
+    "renewsAt": "2027-06-26T13:48:58.619Z",
+    "createdAt": "2026-12-26T13:48:58.620Z",
+    "updatedAt": "2026-12-26T13:48:58.620Z",
+    "id": "6b2fc5ca1f23fafc4565edc3"
+   },
+   {
+    "vendor": {
+     "businessName": "Kalyan Silver House",
+     "id": "6b2fc5ca1f23fafc4565ed83"
+    },
+    "kind": "Email",
+    "name": "Business Email (5 users)",
+    "price": 1499,
+    "status": "Provisioning",
+    "createdAt": "2026-12-26T13:48:58.620Z",
+    "updatedAt": "2026-12-26T13:48:58.620Z",
+    "id": "6b2fc5ca1f23fafc4565edc4"
+   },
+   {
+    "vendor": {
+     "businessName": "Shree Gold Palace",
+     "id": "6b2fc5ca1f23fafc4565ed81"
+    },
+    "kind": "Domain",
+    "name": "shreegoldpalace.in",
+    "price": 899,
+    "status": "Active",
+    "renewsAt": "2027-06-26T13:48:58.619Z",
+    "createdAt": "2026-12-26T13:48:58.619Z",
+    "updatedAt": "2026-12-26T13:48:58.619Z",
+    "id": "6b2fc5ca1f23fafc4565edc2"
+   }
+  ],
+  "statuses": [
+   "Requested",
+   "Provisioning",
+   "Active",
+   "Renew soon",
+   "Expired",
+   "Cancelled"
+  ]
+ },
+ "GET /admin/roles": {
+  "items": [
+   {
+    "key": "superadmin",
+    "name": "Super Admin",
+    "description": "Platform-wide admin with audit logging",
+    "users": 1,
+    "modules": []
+   },
+   {
+    "key": "owner",
+    "name": "Vendor Owner",
+    "description": "Full access to own business and settings",
+    "users": 6,
+    "modules": [
+     {
+      "module": "dashboard",
+      "write": false
+     },
+     {
+      "module": "notifications",
+      "write": true
+     },
+     {
+      "module": "billing",
+      "write": true
+     },
+     {
+      "module": "customers",
+      "write": true
+     },
+     {
+      "module": "payments",
+      "write": true
+     },
+     {
+      "module": "cheques",
+      "write": true
+     },
+     {
+      "module": "barcodes",
+      "write": true
+     },
+     {
+      "module": "rates",
+      "write": true
+     },
+     {
+      "module": "inventory",
+      "write": true
+     },
+     {
+      "module": "products",
+      "write": true
+     },
+     {
+      "module": "network",
+      "write": true
+     },
+     {
+      "module": "marketplace",
+      "write": true
+     },
+     {
+      "module": "orders",
+      "write": true
+     },
+     {
+      "module": "reports",
+      "write": false
+     },
+     {
+      "module": "campaigns",
+      "write": true
+     },
+     {
+      "module": "website",
+      "write": true
+     },
+     {
+      "module": "services",
+      "write": true
+     },
+     {
+      "module": "subscription",
+      "write": true
+     },
+     {
+      "module": "staff",
+      "write": true
+     },
+     {
+      "module": "profile",
+      "write": true
+     },
+     {
+      "module": "settings",
+      "write": true
+     },
+     {
+      "module": "support",
+      "write": true
+     },
+     {
+      "module": "search",
+      "write": false
+     }
+    ]
+   },
+   {
+    "key": "manager",
+    "name": "Manager",
+    "description": "Inventory, orders, customers, billing, reports",
+    "users": 1,
+    "modules": [
+     {
+      "module": "dashboard",
+      "write": false
+     },
+     {
+      "module": "notifications",
+      "write": true
+     },
+     {
+      "module": "billing",
+      "write": true
+     },
+     {
+      "module": "customers",
+      "write": true
+     },
+     {
+      "module": "payments",
+      "write": true
+     },
+     {
+      "module": "cheques",
+      "write": true
+     },
+     {
+      "module": "barcodes",
+      "write": true
+     },
+     {
+      "module": "rates",
+      "write": true
+     },
+     {
+      "module": "inventory",
+      "write": true
+     },
+     {
+      "module": "products",
+      "write": true
+     },
+     {
+      "module": "network",
+      "write": true
+     },
+     {
+      "module": "marketplace",
+      "write": true
+     },
+     {
+      "module": "orders",
+      "write": true
+     },
+     {
+      "module": "reports",
+      "write": false
+     },
+     {
+      "module": "campaigns",
+      "write": true
+     },
+     {
+      "module": "website",
+      "write": true
+     },
+     {
+      "module": "services",
+      "write": false
+     },
+     {
+      "module": "subscription",
+      "write": false
+     },
+     {
+      "module": "staff",
+      "write": false
+     },
+     {
+      "module": "profile",
+      "write": false
+     },
+     {
+      "module": "settings",
+      "write": false
+     },
+     {
+      "module": "support",
+      "write": true
+     },
+     {
+      "module": "search",
+      "write": false
+     }
+    ]
+   },
+   {
+    "key": "cashier",
+    "name": "Cashier",
+    "description": "Billing, customers, payments and cheques",
+    "users": 1,
+    "modules": [
+     {
+      "module": "dashboard",
+      "write": false
+     },
+     {
+      "module": "notifications",
+      "write": true
+     },
+     {
+      "module": "billing",
+      "write": true
+     },
+     {
+      "module": "customers",
+      "write": true
+     },
+     {
+      "module": "payments",
+      "write": true
+     },
+     {
+      "module": "cheques",
+      "write": true
+     },
+     {
+      "module": "rates",
+      "write": false
+     },
+     {
+      "module": "inventory",
+      "write": false
+     },
+     {
+      "module": "products",
+      "write": false
+     },
+     {
+      "module": "profile",
+      "write": false
+     },
+     {
+      "module": "settings",
+      "write": false
+     },
+     {
+      "module": "support",
+      "write": true
+     },
+     {
+      "module": "search",
+      "write": false
+     }
+    ]
+   },
+   {
+    "key": "stock",
+    "name": "Stock Staff",
+    "description": "Stock, products and barcodes only",
+    "users": 1,
+    "modules": [
+     {
+      "module": "dashboard",
+      "write": false
+     },
+     {
+      "module": "notifications",
+      "write": true
+     },
+     {
+      "module": "barcodes",
+      "write": true
+     },
+     {
+      "module": "rates",
+      "write": false
+     },
+     {
+      "module": "inventory",
+      "write": true
+     },
+     {
+      "module": "products",
+      "write": true
+     },
+     {
+      "module": "profile",
+      "write": false
+     },
+     {
+      "module": "settings",
+      "write": false
+     },
+     {
+      "module": "support",
+      "write": true
+     },
+     {
+      "module": "search",
+      "write": false
+     }
+    ]
+   }
+  ]
+ },
+ "GET /admin/tickets": {
+  "items": [
+   {
+    "code": "TKT-204",
+    "vendor": {
+     "businessName": "Shree Gold Palace",
+     "id": "6b2fc5ca1f23fafc4565ed81"
+    },
+    "subject": "Help",
+    "message": "Please call",
+    "status": "Open",
+    "by": "Rakesh Soni",
+    "createdAt": "2026-12-26T13:48:59.164Z",
+    "updatedAt": "2026-12-26T13:48:59.164Z",
+    "id": "6b2fc5cb1f23fafc4565edde"
+   },
+   {
+    "code": "TKT-201",
+    "vendor": {
+     "businessName": "Shree Gold Palace",
+     "id": "6b2fc5ca1f23fafc4565ed81"
+    },
+    "subject": "Invoice print alignment issue",
+    "message": "",
+    "status": "Open",
+    "createdAt": "2026-12-26T13:48:58.621Z",
+    "updatedAt": "2026-12-26T13:48:58.621Z",
+    "id": "6b2fc5ca1f23fafc4565edc5"
+   },
+   {
+    "code": "TKT-202",
+    "vendor": {
+     "businessName": "Meena Jewellers",
+     "id": "6b2fc5ca1f23fafc4565ed82"
+    },
+    "subject": "Unable to add staff account",
+    "message": "",
+    "status": "In Progress",
+    "createdAt": "2026-12-26T13:48:58.621Z",
+    "updatedAt": "2026-12-26T13:48:58.621Z",
+    "id": "6b2fc5ca1f23fafc4565edc6"
+   },
+   {
+    "code": "TKT-203",
+    "vendor": {
+     "businessName": "Kalyan Silver House",
+     "id": "6b2fc5ca1f23fafc4565ed83"
+    },
+    "subject": "Domain renewal query",
+    "message": "",
+    "status": "Resolved",
+    "createdAt": "2026-12-26T13:48:58.621Z",
+    "updatedAt": "2026-12-26T13:48:58.621Z",
+    "id": "6b2fc5ca1f23fafc4565edc7"
+   }
+  ],
+  "statuses": [
+   "Open",
+   "In Progress",
+   "Resolved",
+   "Closed"
+  ]
+ },
+ "GET /admin/announcements": {
+  "items": [
+   {
+    "title": "Hello",
+    "body": "Welcome",
+    "audience": "All vendors",
+    "recipients": 6,
+    "sentAt": "2026-12-26T13:48:59.206Z",
+    "createdAt": "2026-12-26T13:48:59.206Z",
+    "updatedAt": "2026-12-26T13:48:59.206Z",
+    "id": "6b2fc5cb1f23fafc4565ede3"
+   }
+  ]
+ },
+ "GET /admin/audit-logs": {
+  "items": [
+   {
+    "actor": "Platform Admin",
+    "role": "superadmin",
+    "action": "Announcement \"Hello\" sent to 6 vendor(s)",
+    "createdAt": "2026-12-26T13:48:59.218Z",
+    "updatedAt": "2026-12-26T13:48:59.218Z",
+    "id": "6b2fc5cb1f23fafc4565edea"
+   },
+   {
+    "actor": "Rakesh Soni",
+    "role": "owner",
+    "vendor": {
+     "code": "VN-1001",
+     "businessName": "Shree Gold Palace",
+     "id": "6b2fc5ca1f23fafc4565ed81"
+    },
+    "action": "Website \"shree-gold-palace\" published",
+    "createdAt": "2026-12-26T13:48:59.186Z",
+    "updatedAt": "2026-12-26T13:48:59.186Z",
+    "id": "6b2fc5cb1f23fafc4565ede0"
+   },
+   {
+    "actor": "Rakesh Soni",
+    "role": "owner",
+    "vendor": {
+     "code": "VN-1001",
+     "businessName": "Shree Gold Palace",
+     "id": "6b2fc5ca1f23fafc4565ed81"
+    },
+    "action": "Invoice INV-20482 created — ₹118018.69",
+    "createdAt": "2026-12-26T13:48:59.120Z",
+    "updatedAt": "2026-12-26T13:48:59.120Z",
+    "id": "6b2fc5cb1f23fafc4565edd9"
+   },
+   {
+    "actor": "Seed",
+    "role": "system",
+    "action": "Demo data created",
+    "createdAt": "2026-12-26T13:48:58.622Z",
+    "updatedAt": "2026-12-26T13:48:58.622Z",
+    "id": "6b2fc5ca1f23fafc4565edca"
+   }
+  ]
+ },
+ "GET /admin/settings": {
+  "key": "platform",
+  "commissionPct": 2.5,
+  "adFeePct": 10,
+  "integrations": [
+   {
+    "key": "razorpay",
+    "name": "Razorpay",
+    "category": "Payment gateway",
+    "status": "Not configured"
+   },
+   {
+    "key": "whatsapp",
+    "name": "WhatsApp Business API",
+    "category": "Messaging",
+    "status": "Not configured"
+   },
+   {
+    "key": "sms",
+    "name": "DLT SMS Provider",
+    "category": "Messaging (India)",
+    "status": "Not configured"
+   },
+   {
+    "key": "meta",
+    "name": "Meta Ads",
+    "category": "Advertising",
+    "status": "Not configured"
+   },
+   {
+    "key": "google",
+    "name": "Google Ads",
+    "category": "Advertising",
+    "status": "Not configured"
+   },
+   {
+    "key": "domains",
+    "name": "GoDaddy Reseller",
+    "category": "Domain registrar",
+    "status": "Not configured"
+   }
+  ],
+  "createdAt": "2026-12-26T13:48:58.577Z",
+  "updatedAt": "2026-12-26T13:48:58.577Z",
+  "id": "6b2fc5ca1f23fafc4565ed68"
+ },
+ "GET /vendor/customers/statement": {
+  "customer": {
+   "vendor": "6b2fc5ca1f23fafc4565ed81",
+   "code": "CU-5002",
+   "name": "Deepak Malhotra",
+   "mobile": "9910055667",
+   "city": "Delhi",
+   "totalPurchase": 330018.69,
+   "purchases": 2,
+   "outstanding": 113018.69,
+   "advance": 0,
+   "lastPurchase": "2026-12-26T13:48:59.112Z",
+   "createdAt": "2026-12-26T13:48:58.610Z",
+   "updatedAt": "2026-12-26T13:48:59.114Z",
+   "id": "6b2fc5ca1f23fafc4565edaa"
+  },
+  "entries": [
+   {
+    "date": "2026-12-26T13:48:59.115Z",
+    "title": "payment · UPI",
+    "amount": 5000,
+    "kind": "payment"
+   },
+   {
+    "date": "2026-12-26T13:48:59.111Z",
+    "title": "Invoice INV-20482",
+    "amount": 118018.69,
+    "kind": "invoice"
+   },
+   {
+    "date": "2026-12-12T13:48:58.611Z",
+    "title": "payment · Cash",
+    "amount": 30000,
+    "kind": "payment"
+   }
+  ]
+ },
+ "GET /vendor/inventory/movements": {
+  "product": {
+   "vendor": "6b2fc5ca1f23fafc4565ed81",
+   "sku": "BNG-22K-001",
+   "name": "Antique Gold Bangles (Pair)",
+   "category": "Bangles",
+   "metal": "Gold 22K",
+   "grossWeight": 11.2,
+   "netWeight": 10.5,
+   "purity": "916",
+   "quantity": 7,
+   "reserved": 0,
+   "ratePerGram": 9700,
+   "makingChargePct": 12,
+   "status": "active",
+   "createdAt": "2026-12-26T13:48:58.601Z",
+   "updatedAt": "2026-12-26T13:48:59.108Z",
+   "id": "6b2fc5ca1f23fafc4565ed94"
+  },
+  "items": [
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "product": "6b2fc5ca1f23fafc4565ed94",
+    "type": "sale",
+    "qty": -1,
+    "note": "INV-20482",
+    "by": "Rakesh Soni",
+    "createdAt": "2026-12-26T13:48:59.110Z",
+    "updatedAt": "2026-12-26T13:48:59.110Z",
+    "id": "6b2fc5cb1f23fafc4565edd6"
+   },
+   {
+    "vendor": "6b2fc5ca1f23fafc4565ed81",
+    "product": "6b2fc5ca1f23fafc4565ed94",
+    "type": "opening",
+    "qty": 8,
+    "by": "Seed",
+    "createdAt": "2026-12-26T13:48:58.604Z",
+    "updatedAt": "2026-12-26T13:48:58.604Z",
+    "id": "6b2fc5ca1f23fafc4565ed9b"
+   }
+  ]
+ },
+ "VENDOR SESSION": {
+  "user": {
+   "id": "6b2fc5ca1f23fafc4565ed87",
+   "name": "Rakesh Soni",
+   "login": "9829000001",
+   "role": "owner"
+  },
+  "vendor": {
+   "id": "6b2fc5ca1f23fafc4565ed81",
+   "code": "VN-1001",
+   "businessName": "Shree Gold Palace",
+   "kyc": "approved",
+   "plan": "Annual"
+  },
+  "token": "vendor-token"
+ },
+ "ADMIN SESSION": {
+  "user": {
+   "id": "6b2fc5ca1f23fafc4565ed86",
+   "name": "Platform Admin",
+   "login": "admin",
+   "role": "superadmin"
+  },
+  "token": "admin-token"
+ }
+}

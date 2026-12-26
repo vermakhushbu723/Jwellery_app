@@ -3,11 +3,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jewel_platform/data/shop_store.dart';
 import 'package:jewel_platform/features/company/company_profile_screen.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+
+import 'support/fake_api.dart';
 
 void main() {
-  setUp(() {
-    SharedPreferences.setMockInitialValues({});
+  setUp(() async {
+    useFakeApi();
+    await ShopStore.instance.load(force: true);
     ShopStore.instance.clearCart();
     for (final p in ShopStore.instance.wishlist) {
       ShopStore.instance.toggleWishlist(p.id);

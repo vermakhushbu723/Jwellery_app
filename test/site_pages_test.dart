@@ -3,7 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jewel_platform/features/company/company_profile_screen.dart';
 
+import 'support/fake_api.dart';
+
 void main() {
+  setUp(useFakeApi);
+
   testWidgets('Each navbar menu opens its own page', (tester) async {
     tester.view.physicalSize = const Size(2000, 1400);
     tester.view.devicePixelRatio = 1.0;

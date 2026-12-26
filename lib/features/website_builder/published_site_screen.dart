@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/widgets/api_view.dart';
 import 'site_model.dart';
 import 'site_pages/site_shared.dart';
 import 'site_pages/home_page.dart';
@@ -10,11 +11,31 @@ import 'site_pages/gallery_page.dart';
 import 'site_pages/offers_page.dart';
 import 'site_pages/contact_page.dart';
 
-/// The published multi-page jewellery website, rendered inside a browser
-/// frame on the demo domain. The navbar routes between separate page
-/// widgets, and all content is read live from [siteData].
+/// Public page of a vendor's published website (`/site/slug`).
+class PublicSiteScreen extends StatelessWidget {
+  final String slug;
+  const PublicSiteScreen({super.key, required this.slug});
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    body: ApiView(
+      path: '/public/sites/${Uri.encodeComponent(slug)}',
+      builder: (context, json, _) =>
+          PublishedSiteScreen(data: SiteData.fromJson(json)),
+    ),
+  );
+}
+
+/// The multi-page jewellery website for [data]. As a [preview] from the
+/// Website Builder it is framed with a browser bar and a close button.
 class PublishedSiteScreen extends StatefulWidget {
-  const PublishedSiteScreen({super.key});
+  final SiteData data;
+  final bool preview;
+  const PublishedSiteScreen({
+    super.key,
+    required this.data,
+    this.preview = false,
+  });
 
   @override
   State<PublishedSiteScreen> createState() => _PublishedSiteScreenState();
@@ -42,13 +63,13 @@ class _PublishedSiteScreenState extends State<PublishedSiteScreen> {
       case SitePage.collections:
         return SiteCollectionsPage(data: data);
       case SitePage.featured:
-        return SiteFeaturedPage(data: data);
+        return SiteFeaturedPage(data: data, onNavigate: _navigate);
       case SitePage.about:
         return SiteAboutPage(data: data);
       case SitePage.gallery:
         return SiteGalleryPage(data: data);
       case SitePage.offers:
-        return SiteOffersPage(data: data);
+        return SiteOffersPage(data: data, onNavigate: _navigate);
       case SitePage.contact:
         return SiteContactPage(data: data);
     }
@@ -60,15 +81,16 @@ class _PublishedSiteScreenState extends State<PublishedSiteScreen> {
       backgroundColor: const Color(0xFF2B2B2B),
       body: SafeArea(
         child: ListenableBuilder(
-          listenable: siteData,
+          listenable: widget.data,
           builder: (context, _) {
-            final data = siteData;
+            final data = widget.data;
             return Column(
               children: [
-                _BrowserBar(
-                  domain: '${data.demoDomain}/${_page.label.toLowerCase()}',
-                  onClose: () => Navigator.pop(context),
-                ),
+                if (widget.preview)
+                  _BrowserBar(
+                    domain: data.publicUrl,
+                    onClose: () => Navigator.pop(context),
+                  ),
                 Expanded(
                   child: Container(
                     color: Colors.white,

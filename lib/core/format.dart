@@ -22,3 +22,10 @@ class Fmt {
   static String date(DateTime d) => DateFormat('dd MMM yyyy').format(d);
   static String gm(num v) => '${v.toStringAsFixed(2)} g';
 }
+
+/// API timestamps are UTC; the app shows local time.
+extension ApiDate on String {
+  String get asDate => Fmt.date(DateTime.parse(this).toLocal());
+  String get asDateTime =>
+      DateFormat('dd MMM yyyy HH:mm').format(DateTime.parse(this).toLocal());
+}

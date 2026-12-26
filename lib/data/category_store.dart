@@ -1,7 +1,6 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+
+import 'api_client.dart';
 
 /// A business vertical managed by the Super Admin (e.g. Gold Jewellery,
 /// Cab Booking, Plumber). Everything here is data — no code change is needed
@@ -132,14 +131,13 @@ const List<String> kCategoryGroups = [
   'Other',
 ];
 
-/// App-wide store for business categories, persisted locally
-/// (browser localStorage on web). Swap [_load]/[_save] for API calls once
-/// a backend exists — the UI will not need to change.
+/// Business categories, stored on the server. Every change returns the full,
+/// ordered list. Failures throw [ApiException] and leave the list unchanged.
 class CategoryStore extends ChangeNotifier {
   CategoryStore._();
   static final CategoryStore instance = CategoryStore._();
 
-  static const _prefsKey = 'business_categories_v1';
+  static const _path = '/admin/categories';
 
   List<BusinessCategory> _items = [];
   bool _loaded = false;
@@ -147,217 +145,31 @@ class CategoryStore extends ChangeNotifier {
   List<BusinessCategory> get items => List.unmodifiable(_items);
   bool get loaded => _loaded;
 
-  Future<void> load() async {
-    if (_loaded) return;
-    final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString(_prefsKey);
-    if (raw == null) {
-      _items = List.of(_seed);
-    } else {
-      try {
-        _items = (jsonDecode(raw) as List)
-            .map((e) => BusinessCategory.fromJson(e as Map<String, dynamic>))
-            .toList();
-      } catch (_) {
-        _items = List.of(_seed);
-      }
-    }
+  void _use(Json data) {
+    _items = [
+      for (final c in data['items'] as List) BusinessCategory.fromJson(c),
+    ];
     _loaded = true;
     notifyListeners();
   }
 
-  Future<void> _save() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(
-      _prefsKey,
-      jsonEncode(_items.map((e) => e.toJson()).toList()),
-    );
-  }
+  Future<void> load() async => _use(await api.get(_path));
 
   String newId() => 'cat_${DateTime.now().microsecondsSinceEpoch}';
 
-  Future<void> upsert(BusinessCategory c) async {
-    final i = _items.indexWhere((e) => e.id == c.id);
-    if (i == -1) {
-      _items.add(c);
-    } else {
-      _items[i] = c;
-    }
-    notifyListeners();
-    await _save();
-  }
+  Future<void> upsert(BusinessCategory c, {int? index}) async =>
+      _use(await api.put('$_path/${c.id}', {...c.toJson(), 'index': ?index}));
 
-  Future<void> remove(String id) async {
-    _items.removeWhere((e) => e.id == id);
-    notifyListeners();
-    await _save();
-  }
+  Future<void> remove(String id) async => _use(await api.delete('$_path/$id'));
 
   /// Re-inserts a category at [index] (used by "Undo" after delete).
-  Future<void> restore(BusinessCategory c, int index) async {
-    _items.insert(index.clamp(0, _items.length), c);
-    notifyListeners();
-    await _save();
-  }
+  Future<void> restore(BusinessCategory c, int index) =>
+      upsert(c, index: index);
 
   Future<void> toggleActive(String id) async {
-    final i = _items.indexWhere((e) => e.id == id);
-    if (i == -1) return;
-    _items[i] = _items[i].copyWith(active: !_items[i].active);
-    notifyListeners();
-    await _save();
+    final c = _items.where((e) => e.id == id).firstOrNull;
+    if (c != null) await upsert(c.copyWith(active: !c.active));
   }
 
-  Future<void> resetToDefaults() async {
-    _items = List.of(_seed);
-    notifyListeners();
-    await _save();
-  }
-
-  static const List<BusinessCategory> _seed = [
-    BusinessCategory(
-      id: 'gold_jewellery',
-      name: 'Real Gold Jewellery',
-      description: 'Verified gold, silver & diamond jewellery sellers.',
-      group: 'Shopping',
-      iconKey: 'diamond',
-      colorValue: 0xFFC9A227,
-      subcategories: ['Bangles', 'Rings', 'Chains', 'Earrings', 'Necklaces'],
-    ),
-    BusinessCategory(
-      id: 'food_delivery',
-      name: 'Food Delivery',
-      description: 'Restaurants and quick grocery delivery.',
-      group: 'Food & Grocery',
-      iconKey: 'food',
-      colorValue: 0xFFD2552B,
-      subcategories: ['Restaurants', 'Groceries', 'Bakery', 'Sweets'],
-    ),
-    BusinessCategory(
-      id: 'shopping',
-      name: 'BgKart Shopping',
-      description: 'Multi-vendor online shopping marketplace.',
-      group: 'Shopping',
-      iconKey: 'shopping',
-      colorValue: 0xFF1F5FA8,
-      subcategories: ['Electronics', 'Fashion', 'Home', 'Beauty', 'Toys'],
-    ),
-    BusinessCategory(
-      id: 'cab_booking',
-      name: 'Cab Booking',
-      description: 'City rides, outstation and rentals.',
-      group: 'Travel & Tickets',
-      iconKey: 'cab',
-      colorValue: 0xFFCB8A14,
-      subcategories: ['Mini', 'Sedan', 'SUV', 'Auto', 'Bike'],
-    ),
-    BusinessCategory(
-      id: 'delivery_partner',
-      name: 'Delivery Partner',
-      description: 'Onboard riders for parcel and order delivery.',
-      group: 'Food & Grocery',
-      iconKey: 'delivery',
-      colorValue: 0xFF0E7C7B,
-      subcategories: ['Bike Rider', 'Cycle Rider', 'Tempo'],
-    ),
-    BusinessCategory(
-      id: 'mobile_recharge',
-      name: 'Mobile Recharge',
-      description: 'Prepaid, postpaid, DTH and bill payments.',
-      group: 'Utilities',
-      iconKey: 'recharge',
-      colorValue: 0xFF6B3FA0,
-      subcategories: ['Prepaid', 'Postpaid', 'DTH', 'Electricity Bill'],
-    ),
-    BusinessCategory(
-      id: 'marriage_hall',
-      name: 'Marriage Hall Booking',
-      description: 'Banquet halls, lawns and wedding venues.',
-      group: 'Booking',
-      iconKey: 'hall',
-      colorValue: 0xFF6A1B2A,
-      subcategories: ['Banquet Hall', 'Lawn', 'Resort', 'Farm House'],
-    ),
-    BusinessCategory(
-      id: 'event_organiser',
-      name: 'Event Organiser',
-      description: 'Weddings, birthdays and corporate events.',
-      group: 'Events & Media',
-      iconKey: 'event',
-      colorValue: 0xFFB64B45,
-      subcategories: ['Wedding', 'Birthday', 'Corporate', 'Decoration'],
-    ),
-    BusinessCategory(
-      id: 'electrician',
-      name: 'Electrician',
-      description: 'Wiring, fittings and electrical repairs.',
-      group: 'Home Services',
-      iconKey: 'electrician',
-      colorValue: 0xFFCB8A14,
-      subcategories: ['Wiring', 'Fan / Light', 'Inverter', 'Switchboard'],
-    ),
-    BusinessCategory(
-      id: 'plumber',
-      name: 'Plumber',
-      description: 'Leakage, fittings and bathroom work.',
-      group: 'Home Services',
-      iconKey: 'plumber',
-      colorValue: 0xFF1F5FA8,
-      subcategories: ['Leakage', 'Tap / Fitting', 'Water Tank', 'Drainage'],
-    ),
-    BusinessCategory(
-      id: 'ac_repair',
-      name: 'AC Repairing',
-      description: 'AC service, gas refill and installation.',
-      group: 'Home Services',
-      iconKey: 'ac',
-      colorValue: 0xFF0E7C7B,
-      subcategories: ['Service', 'Gas Refill', 'Installation', 'Repair'],
-    ),
-    BusinessCategory(
-      id: 'photography',
-      name: 'Photography',
-      description: 'Wedding, pre-wedding and product shoots.',
-      group: 'Events & Media',
-      iconKey: 'photo',
-      colorValue: 0xFF3B3B3B,
-      subcategories: ['Wedding', 'Pre-Wedding', 'Product', 'Portrait'],
-    ),
-    BusinessCategory(
-      id: 'videography',
-      name: 'Videography',
-      description: 'Cinematic wedding films and event videos.',
-      group: 'Events & Media',
-      iconKey: 'video',
-      colorValue: 0xFF6B3FA0,
-      subcategories: ['Wedding Film', 'Drone', 'Event', 'Reels'],
-    ),
-    BusinessCategory(
-      id: 'bus_ticket',
-      name: 'Bus Ticket Booking',
-      description: 'Intercity AC / non-AC bus tickets.',
-      group: 'Travel & Tickets',
-      iconKey: 'bus',
-      colorValue: 0xFFD2552B,
-      subcategories: ['AC Sleeper', 'Non-AC', 'Volvo', 'Seater'],
-    ),
-    BusinessCategory(
-      id: 'train_ticket',
-      name: 'Train Ticket',
-      description: 'Train ticket booking and PNR status.',
-      group: 'Travel & Tickets',
-      iconKey: 'train',
-      colorValue: 0xFF263B35,
-      subcategories: ['Sleeper', '3AC', '2AC', 'Tatkal'],
-    ),
-    BusinessCategory(
-      id: 'salon',
-      name: 'Salon Booking',
-      description: 'Salon, spa and beauty parlour appointments.',
-      group: 'Booking',
-      iconKey: 'salon',
-      colorValue: 0xFFB64B45,
-      subcategories: ['Haircut', 'Spa', 'Bridal Makeup', 'Grooming'],
-    ),
-  ];
+  Future<void> resetToDefaults() async => _use(await api.post('$_path/reset'));
 }

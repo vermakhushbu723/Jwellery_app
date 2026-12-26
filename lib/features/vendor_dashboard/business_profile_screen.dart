@@ -1,84 +1,130 @@
 import 'package:flutter/material.dart';
 
+import '../../core/status.dart';
+import '../../core/widgets/api_view.dart';
 import '../../core/widgets/feature_page.dart';
+import '../../core/widgets/form_dialog.dart';
 import '../../core/widgets/stat_card.dart';
+import '../../data/api_client.dart';
 import '../../theme/app_colors.dart';
 
 /// Business Profile, KYC & Verification — vendor view (PRD §2).
 class BusinessProfileScreen extends StatelessWidget {
   const BusinessProfileScreen({super.key});
 
-  static const _docs = [
-    ('Mobile (OTP verified)', true),
-    ('Aadhaar document', true),
-    ('PAN card', true),
-    ('Shop photograph & video', true),
-    ('GSTIN & tax details', true),
-    ('BIS licence (if applicable)', false),
-    ('Bank/settlement details', true),
-  ];
-
   @override
   Widget build(BuildContext context) {
-    return FeaturePage(
-      title: 'Business Profile & KYC',
-      subtitle: 'Your verification status and uploaded documents.',
-      icon: Icons.verified_user_rounded,
-      accent: AppColors.darkGreen,
-      stats: const [
-        StatCard(
-          label: 'KYC Status',
-          value: 'Approved',
-          icon: Icons.check_circle_rounded,
+    return ApiView(
+      path: '/vendor/profile',
+      builder: (context, data, page) {
+        return FeaturePage(
+          title: 'Business Profile & KYC',
+          subtitle: 'Your verification status and uploaded documents.',
+          icon: Icons.verified_user_rounded,
           accent: AppColors.darkGreen,
-        ),
-        StatCard(
-          label: 'Business Type',
-          value: 'Wholesaler',
-          icon: Icons.storefront_rounded,
-        ),
-        StatCard(
-          label: 'Vendor ID',
-          value: 'VN-1001',
-          icon: Icons.tag_rounded,
-          accent: AppColors.burgundy,
-        ),
-      ],
-      capabilities: const [
-        'Mobile OTP verification; optional alternate mobile',
-        'Business name, owner, email, type, address, city, state, PIN, GPS',
-        'Documents encrypted, private and access-controlled',
-        'Admin review: Pending, Approved, Rejected, More Info Required',
-        'Consent, audit logs and retention/deletion rules',
-      ],
-      body: Panel(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SectionHeader('Document Checklist'),
-            for (final d in _docs)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 7),
-                child: Row(
-                  children: [
-                    Icon(
-                      d.$2 ? Icons.check_circle : Icons.radio_button_unchecked,
-                      color: d.$2 ? AppColors.darkGreen : AppColors.inkSoft,
-                      size: 20,
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(child: Text(d.$1)),
-                    const Icon(
-                      Icons.lock_outline,
-                      size: 14,
-                      color: AppColors.inkSoft,
-                    ),
-                  ],
-                ),
+          primaryAction: 'Edit Profile',
+          onPrimary: () => page.form(
+            title: 'Edit business profile',
+            fields: [
+              FormFieldSpec.text(
+                'businessName',
+                'Business name',
+                initial: data['businessName'],
               ),
+              FormFieldSpec.text(
+                'ownerName',
+                'Owner name',
+                initial: data['ownerName'],
+              ),
+              FormFieldSpec.pick('type', 'Business type', const {
+                'wholesaler': 'Wholesaler',
+                'retailer': 'Retailer',
+                'individual': 'Individual',
+              }, initial: data['type']),
+              FormFieldSpec.text(
+                'email',
+                'Email',
+                initial: data['email'],
+                required: false,
+              ),
+              FormFieldSpec.text(
+                'address',
+                'Address',
+                initial: data['address'],
+                required: false,
+                lines: 2,
+              ),
+              FormFieldSpec.text('city', 'City', initial: data['city']),
+              FormFieldSpec.text('state', 'State', initial: data['state']),
+              FormFieldSpec.text(
+                'pin',
+                'PIN code',
+                initial: data['pin'],
+                required: false,
+              ),
+            ],
+            onSubmit: (v) => api.patch('/vendor/profile', v),
+            done: 'Profile updated.',
+          ),
+          stats: [
+            StatCard(
+              label: 'KYC Status',
+              value: statusLabel(data['kyc']),
+              icon: Icons.verified_user_rounded,
+              accent: statusColor(data['kyc']),
+              sub: (data['kycNote'] ?? '') == '' ? null : data['kycNote'],
+            ),
+            StatCard(
+              label: 'Business Type',
+              value: statusLabel(data['type']),
+              icon: Icons.storefront_rounded,
+            ),
+            StatCard(
+              label: 'Vendor ID',
+              value: data['code'],
+              icon: Icons.tag_rounded,
+              accent: AppColors.burgundy,
+            ),
           ],
-        ),
-      ),
+          capabilities: const [
+            'Mobile OTP verification; optional alternate mobile',
+            'Business name, owner, email, type, address, city, state, PIN, GPS',
+            'Documents encrypted, private and access-controlled',
+            'Admin review: Pending, Approved, Rejected, More Info Required',
+            'Consent, audit logs and retention/deletion rules',
+          ],
+          body: RecordList(
+            title: 'Document Checklist',
+            accent: AppColors.darkGreen,
+            rows: [
+              for (final d in data['documents'] as List)
+                RecordRow(
+                  d['name'],
+                  '',
+                  icon: d['submitted']
+                      ? Icons.check_circle
+                      : Icons.radio_button_unchecked,
+                  status: StatusPill(
+                    d['submitted'] ? 'Submitted' : 'Not submitted',
+                    d['submitted'] ? AppColors.darkGreen : AppColors.inkSoft,
+                  ),
+                  actions: {
+                    if (data['kyc'] != 'approved')
+                      d['submitted']
+                          ? 'Mark not submitted'
+                          : 'Mark submitted': () => page.run(
+                        () => api.patch(
+                          '/vendor/profile/documents/${d['key']}',
+                          {'submitted': !d['submitted']},
+                        ),
+                        done: 'Checklist updated.',
+                      ),
+                  },
+                ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

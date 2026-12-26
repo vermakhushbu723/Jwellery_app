@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/widgets/feature_page.dart';
+import '../../core/widgets/report_dialog.dart';
 import '../../core/widgets/stat_card.dart';
 import '../../theme/app_colors.dart';
 
@@ -9,14 +10,18 @@ class ReportsScreen extends StatelessWidget {
   const ReportsScreen({super.key});
 
   static const _reports = [
-    ('Daily Sales Report', Icons.today_rounded),
-    ('Purchase Report', Icons.shopping_bag_rounded),
-    ('Cash & Bank Book', Icons.account_balance_rounded),
-    ('Customer Outstanding', Icons.person_search_rounded),
-    ('Vendor Payables', Icons.request_quote_rounded),
-    ('Stock Report', Icons.inventory_rounded),
-    ('Profit / Margin Report', Icons.trending_up_rounded),
-    ('Cheque Report', Icons.receipt_long_rounded),
+    ('Daily Sales Report', Icons.today_rounded, 'daily-sales'),
+    ('Purchase Report', Icons.shopping_bag_rounded, 'purchases'),
+    ('Cash & Bank Book', Icons.account_balance_rounded, 'cash-bank'),
+    (
+      'Customer Outstanding',
+      Icons.person_search_rounded,
+      'customer-outstanding',
+    ),
+    ('Vendor Payables', Icons.request_quote_rounded, 'vendor-payables'),
+    ('Stock Report', Icons.inventory_rounded, 'stock'),
+    ('Profit / Margin Report', Icons.trending_up_rounded, 'margin'),
+    ('Cheque Report', Icons.receipt_long_rounded, 'cheques'),
   ];
 
   @override
@@ -63,8 +68,12 @@ class ReportsScreen extends StatelessWidget {
                             fontSize: 14,
                           ),
                         ),
-                        trailing: const Icon(Icons.download_rounded, size: 18),
-                        onTap: () {},
+                        trailing: const Icon(
+                          Icons.open_in_new_rounded,
+                          size: 18,
+                        ),
+                        onTap: () =>
+                            showReport(context, '/vendor/reports/${r.$3}'),
                       ),
                   ],
                 );

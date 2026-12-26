@@ -6,9 +6,14 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../theme/storefront_colors.dart';
 import '../../core/app_images.dart';
 import '../../core/format.dart';
+import '../../core/widgets/api_view.dart';
+import '../../data/api_client.dart';
+import '../../data/plan_store.dart';
 import '../../data/shop_store.dart';
+import '../../data/session_store.dart';
 import '../../shell/app_shell.dart';
 import '../subscription/subscription_onboarding_screen.dart';
+import '../vendor_dashboard/vendor_login_screen.dart';
 
 part 'shop_sections.dart';
 
@@ -57,6 +62,7 @@ class _CompanyProfileScreenState extends State<CompanyProfileScreen> {
   void initState() {
     super.initState();
     ShopStore.instance.load();
+    if (widget.page == SitePage.pricing) PlanStore.instance.load();
   }
 
   /// Opens [p] as its own page (or scrolls to top if already there).
@@ -82,9 +88,15 @@ class _CompanyProfileScreenState extends State<CompanyProfileScreen> {
     );
   }
 
-  void _vendorLogin() {
+  Future<void> _vendorLogin() async {
+    await SessionStore.vendor.load();
+    if (!mounted) return;
     Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const AppShell(area: AppArea.vendor)),
+      MaterialPageRoute(
+        builder: (_) => SessionStore.vendor.signedIn
+            ? const AppShell(area: AppArea.vendor)
+            : const VendorLoginScreen(),
+      ),
     );
   }
 
@@ -1438,126 +1450,141 @@ class _PricingSection extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 28),
-          _CardGrid(
-            cols: cols,
-            count: kOnboardingPlans.length,
-            builder: (context, i) {
-              final p = kOnboardingPlans[i];
-              return _SfCard(
-                padding: const EdgeInsets.all(24),
-                border: p.popular ? SfColors.gold : SfColors.line,
-                borderWidth: p.popular ? 2 : 1,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
+          ListenableBuilder(
+            listenable: PlanStore.instance,
+            builder: (context, _) {
+              final plans = PlanStore.instance.plans;
+              final error = PlanStore.instance.error;
+              if (plans.isEmpty) {
+                return error == null
+                    ? const Center(child: CircularProgressIndicator())
+                    : ErrorRetry(
+                        message: error,
+                        onRetry: PlanStore.instance.load,
+                      );
+              }
+              return _CardGrid(
+                cols: cols,
+                count: plans.length,
+                builder: (context, i) {
+                  final p = plans[i];
+                  return _SfCard(
+                    padding: const EdgeInsets.all(24),
+                    border: p.popular ? SfColors.gold : SfColors.line,
+                    borderWidth: p.popular ? 2 : 1,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(
-                          child: Text(
-                            p.name,
-                            style: GoogleFonts.playfairDisplay(
-                              color: SfColors.ink,
-                              fontSize: 20,
-                              fontWeight: FontWeight.w700,
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                p.name,
+                                style: GoogleFonts.playfairDisplay(
+                                  color: SfColors.ink,
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
                             ),
-                          ),
+                            if (p.popular)
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 3,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: SfColors.gold,
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: const Text(
+                                  'POPULAR',
+                                  style: TextStyle(
+                                    color: SfColors.burgundyDark,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ),
+                          ],
                         ),
-                        if (p.popular)
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 3,
-                            ),
-                            decoration: BoxDecoration(
-                              color: SfColors.gold,
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: const Text(
-                              'POPULAR',
-                              style: TextStyle(
-                                color: SfColors.burgundyDark,
-                                fontSize: 10,
+                        const SizedBox(height: 8),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.baseline,
+                          textBaseline: TextBaseline.alphabetic,
+                          children: [
+                            Text(
+                              p.price,
+                              style: const TextStyle(
+                                color: SfColors.burgundy,
+                                fontSize: 26,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.baseline,
-                      textBaseline: TextBaseline.alphabetic,
-                      children: [
-                        Text(
-                          p.price,
-                          style: const TextStyle(
-                            color: SfColors.burgundy,
-                            fontSize: 26,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        Text(
-                          p.period,
-                          style: const TextStyle(
-                            color: SfColors.inkSoft,
-                            fontSize: 13,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const Divider(height: 22, color: SfColors.line),
-                    Column(
-                      children: [
-                        for (final f in p.features)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 8),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Icon(
-                                  Icons.check_rounded,
-                                  color: SfColors.darkGreen,
-                                  size: 16,
-                                ),
-                                const SizedBox(width: 8),
-                                Expanded(
-                                  child: Text(
-                                    f,
-                                    style: const TextStyle(
-                                      color: SfColors.ink,
-                                      fontSize: 12.5,
-                                      height: 1.35,
-                                    ),
-                                  ),
-                                ),
-                              ],
+                            Text(
+                              p.period,
+                              style: const TextStyle(
+                                color: SfColors.inkSoft,
+                                fontSize: 13,
+                              ),
                             ),
+                          ],
+                        ),
+                        const Divider(height: 22, color: SfColors.line),
+                        Column(
+                          children: [
+                            for (final f in p.features)
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 8),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    const Icon(
+                                      Icons.check_rounded,
+                                      color: SfColors.darkGreen,
+                                      size: 16,
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: Text(
+                                        f,
+                                        style: const TextStyle(
+                                          color: SfColors.ink,
+                                          fontSize: 12.5,
+                                          height: 1.35,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                          ],
+                        ),
+                        const Spacer(),
+                        const SizedBox(height: 14),
+                        SizedBox(
+                          width: double.infinity,
+                          child: FilledButton(
+                            style: FilledButton.styleFrom(
+                              backgroundColor: p.popular
+                                  ? SfColors.burgundy
+                                  : SfColors.surface,
+                              foregroundColor: p.popular
+                                  ? Colors.white
+                                  : SfColors.burgundy,
+                              side: p.popular
+                                  ? null
+                                  : const BorderSide(color: SfColors.burgundy),
+                              padding: const EdgeInsets.symmetric(vertical: 13),
+                            ),
+                            onPressed: () => onChoose(i),
+                            child: const Text('Choose plan'),
                           ),
+                        ),
                       ],
                     ),
-                    const Spacer(),
-                    const SizedBox(height: 14),
-                    SizedBox(
-                      width: double.infinity,
-                      child: FilledButton(
-                        style: FilledButton.styleFrom(
-                          backgroundColor: p.popular
-                              ? SfColors.burgundy
-                              : SfColors.surface,
-                          foregroundColor: p.popular
-                              ? Colors.white
-                              : SfColors.burgundy,
-                          side: p.popular
-                              ? null
-                              : const BorderSide(color: SfColors.burgundy),
-                          padding: const EdgeInsets.symmetric(vertical: 13),
-                        ),
-                        onPressed: () => onChoose(i),
-                        child: const Text('Choose plan'),
-                      ),
-                    ),
-                  ],
-                ),
+                  );
+                },
               );
             },
           ),

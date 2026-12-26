@@ -7,7 +7,12 @@ import 'site_shared.dart';
 /// Offers page — promotional banner plus testimonials.
 class SiteOffersPage extends StatelessWidget {
   final SiteData data;
-  const SiteOffersPage({super.key, required this.data});
+  final ValueChanged<SitePage> onNavigate;
+  const SiteOffersPage({
+    super.key,
+    required this.data,
+    required this.onNavigate,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +57,7 @@ class SiteOffersPage extends StatelessWidget {
               ),
               const SizedBox(height: 22),
               ElevatedButton(
-                onPressed: () {},
+                onPressed: () => onNavigate(SitePage.contact),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: data.accent,
                   foregroundColor: AppColors.burgundyDark,
@@ -69,61 +74,62 @@ class SiteOffersPage extends StatelessWidget {
             ],
           ),
         ),
-        SiteSection(
-          eyebrow: 'What customers say',
-          title: 'Loved by Thousands',
-          accent: data.accent,
-          bg: AppColors.ivory,
-          child: Wrap(
-            spacing: 20,
-            runSpacing: 20,
-            alignment: WrapAlignment.center,
-            children: [
-              for (final t in data.testimonials)
-                Container(
-                  width: 300,
-                  padding: const EdgeInsets.all(22),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppColors.line),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: List.generate(
-                          5,
-                          (_) => Icon(
-                            Icons.star_rounded,
-                            color: data.accent,
-                            size: 18,
+        if (data.testimonials.isNotEmpty)
+          SiteSection(
+            eyebrow: 'What customers say',
+            title: 'Loved by Thousands',
+            accent: data.accent,
+            bg: AppColors.ivory,
+            child: Wrap(
+              spacing: 20,
+              runSpacing: 20,
+              alignment: WrapAlignment.center,
+              children: [
+                for (final t in data.testimonials)
+                  Container(
+                    width: 300,
+                    padding: const EdgeInsets.all(22),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: AppColors.line),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: List.generate(
+                            5,
+                            (_) => Icon(
+                              Icons.star_rounded,
+                              color: data.accent,
+                              size: 18,
+                            ),
                           ),
                         ),
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        '“${t.text}”',
-                        style: const TextStyle(
-                          height: 1.5,
-                          color: AppColors.ink,
-                          fontSize: 14,
+                        const SizedBox(height: 12),
+                        Text(
+                          '“${t.text}”',
+                          style: const TextStyle(
+                            height: 1.5,
+                            color: AppColors.ink,
+                            fontSize: 14,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        '— ${t.name}',
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.burgundy,
+                        const SizedBox(height: 12),
+                        Text(
+                          '— ${t.name}',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.burgundy,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
-        ),
       ],
     );
   }

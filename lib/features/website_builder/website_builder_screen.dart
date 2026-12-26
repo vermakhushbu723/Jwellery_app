@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
 
+import '../../core/format.dart';
+import '../../core/widgets/api_view.dart';
+import '../../core/widgets/feature_page.dart';
 import '../../core/widgets/stat_card.dart';
+import '../../data/api_client.dart';
+import '../../shell/shell_scope.dart';
 import '../../theme/app_colors.dart';
 import 'site_model.dart';
 import 'published_site_screen.dart';
 
 /// Website Builder — a dynamic editor. All content (business name, headings,
-/// featured products with prices, offer, contact, accent colour) is editable
-/// locally and drives the published multi-page website.
+/// featured products with prices, offer, contact, accent colour) is saved as
+/// a draft; publishing makes it visible at `/site/slug`.
 class WebsiteBuilderScreen extends StatefulWidget {
   const WebsiteBuilderScreen({super.key});
 
@@ -16,7 +21,25 @@ class WebsiteBuilderScreen extends StatefulWidget {
 }
 
 class _WebsiteBuilderScreenState extends State<WebsiteBuilderScreen> {
-  SiteData get d => siteData;
+  SiteData? _site;
+  SiteData get d => _site!;
+  bool _busy = false;
+
+  Future<void> _save(ApiViewState page, {required bool publish}) async {
+    setState(() => _busy = true);
+    try {
+      await api.put('/vendor/website', d.toJson());
+      if (publish) await api.post('/vendor/website/publish');
+      page.message(
+        publish ? 'Website published at ${d.publicUrl}' : 'Draft saved.',
+      );
+      await page.reload();
+    } on ApiException catch (e) {
+      page.message(e.message);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
 
   static const _accents = [
     AppColors.gold,
@@ -27,7 +50,16 @@ class _WebsiteBuilderScreenState extends State<WebsiteBuilderScreen> {
   void _refresh() => setState(() => d.touch());
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ApiView(
+    path: '/vendor/website',
+    builder: (context, data, page) {
+      // Loaded once: a refresh must not overwrite what is being typed.
+      _site ??= SiteData.fromJson(data);
+      return _editor(context, data, page);
+    },
+  );
+
+  Widget _editor(BuildContext context, Json data, ApiViewState page) {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Column(
@@ -67,7 +99,9 @@ class _WebsiteBuilderScreenState extends State<WebsiteBuilderScreen> {
                           const SizedBox(width: 6),
                           Flexible(
                             child: Text(
-                              d.demoDomain,
+                              data['publishedAt'] == null
+                                  ? 'Not published yet'
+                                  : '${d.publicUrl} · published ${(data['publishedAt'] as String).asDate}',
                               style: const TextStyle(
                                 color: Colors.white70,
                                 fontSize: 13,
@@ -82,7 +116,8 @@ class _WebsiteBuilderScreenState extends State<WebsiteBuilderScreen> {
                 ElevatedButton.icon(
                   onPressed: () => Navigator.of(context).push(
                     MaterialPageRoute(
-                      builder: (_) => const PublishedSiteScreen(),
+                      builder: (_) =>
+                          PublishedSiteScreen(data: d, preview: true),
                     ),
                   ),
                   style: ElevatedButton.styleFrom(
@@ -90,7 +125,7 @@ class _WebsiteBuilderScreenState extends State<WebsiteBuilderScreen> {
                     foregroundColor: AppColors.burgundyDark,
                   ),
                   icon: const Icon(Icons.open_in_new_rounded, size: 18),
-                  label: const Text('Visit Live Site'),
+                  label: const Text('Preview'),
                 ),
               ],
             ),
@@ -167,6 +202,7 @@ class _WebsiteBuilderScreenState extends State<WebsiteBuilderScreen> {
           _Group('Featured Products', [
             for (final f in d.featured)
               _ProductEditor(
+                key: ObjectKey(f),
                 item: f,
                 onChanged: _refresh,
                 onRemove: () {
@@ -229,24 +265,42 @@ class _WebsiteBuilderScreenState extends State<WebsiteBuilderScreen> {
           ]),
 
           const SizedBox(height: 10),
-          Row(
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
             children: [
               ElevatedButton.icon(
-                onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Website published to demo domain.'),
-                  ),
-                ),
+                onPressed: _busy ? null : () => _save(page, publish: true),
                 icon: const Icon(Icons.publish_rounded, size: 18),
                 label: const Text('Publish Website'),
               ),
-              const SizedBox(width: 12),
               OutlinedButton.icon(
-                onPressed: () {},
+                onPressed: _busy ? null : () => _save(page, publish: false),
+                icon: const Icon(Icons.save_rounded, size: 18),
+                label: const Text('Save Draft'),
+              ),
+              OutlinedButton.icon(
+                onPressed: () => ShellScope.open(context, 'Domain & Hosting'),
                 icon: const Icon(Icons.language_rounded, size: 18),
                 label: const Text('Buy Custom Domain & Hosting'),
               ),
             ],
+          ),
+          const SizedBox(height: 24),
+          ApiView(
+            path: '/vendor/website/enquiries',
+            builder: (context, data, _) => RecordList(
+              title: 'Website Enquiries',
+              emptyText: 'No enquiries yet.',
+              rows: [
+                for (final e in data['items'] as List)
+                  RecordRow(
+                    '${e['name']} · ${e['mobile']}',
+                    '${e['message']}\n${(e['createdAt'] as String).asDateTime}',
+                    icon: Icons.chat_rounded,
+                  ),
+              ],
+            ),
           ),
         ],
       ),
@@ -297,6 +351,7 @@ class _ProductEditor extends StatelessWidget {
   final VoidCallback onChanged;
   final VoidCallback onRemove;
   const _ProductEditor({
+    super.key,
     required this.item,
     required this.onChanged,
     required this.onRemove,

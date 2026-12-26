@@ -68,6 +68,36 @@ void _toggleWish(BuildContext context, ShopProduct p) {
 // Small building blocks
 // ---------------------------------------------------------------------------
 
+/// Photo bundled with the app, or a vendor's https:// link.
+class _ProductImage extends StatelessWidget {
+  final String image;
+  const _ProductImage(this.image);
+
+  @override
+  Widget build(BuildContext context) => image.startsWith('https://')
+      ? Image.network(
+          image,
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => const Center(
+            child: Icon(Icons.diamond_outlined, color: SfColors.gold),
+          ),
+        )
+      : Image.asset(image, fit: BoxFit.cover);
+}
+
+/// Catalogue loading / failed state shared by shop, wishlist and cart.
+class _ShopStatus extends StatelessWidget {
+  const _ShopStatus();
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 48),
+    child: _shop.error == null
+        ? const Center(child: CircularProgressIndicator())
+        : ErrorRetry(message: _shop.error!, onRetry: _shop.load),
+  );
+}
+
 class _CountBadge extends StatelessWidget {
   final int count;
   final Widget child;
@@ -389,7 +419,7 @@ class _ProductCardState extends State<_ProductCard> {
                             child: AnimatedScale(
                               scale: _hover ? 1.05 : 1,
                               duration: const Duration(milliseconds: 300),
-                              child: Image.asset(p.image, fit: BoxFit.cover),
+                              child: _ProductImage(p.image),
                             ),
                           ),
                         ),
@@ -632,10 +662,7 @@ class _QuickViewState extends State<_QuickView> {
     final wide = MediaQuery.sizeOf(context).width >= 760;
     final image = ClipRRect(
       borderRadius: BorderRadius.circular(20),
-      child: AspectRatio(
-        aspectRatio: 1,
-        child: Image.asset(p.image, fit: BoxFit.cover),
-      ),
+      child: AspectRatio(aspectRatio: 1, child: _ProductImage(p.image)),
     );
     final details = ListenableBuilder(
       listenable: _shop,
@@ -866,7 +893,10 @@ class _ShopSectionState extends State<_ShopSection> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      ListenableBuilder(listenable: _shop, builder: _content);
+
+  Widget _content(BuildContext context, Widget? _) {
     final teaser = widget.limit != null;
     final items = teaser
         ? ShopStore.products.take(widget.limit!).toList()
@@ -908,7 +938,9 @@ class _ShopSectionState extends State<_ShopSection> {
           else
             _filters(items.length),
           const SizedBox(height: 28),
-          if (items.isEmpty)
+          if (!_shop.loaded)
+            const _ShopStatus()
+          else if (items.isEmpty)
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 48),
               child: Center(
@@ -1065,6 +1097,7 @@ class _WishlistSection extends StatelessWidget {
       child: ListenableBuilder(
         listenable: _shop,
         builder: (context, _) {
+          if (!_shop.loaded) return const _ShopStatus();
           final items = _shop.wishlist;
           if (items.isEmpty) {
             return _EmptyState(
@@ -1166,6 +1199,7 @@ class _CartSection extends StatelessWidget {
       child: ListenableBuilder(
         listenable: _shop,
         builder: (context, _) {
+          if (!_shop.loaded) return const _ShopStatus();
           final lines = _shop.cartLines;
           if (lines.isEmpty) {
             return _EmptyState(
@@ -1216,11 +1250,10 @@ class _CartLine extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(16),
-            child: Image.asset(
-              p.image,
+            child: SizedBox(
               width: size,
               height: size,
-              fit: BoxFit.cover,
+              child: _ProductImage(p.image),
             ),
           ),
           const SizedBox(width: 16),
@@ -1420,7 +1453,7 @@ class _OrderSummary extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------
-// CHECKOUT (demo — no real payment)
+// CHECKOUT (the order is saved; no online payment is taken yet)
 // ---------------------------------------------------------------------------
 class _CheckoutDialog extends StatefulWidget {
   const _CheckoutDialog();
@@ -1433,6 +1466,20 @@ class _CheckoutDialogState extends State<_CheckoutDialog> {
   final _form = GlobalKey<FormState>();
   String _pay = 'UPI';
   String? _orderId;
+  String? _error;
+  bool _busy = false;
+  final _name = TextEditingController();
+  final _mobile = TextEditingController();
+  final _address = TextEditingController();
+  final _pin = TextEditingController();
+
+  @override
+  void dispose() {
+    for (final c in [_name, _mobile, _address, _pin]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
 
   InputDecoration _dec(String label, IconData icon) => InputDecoration(
     labelText: label,
@@ -1452,11 +1499,26 @@ class _CheckoutDialogState extends State<_CheckoutDialog> {
   String? _required(String? v) =>
       (v == null || v.trim().isEmpty) ? 'Required' : null;
 
-  void _place() {
-    if (!_form.currentState!.validate()) return;
-    final id = 'JP${DateTime.now().millisecondsSinceEpoch % 1000000}';
-    _shop.clearCart();
-    setState(() => _orderId = id);
+  Future<void> _place() async {
+    if (_busy || !_form.currentState!.validate()) return;
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      final id = await _shop.checkout({
+        'name': _name.text,
+        'mobile': _mobile.text,
+        'address': _address.text,
+        'pin': _pin.text,
+        'paymentMethod': _pay,
+      });
+      if (mounted) setState(() => _orderId = id);
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   @override
@@ -1500,7 +1562,8 @@ class _CheckoutDialogState extends State<_CheckoutDialog> {
       ),
       const SizedBox(height: 6),
       Text(
-        'Order ID $_orderId · The vendor will confirm shortly.',
+        'Order ID $_orderId · The vendor will confirm shortly.'
+        '${_pay == 'Cash on Delivery' ? '' : ' Payment ($_pay) will be collected on confirmation.'}',
         textAlign: TextAlign.center,
         style: const TextStyle(color: SfColors.inkSoft),
       ),
@@ -1539,11 +1602,13 @@ class _CheckoutDialogState extends State<_CheckoutDialog> {
         ),
         const SizedBox(height: 12),
         TextFormField(
+          controller: _name,
           decoration: _dec('Full name', Icons.person_outline),
           validator: _required,
         ),
         const SizedBox(height: 12),
         TextFormField(
+          controller: _mobile,
           decoration: _dec('Mobile number', Icons.phone_outlined),
           keyboardType: TextInputType.phone,
           validator: (v) =>
@@ -1553,12 +1618,14 @@ class _CheckoutDialogState extends State<_CheckoutDialog> {
         ),
         const SizedBox(height: 12),
         TextFormField(
+          controller: _address,
           decoration: _dec('Delivery address', Icons.home_outlined),
           maxLines: 2,
           validator: _required,
         ),
         const SizedBox(height: 12),
         TextFormField(
+          controller: _pin,
           decoration: _dec('PIN code', Icons.pin_drop_outlined),
           keyboardType: TextInputType.number,
           validator: (v) => RegExp(r'^\d{6}$').hasMatch(v ?? '')
@@ -1588,13 +1655,25 @@ class _CheckoutDialogState extends State<_CheckoutDialog> {
               ),
           ],
         ),
+        if (_error != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 14),
+            child: Text(
+              _error!,
+              style: const TextStyle(color: SfColors.mutedRed),
+            ),
+          ),
         const SizedBox(height: 18),
         SizedBox(
           height: 48,
           child: FilledButton(
             style: FilledButton.styleFrom(backgroundColor: SfColors.burgundy),
-            onPressed: _place,
-            child: Text('Place Order · ${Fmt.money(_shop.total)}'),
+            onPressed: _busy ? null : _place,
+            child: Text(
+              _busy
+                  ? 'Placing order…'
+                  : 'Place Order · ${Fmt.money(_shop.total)}',
+            ),
           ),
         ),
       ],

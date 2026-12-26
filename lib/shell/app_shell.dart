@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
+import '../core/widgets/api_view.dart';
+import '../core/widgets/feature_page.dart';
+import '../data/session_store.dart';
 import '../theme/app_colors.dart';
+import 'shell_scope.dart';
 
 // Vendor dashboard pages
 import '../features/vendor_dashboard/vendor_dashboard_screen.dart';
@@ -225,16 +230,54 @@ class _AppShellState extends State<AppShell> {
     _entry = e;
   });
 
-  void _logout() {
-    Navigator.of(context).popUntil((r) => r.isFirst);
+  SessionStore get _session =>
+      _area == AppArea.vendor ? SessionStore.vendor : SessionStore.admin;
+
+  @override
+  void initState() {
+    super.initState();
+    _session.addListener(_onSession);
   }
 
   @override
-  Widget build(BuildContext context) {
+  void dispose() {
+    _session.removeListener(_onSession);
+    super.dispose();
+  }
+
+  /// Signed out, by the user or because the server ended the session.
+  void _onSession() {
+    if (!mounted) return;
+    if (_session.signedIn) return setState(() {});
+    Navigator.of(context).popUntil((r) => r.isFirst);
+    if (_area == AppArea.admin) GoRouter.maybeOf(context)?.go('/admin');
+  }
+
+  void _logout() => _session.clear();
+
+  /// Opens a menu page by its label (dashboard shortcuts, search, bell).
+  void _open(String label) {
+    for (final (g, group) in _groups.indexed) {
+      final e = group.entries.indexWhere((x) => x.label == label);
+      if (e != -1) return _select(g, e);
+    }
+  }
+
+  void _openAlerts() =>
+      _open(_area == AppArea.vendor ? 'Notifications' : 'Support Tickets');
+
+  @override
+  Widget build(BuildContext context) => ShellScope(
+    onOpen: _open,
+    child: Builder(builder: _layout),
+  );
+
+  Widget _layout(BuildContext context) {
     final isWide = MediaQuery.sizeOf(context).width >= 980;
 
     final sidebar = _SidebarContent(
       area: _area,
+      session: _session,
       groups: _groups,
       selectedGroup: _group,
       selectedEntry: _entry,
@@ -253,7 +296,14 @@ class _AppShellState extends State<AppShell> {
             Expanded(
               child: Column(
                 children: [
-                  _TopBar(title: _current.label),
+                  _TopBar(
+                    title: _current.label,
+                    onAlerts: _openAlerts,
+                    onOpen: _open,
+                    searchPath: _area == AppArea.vendor
+                        ? '/vendor/search'
+                        : null,
+                  ),
                   Expanded(
                     child: Container(
                       color: AppColors.ivory,
@@ -288,7 +338,7 @@ class _AppShellState extends State<AppShell> {
         foregroundColor: Colors.white,
         actions: [
           IconButton(
-            onPressed: () {},
+            onPressed: _openAlerts,
             icon: const Icon(Icons.notifications_none_rounded),
           ),
           const Padding(
@@ -310,6 +360,7 @@ class _AppShellState extends State<AppShell> {
         width: 300,
         child: _SidebarContent(
           area: _area,
+          session: _session,
           groups: _groups,
           selectedGroup: _group,
           selectedEntry: _entry,
@@ -349,6 +400,7 @@ class _AppShellState extends State<AppShell> {
 
 class _SidebarContent extends StatelessWidget {
   final AppArea area;
+  final SessionStore session;
   final List<NavGroup> groups;
   final int selectedGroup;
   final int selectedEntry;
@@ -357,6 +409,7 @@ class _SidebarContent extends StatelessWidget {
 
   const _SidebarContent({
     required this.area,
+    required this.session,
     required this.groups,
     required this.selectedGroup,
     required this.selectedEntry,
@@ -471,12 +524,12 @@ class _SidebarContent extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             child: Row(
               children: [
-                const CircleAvatar(
+                CircleAvatar(
                   backgroundColor: AppColors.goldSoft,
                   radius: 16,
                   child: Text(
-                    'RS',
-                    style: TextStyle(
+                    session.initials,
+                    style: const TextStyle(
                       color: AppColors.burgundyDark,
                       fontWeight: FontWeight.bold,
                       fontSize: 12,
@@ -489,9 +542,7 @@ class _SidebarContent extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        area == AppArea.vendor
-                            ? 'Rakesh Soni'
-                            : 'Platform Admin',
+                        session.userName,
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 13,
@@ -500,7 +551,7 @@ class _SidebarContent extends StatelessWidget {
                       ),
                       Text(
                         area == AppArea.vendor
-                            ? 'Shree Gold Palace'
+                            ? session.businessName
                             : 'Super Admin',
                         style: const TextStyle(
                           color: Colors.white70,
@@ -511,7 +562,7 @@ class _SidebarContent extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  tooltip: 'Switch role / Log out',
+                  tooltip: 'Log out',
                   onPressed: onLogout,
                   icon: const Icon(
                     Icons.logout_rounded,
@@ -590,7 +641,58 @@ class _NavItem extends StatelessWidget {
 
 class _TopBar extends StatelessWidget {
   final String title;
-  const _TopBar({required this.title});
+  final VoidCallback onAlerts;
+  final void Function(String label) onOpen;
+
+  /// Search API of this area; the box is hidden when there is none.
+  final String? searchPath;
+  const _TopBar({
+    required this.title,
+    required this.onAlerts,
+    required this.onOpen,
+    this.searchPath,
+  });
+
+  void _search(BuildContext context, String query) {
+    if (query.trim().isEmpty) return;
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text('Results for “${query.trim()}”'),
+        content: SizedBox(
+          width: 460,
+          height: 400,
+          child: ApiView(
+            path: '$searchPath?q=${Uri.encodeQueryComponent(query.trim())}',
+            builder: (context, data, _) => SingleChildScrollView(
+              child: RecordList(
+                title: 'Matches',
+                emptyText: 'Nothing found.',
+                rows: [
+                  for (final r in data['items'] as List)
+                    RecordRow(
+                      r['title'],
+                      '${r['page']} · ${r['subtitle']}',
+                      icon: Icons.search_rounded,
+                      onTap: () {
+                        Navigator.pop(context);
+                        onOpen(r['page']);
+                      },
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Close'),
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -610,23 +712,25 @@ class _TopBar extends StatelessWidget {
             ).textTheme.titleLarge?.copyWith(fontSize: 22),
           ),
           const Spacer(),
-          SizedBox(
-            width: 280,
-            child: TextField(
-              decoration: InputDecoration(
-                hintText: 'Search customers, SKU, vendors…',
-                prefixIcon: const Icon(Icons.search, size: 20),
-                isDense: true,
-                contentPadding: const EdgeInsets.symmetric(vertical: 10),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
+          if (searchPath != null)
+            SizedBox(
+              width: 280,
+              child: TextField(
+                onSubmitted: (q) => _search(context, q),
+                decoration: InputDecoration(
+                  hintText: 'Search customers, SKU, vendors…',
+                  prefixIcon: const Icon(Icons.search, size: 20),
+                  isDense: true,
+                  contentPadding: const EdgeInsets.symmetric(vertical: 10),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
               ),
             ),
-          ),
           const SizedBox(width: 16),
           IconButton(
-            onPressed: () {},
+            onPressed: onAlerts,
             icon: const Icon(Icons.notifications_none_rounded),
             color: AppColors.ink,
           ),
